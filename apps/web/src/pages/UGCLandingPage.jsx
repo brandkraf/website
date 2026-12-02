@@ -33,9 +33,10 @@ import { HERO_AVATARS, HERO_VIDEOS, LANDING_TEAM, PORTFOLIO_TOTALS, thumbUrl } f
 import { TEAM_SIZE, findMember } from '@/data/team.js';
 import { clientLogos } from '@/data/clientLogos.js';
 
-// Standalone ads landing page for UGC packages (/ugc, /ms/ugc — ads point at the BM
-// URL). No site navigation; every button opens WhatsApp with the package pre-filled.
-// Noindexed and out of the sitemap via src/data/adLandingPages.js. Offer numbers come
+// Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
+// the BM page ads link to, /en/ugc-landing-page the English one. No site navigation;
+// every button opens WhatsApp with the package pre-filled. BM-first, noindexed and out
+// of the sitemap via src/data/adLandingPages.js. Offer numbers come
 // from src/data/ugcPackages.js (the <title> and description below repeat 40 videos /
 // RM2,999 as literal text because the prerenderer reads them from source).
 
@@ -149,7 +150,7 @@ export default function UGCLandingPage() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const team = LANDING_TEAM.map(findMember).filter(Boolean);
 
-  // Honour a #section in the URL (e.g. an ad linking to /ms/ugc#pakej). The site-wide
+  // Honour a #section in the URL (e.g. an ad linking to /ugc-landing-page#pakej). The site-wide
   // ScrollToTop resets every route to the top, and this lazy page renders after it.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));

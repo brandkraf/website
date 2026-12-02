@@ -1,4 +1,4 @@
-// Content for the /ugc ads landing page (src/pages/UGCLandingPage.jsx) that isn't
+// Content for the /ugc-landing-page ads page (src/pages/UGCLandingPage.jsx) that isn't
 // copy: which real portfolio videos it shows, how clients are grouped, and the
 // pre-filled WhatsApp messages. Offer facts live in ugcPackages.js.
 import { BUNNY_CDN, BUNNY_LIBRARY_ID, portfolioClients } from './portfolioVideos.js';

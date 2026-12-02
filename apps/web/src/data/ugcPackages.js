@@ -1,5 +1,5 @@
 // UGC offer — the single source of truth for every page that describes it: the UGC
-// pricing page, the UGC service page and the /ugc ads landing page. Those pages used
+// pricing page, the UGC service page and the /ugc-landing-page ads page. Those pages used
 // to carry their own copies and drifted apart (5–7 vs 14–21 days, "unlimited
 // revisions" vs 1–2 rounds, "diverse creators" vs 1 creator), so change the offer HERE
 // and nowhere else.

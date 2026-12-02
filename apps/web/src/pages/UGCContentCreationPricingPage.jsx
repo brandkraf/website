@@ -31,7 +31,7 @@ export default function UGCContentCreationPricingPage() {
   const promo = isPromoActive();
 
   // Tiers come from the shared UGC offer data, so this page can never disagree with
-  // the service page or the /ugc landing page.
+  // the service page or the /ugc-landing-page ads page.
   const TIERS = [
     ...UGC_PACKAGES.map((pkg) => {
       const saved = formatNumber(pkg.originalPrice - pkg.price);

@@ -1,4 +1,4 @@
-// Client logos — shared by the homepage logo slider and the /ugc landing page.
+// Client logos — shared by the homepage logo slider and the /ugc-landing-page ads page.
 // These are brands BrandKraf has worked with across all services (not only UGC), so
 // pages should present them as "brands we've worked with".
 const CDN = 'https://horizons-cdn.hostinger.com/6602f595-c4d7-40bf-a729-a377f9b27c39';

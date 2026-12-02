@@ -1,4 +1,4 @@
-// BrandKraf team — shared by the About page team section and the /ugc landing page.
+// BrandKraf team — shared by the About page team section and the /ugc-landing-page ads page.
 
 export const FOUNDER = {
   name: 'Muhammad Marzuk',

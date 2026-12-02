@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { publicRoutes } from '@/routes.jsx';
-import { AD_LANDING_PATHS } from '@/data/adLandingPages.js';
+import { isAdLandingPath } from '@/data/adLandingPages.js';
+import { langFromPath } from '@/contexts/LanguageContext.jsx';
 
 // Global SEO head tags: <html lang>, the canonical, hreflang alternates, and the
 // noindex gate for pages that have no Bahasa Melayu translation yet.
@@ -43,7 +44,7 @@ export default function Hreflang() {
   const { pathname } = useLocation();
   const isMs = pathname === '/ms' || pathname.startsWith('/ms/');
   const base = pathname === '/ms' ? '/' : isMs ? pathname.slice(3) : pathname;
-  const lang = isMs ? 'ms' : 'en';
+  const lang = langFromPath(pathname);
 
   // The prerendered EN files carry a static canonical for crawlers that do not run
   // JS. Once Helmet mounts, drop that non-Helmet copy so the rendered DOM has
@@ -77,9 +78,9 @@ export default function Hreflang() {
     );
   }
 
-  // Ads landing pages (EN and BM): reachable from ads, kept out of search so they never
+  // Ads landing pages (BM and EN): reachable from ads, kept out of search so they never
   // compete with the main service pages. Canonical to themselves, no hreflang.
-  if (AD_LANDING_PATHS.includes(base)) {
+  if (isAdLandingPath(pathname)) {
     return (
       <Helmet defer={false}>
         <html lang={lang} />

@@ -15,7 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { OFFICE, OFFICE_POSTAL_ADDRESS, OFFICE_GEO } from '../src/data/office.js';
-import { AD_LANDING_PATHS } from '../src/data/adLandingPages.js';
+import { matchAdLanding } from '../src/data/adLandingPages.js';
 
 const SITE = 'https://www.brandkraf.com';
 const PRIVATE_PREFIXES = ['/admin', '/admin-login', '/checkout', '/payment', '/media-upload'];
@@ -34,6 +34,10 @@ const DESC_RE = /<meta\s+name=["']description["']\s+content=["'](.*?)["']/i;
 // (the prerendered file lives at the EN URL; /ms is handled client-side).
 const T_CALL_RE = /^\{?\s*T\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*,/;
 const DESC_T_RE = /<meta\s+name=["']description["']\s+content=\{\s*T\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*,/i;
+// Second (Bahasa Melayu) argument of T('en', 'ms') — used for BM-first pages, whose
+// plain address shows BM (the ads landing pages in src/data/adLandingPages.js).
+const T_CALL_MS_RE = /^\{?\s*T\(\s*(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/;
+const DESC_T_MS_RE = /<meta\s+name=["']description["']\s+content=\{\s*T\(\s*(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/i;
 
 function unescapeJs(s) {
   return s.replace(/\\(['"\\])/g, '$1');
@@ -72,17 +76,18 @@ function isPublicStatic(p) {
   return true;
 }
 
-function extractMeta(file) {
+function extractMeta(file, lang = 'en') {
   const raw = fs.readFileSync(file, 'utf8');
   const helmet = raw.match(HELMET_RE);
   if (!helmet) return {};
   const titleM = helmet[1].match(TITLE_RE);
   const descM = helmet[1].match(DESC_RE);
+  const ms = lang === 'ms';
 
   let title = null;
   if (titleM) {
     const inner = titleM[1].trim();
-    const tCall = inner.match(T_CALL_RE);
+    const tCall = (ms && inner.match(T_CALL_MS_RE)) || inner.match(T_CALL_RE);
     if (tCall) title = unescapeJs(tCall[1] ?? tCall[2]);
     else if (!/[{}`]/.test(inner)) title = cleanText(inner);
   }
@@ -91,14 +96,19 @@ function extractMeta(file) {
   if (descM && !/[{}`]/.test(descM[1])) {
     desc = cleanText(descM[1]);
   } else {
-    const descT = helmet[1].match(DESC_T_RE);
+    const descT = (ms && helmet[1].match(DESC_T_MS_RE)) || helmet[1].match(DESC_T_RE);
     if (descT) desc = unescapeJs(descT[1] ?? descT[2]);
   }
   return { title, desc };
 }
 
-function buildHtml(template, { title, desc, url, bodyHtml, schema, robots }) {
+function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang = 'en' }) {
   let html = template;
+  // BM-first pages: the static HTML must say so too (crawlers, link previews).
+  if (lang === 'ms') {
+    html = html.replace('<html lang="en">', '<html lang="ms">');
+    html = html.replace(/<meta property="og:locale" content="[^"]*"\s*\/>/, '<meta property="og:locale" content="ms_MY" />');
+  }
   // Ads landing pages are noindex — say so in the static HTML too, for crawlers that
   // never run the JS that adds it (Hreflang.jsx).
   if (robots) {
@@ -297,11 +307,13 @@ async function main() {
     // ALWAYS write a per-route file — even with no title/desc, it carries the
     // correct canonical/og:url, and it guarantees every route directory has an
     // index.html (a directory without one returns 403 on LiteSpeed/Apache).
-    const { title, desc } = file ? extractMeta(file) : {};
+    const ad = matchAdLanding(routePath);
+    const pageLang = ad ? ad.lang : 'en';
+    const { title, desc } = file ? extractMeta(file, pageLang) : {};
 
     const url = SITE + (routePath === '/' ? '' : routePath);
-    const robots = AD_LANDING_PATHS.includes(routePath) ? 'noindex,follow' : null;
-    const html = buildHtml(template, { title, desc, url, robots });
+    const robots = ad ? 'noindex,follow' : null;
+    const html = buildHtml(template, { title, desc, url, robots, lang: pageLang });
 
     // Flat files (`contact.html`), NOT directories (`contact/index.html`): a real
     // directory makes the server 301 to a trailing-slash URL, contradicting our

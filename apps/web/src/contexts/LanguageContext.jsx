@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { strings } from '@/i18n/strings.js';
+import { matchAdLanding } from '@/data/adLandingPages.js';
 
 // Language is derived purely from the URL: anything under /ms is Bahasa Melayu,
 // everything else is English (the default). This keeps EN and BM at distinct,
@@ -8,6 +9,9 @@ import { strings } from '@/i18n/strings.js';
 const LanguageContext = createContext({ lang: 'en', t: (k) => k, lp: (p) => p });
 
 export function langFromPath(pathname) {
+  // Ads landing pages are the exception: BM at the plain address, English under /en.
+  const ad = matchAdLanding(pathname);
+  if (ad) return ad.lang;
   return pathname === '/ms' || pathname.startsWith('/ms/') ? 'ms' : 'en';
 }
 
