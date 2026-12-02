@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { AuthProvider } from './contexts/AuthContext.jsx';
 import { LanguageProvider } from './contexts/LanguageContext.jsx';
@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
 import Hreflang from './components/Hreflang.jsx';
 import { publicRoutes } from './routes.jsx';
+import { isAdLandingPath } from './data/adLandingPages.js';
 
 // Eager (not lazy): the 404 must render immediately for crawlers, with no chunk fetch.
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -22,6 +23,22 @@ function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-label="Loading">
       <div className="h-10 w-10 animate-spin rounded-full border-4 border-brandkraf-teal/20 border-t-brandkraf-teal" />
+    </div>
+  );
+}
+
+// Global floating WhatsApp button — persists across route changes. Hidden on the ads
+// landing pages, which carry their own "Enquire Now" bar (a second floating button
+// would sit on top of it).
+function GlobalWhatsAppButton() {
+  const { pathname } = useLocation();
+  if (isAdLandingPath(pathname)) return null;
+  return (
+    <div className="fixed bottom-6 right-6 z-[50] animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <WhatsAppButton
+        className="rounded-full h-14 px-6 text-base font-semibold hover:scale-105"
+        size="lg"
+      />
     </div>
   );
 }
@@ -64,13 +81,7 @@ function App() {
             </Routes>
           </Suspense>
 
-          {/* Global Floating WhatsApp Button — persists across route changes */}
-          <div className="fixed bottom-6 right-6 z-[50] animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <WhatsAppButton
-              className="rounded-full h-14 px-6 text-base font-semibold hover:scale-105"
-              size="lg"
-            />
-          </div>
+          <GlobalWhatsAppButton />
         </LanguageProvider>
       </Router>
     </AuthProvider>

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { publicRoutes } from '@/routes.jsx';
+import { AD_LANDING_PATHS } from '@/data/adLandingPages.js';
 
 // Global SEO head tags: <html lang>, the canonical, hreflang alternates, and the
 // noindex gate for pages that have no Bahasa Melayu translation yet.
@@ -72,6 +73,18 @@ export default function Hreflang() {
       <Helmet defer={false}>
         <html lang={lang} />
         <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
+    );
+  }
+
+  // Ads landing pages (EN and BM): reachable from ads, kept out of search so they never
+  // compete with the main service pages. Canonical to themselves, no hreflang.
+  if (AD_LANDING_PATHS.includes(base)) {
+    return (
+      <Helmet defer={false}>
+        <html lang={lang} />
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content="noindex,follow" />
       </Helmet>
     );
   }

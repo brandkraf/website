@@ -9,6 +9,7 @@ import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabaseClient.js';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { whatsappUrl } from '@/data/office.js';
 
 function WhatsAppInquiryForm({ open, onOpenChange }) {
   const { lang } = useLanguage();
@@ -32,8 +33,7 @@ function WhatsAppInquiryForm({ open, onOpenChange }) {
 
       // 2. Construct WhatsApp Message
       const waText = `Hello BrandKraf! I'd like to book a strategy call.\n\n*Name:* ${data.fullName}\n*Email:* ${data.email}\n*Phone:* ${data.phoneNumber}\n*Message:* ${data.message}`;
-      const encodedText = encodeURIComponent(waText);
-      const waUrl = `https://wa.me/601121017939?text=${encodedText}`;
+      const waUrl = whatsappUrl(waText);
 
       toast.success(T('Inquiry received! Redirecting to WhatsApp...', 'Pertanyaan diterima! Mengalihkan ke WhatsApp...'));
 

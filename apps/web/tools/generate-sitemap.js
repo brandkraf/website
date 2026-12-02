@@ -10,6 +10,7 @@ import fs from 'fs';
 import path from 'path';
 import { locationSlugs } from '../src/data/locations.js';
 import { clusterSlugs } from '../src/data/clusters.js';
+import { AD_LANDING_PATHS } from '../src/data/adLandingPages.js';
 
 const SITE = 'https://www.brandkraf.com';
 const SUPABASE_URL = 'https://xweoognqlpvafyxhzvgz.supabase.co';
@@ -104,6 +105,7 @@ async function main() {
         p.startsWith('/') &&
         !p.includes(':') &&
         !translatedPaths.has(p) && // translated pages are emitted bilingual below
+        !AD_LANDING_PATHS.includes(p) && // noindexed ads landing pages
         !PRIVATE.some((b) => p === b || p.startsWith(b)),
     );
 

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button.jsx';
 import { Link, useNavigate } from 'react-router-dom';
 import CountdownTimer from './CountdownTimer.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { isPromoActive, promoEndTime } from '@/data/promo.js';
 
 export default function PricingTierCard({
   name,
@@ -26,6 +27,9 @@ export default function PricingTierCard({
   const { lang, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const resolvedCta = ctaText || T('Contact Us', 'Hubungi Kami');
+  // Crossed-out "was" prices, the savings badge and the countdown only appear while a
+  // real promotion with an end date is running (src/data/promo.js).
+  const promo = isPromoActive();
 
   const textColor = isCustom ? 'text-slate-300' : 'text-muted-foreground';
   const headingColor = isCustom ? 'text-white' : 'text-foreground';
@@ -62,23 +66,25 @@ export default function PricingTierCard({
           </div>
         ) : discountPrice ? (
           <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-lg font-medium text-muted-foreground line-through decoration-destructive/50">
-                {originalPrice}
-              </span>
-              {savings && (
-                <span className="inline-flex items-center rounded-full border border-destructive/20 bg-destructive/10 px-3 py-1 text-sm font-semibold text-destructive">
-                  {savings}
+            {promo && originalPrice && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-lg font-medium text-muted-foreground line-through decoration-destructive/50">
+                  {originalPrice}
                 </span>
-              )}
-            </div>
+                {savings && (
+                  <span className="inline-flex items-center rounded-full border border-destructive/20 bg-destructive/10 px-3 py-1 text-sm font-semibold text-destructive">
+                    {savings}
+                  </span>
+                )}
+              </div>
+            )}
             <div className="flex items-baseline gap-1">
               <span className="bg-gradient-to-r from-brandkraf-teal to-brandkraf-purple bg-clip-text text-4xl font-extrabold text-transparent">
                 {discountPrice}
               </span>
               <span className={textColor}>{T('/mo', '/bln')}</span>
             </div>
-            {showTimer && <CountdownTimer initialDays={3} />}
+            {promo && showTimer && <CountdownTimer endsAt={promoEndTime()} />}
           </div>
         ) : (
           <div className="flex items-baseline gap-1">

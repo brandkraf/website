@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { locations } from '@/data/locations.js';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { OFFICE_LINE_1, OFFICE_LINE_2 } from '@/data/office.js';
+import { OFFICE_LINE_1, OFFICE_LINE_2, PHONE_TEL, PHONE_DISPLAY, EMAIL, SOCIAL_LINKS } from '@/data/office.js';
+import { SOCIAL_ICONS } from '@/components/BrandIcons.jsx';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,11 +20,7 @@ function Footer() {
     { key: 'nav.contact', path: '/contact' },
   ];
 
-  const socialLinks = [
-    { icon: Facebook, href: 'https://www.facebook.com/brandkrafdigitalmarketing', label: 'Facebook' },
-    { icon: Instagram, href: 'https://www.instagram.com/brandkraf', label: 'Instagram' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/company/brandkraf', label: 'LinkedIn' }
-  ];
+  const socialLinks = SOCIAL_LINKS.map((s) => ({ ...s, icon: SOCIAL_ICONS[s.id] })).filter((s) => s.icon);
 
   return (
     <footer className="relative bg-slate-950 text-slate-300 overflow-hidden">
@@ -96,14 +93,14 @@ function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-sm text-slate-400 pt-1">
                 <Phone className="h-4 w-4 flex-shrink-0 text-brandkraf-teal" />
-                <a href="tel:+60391343603" className="hover:text-white transition-colors duration-200">
-                  +60391343603
+                <a href={`tel:${PHONE_TEL}`} className="hover:text-white transition-colors duration-200">
+                  {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-center gap-2.5 text-sm text-slate-400">
                 <Mail className="h-4 w-4 flex-shrink-0 text-brandkraf-teal" />
-                <a href="mailto:admin@brandkraf.com" className="hover:text-white transition-colors duration-200">
-                  admin@brandkraf.com
+                <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors duration-200">
+                  {EMAIL}
                 </a>
               </li>
             </ul>

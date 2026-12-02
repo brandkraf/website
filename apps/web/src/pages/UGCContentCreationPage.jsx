@@ -21,77 +21,99 @@ import {
   Building2, HeartHandshake
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { UGC_PACKAGES, UGC_TURNAROUND } from '@/data/ugcPackages.js';
 
 function UGCContentCreationPage() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
+
+  // Offer facts come from the shared UGC data so this page matches the pricing page.
+  const [starter, growth] = UGC_PACKAGES;
 
   const serviceData = {
     hero: {
       title: T('UGC Content Creation', 'Penciptaan Kandungan UGC'),
       subtitle: T(
         'Professional user-generated content that converts. We create authentic, high-performing videos that showcase your product in real-world scenarios.',
-        'Kandungan jana pengguna profesional yang menukar. Kami mencipta video autentik berprestasi tinggi yang mempamerkan produk anda dalam senario dunia sebenar.',
+        'Video UGC profesional yang buat orang beli. Kami hasilkan video yang real dan berkesan, yang tunjuk produk anda digunakan dalam situasi sebenar.',
       ),
       image: "https://horizons-cdn.hostinger.com/6602f595-c4d7-40bf-a729-a377f9b27c39/3fc717dca84bbc8f0219eabead7cf00f.png",
       altText: "Professional videographer in studio with camera gimbal and professional lighting setup"
     },
     overview: {
       description: T(
-        "User-generated content (UGC) is the most trusted form of marketing. Our team creates authentic, relatable videos that feel like they're from real customers—because they are. Each video is optimized for conversion, designed to address customer pain points, and crafted to perform across all platforms.",
-        'Kandungan jana pengguna (UGC) ialah bentuk pemasaran yang paling dipercayai. Pasukan kami mencipta video autentik dan relatable yang terasa seperti daripada pelanggan sebenar—kerana memang begitu. Setiap video dioptimumkan untuk penukaran, direka untuk menangani titik kesakitan pelanggan, dan dibentuk untuk berprestasi merentasi semua platform.',
+        "User-generated content (UGC) is the most trusted form of marketing. Our team creates authentic, relatable videos that feel like they come from real customers. Each video is optimized for conversion, designed to address customer pain points, and crafted to perform across all platforms.",
+        'UGC (user-generated content) ialah bentuk marketing yang paling dipercayai orang. Team kami hasilkan video yang real dan relatable, seolah-olah dibuat oleh pelanggan sebenar. Setiap video dirancang untuk convert — ia kupas masalah pelanggan anda, dan dibuat supaya perform di semua platform.',
       ),
       differentiators: [
-        T('Authentic, relatable storytelling', 'Penceritaan autentik dan relatable'),
-        T('Optimized for platform algorithms', 'Dioptimumkan untuk algoritma platform'),
-        T('Fast turnaround (5-7 days per video)', 'Penyiapan pantas (5-7 hari sevideo)'),
-        T("Unlimited revisions until you're satisfied", 'Semakan tanpa had sehingga anda berpuas hati'),
+        T('Authentic, relatable storytelling', 'Gaya bercerita yang real dan relatable'),
+        T('Optimized for platform algorithms', 'Disesuaikan dengan algoritma setiap platform'),
+        T(
+          `Videos delivered ${UGC_TURNAROUND.en} after we receive your product`,
+          `Video siap ${UGC_TURNAROUND.ms} selepas kami terima produk anda`,
+        ),
+        T(
+          `${starter.revisions}–${growth.revisions} revision rounds included (unlimited on Custom)`,
+          `${starter.revisions}–${growth.revisions} kali revision termasuk (tanpa had untuk pakej Custom)`,
+        ),
       ]
     },
     benefits: [
-      { icon: Video, title: T('High Conversion Rates', 'Kadar Penukaran Tinggi'), description: T('UGC videos convert 3-5x better than traditional ads because they feel authentic.', 'Video UGC menukar 3-5x lebih baik daripada iklan tradisional kerana ia terasa autentik.') },
-      { icon: Users, title: T('Audience Trust', 'Kepercayaan Penonton'), description: T('Viewers trust peer recommendations more than brand messaging.', 'Penonton mempercayai cadangan rakan sebaya lebih daripada mesej jenama.') },
-      { icon: TrendingUp, title: T('Cost-Effective', 'Menjimatkan Kos'), description: T('Lower production costs than celebrity endorsements with better ROI.', 'Kos pengeluaran lebih rendah daripada sokongan selebriti dengan ROI lebih baik.') },
-      { icon: Award, title: T('Platform Optimized', 'Dioptimumkan Platform'), description: T('Every video is tailored for TikTok, Instagram, YouTube, and Facebook algorithms.', 'Setiap video disesuaikan untuk algoritma TikTok, Instagram, YouTube, dan Facebook.') }
+      { icon: Video, title: T('High Conversion Rates', 'Lebih ramai yang beli'), description: T('UGC videos convert 3-5x better than traditional ads because they feel authentic.', 'Video UGC boleh convert 3-5x lebih baik daripada iklan biasa sebab ia terasa real.') },
+      { icon: Users, title: T('Audience Trust', 'Penonton lebih percaya'), description: T('Viewers trust peer recommendations more than brand messaging.', 'Orang lebih percaya cadangan orang biasa berbanding iklan daripada jenama.') },
+      { icon: TrendingUp, title: T('Cost-Effective', 'Jimat kos'), description: T('Lower production costs than celebrity endorsements with better ROI.', 'Kos produksi lebih rendah berbanding endorsement selebriti, dengan ROI yang lebih baik.') },
+      { icon: Award, title: T('Platform Optimized', 'Ikut gaya setiap platform'), description: T('Every video is tailored for TikTok, Instagram, YouTube, and Facebook algorithms.', 'Setiap video disesuaikan untuk algoritma TikTok, Instagram, YouTube dan Facebook.') }
     ],
     timeline: {
-      duration: T('5-7 days per video', '5-7 hari sevideo'),
+      duration: T(`${UGC_TURNAROUND.en} from product receipt`, `${UGC_TURNAROUND.ms} selepas produk diterima`),
       phases: [
-        { title: T('Brief & Strategy', 'Taklimat & Strategi'), description: T('Understanding your product, target audience, and campaign goals.', 'Memahami produk, penonton sasaran, dan matlamat kempen anda.') },
-        { title: T('Script Development', 'Pembangunan Skrip'), description: T('Creating authentic scripts that highlight key benefits and pain points.', 'Mencipta skrip autentik yang menyerlahkan manfaat utama dan titik kesakitan.') },
-        { title: T('Production', 'Pengeluaran'), description: T('Professional filming with high-quality equipment and lighting.', 'Penggambaran profesional dengan peralatan dan pencahayaan berkualiti tinggi.') },
-        { title: T('Editing & Delivery', 'Penyuntingan & Penghantaran'), description: T("Fast-turnaround editing optimized for each platform's specifications.", 'Penyuntingan penyiapan pantas yang dioptimumkan untuk spesifikasi setiap platform.') }
+        { title: T('Brief & Strategy', 'Brief & strategi'), description: T('Understanding your product, target audience, and campaign goals.', 'Kami fahamkan produk, target audience dan matlamat kempen anda.') },
+        { title: T('Script Development', 'Penulisan skrip'), description: T('Creating authentic scripts that highlight key benefits and pain points.', 'Kami tulis skrip yang real, yang tonjolkan kelebihan produk dan masalah yang ia selesaikan.') },
+        { title: T('Production', 'Shooting'), description: T('Professional filming with high-quality equipment and lighting.', 'Penggambaran profesional dengan peralatan dan lighting yang berkualiti.') },
+        { title: T('Editing & Delivery', 'Editing & penghantaran'), description: T("Fast-turnaround editing optimized for each platform's specifications.", 'Video di-edit ikut spesifikasi setiap platform, kemudian dihantar kepada anda.') }
       ]
     },
     faqs: [
-      { question: T('What makes UGC different from traditional ads?', 'Apa yang membezakan UGC daripada iklan tradisional?'), answer: T("UGC feels authentic because it's created by real people (or people who look like real customers). Traditional ads feel polished and corporate, which triggers ad-blindness. UGC bypasses that.", 'UGC terasa autentik kerana ia dicipta oleh orang sebenar (atau orang yang kelihatan seperti pelanggan sebenar). Iklan tradisional terasa digilap dan korporat, yang mencetuskan kebutaan iklan. UGC memintasi itu.') },
-      { question: T('How many videos do I need?', 'Berapa banyak video saya perlukan?'), answer: T('We recommend starting with 5-10 videos to test messaging and audience response. Most clients then scale to 20-50+ videos for sustained campaigns.', 'Kami mengesyorkan bermula dengan 5-10 video untuk menguji mesej dan respons penonton. Kebanyakan pelanggan kemudian berkembang kepada 20-50+ video untuk kempen berterusan.') },
-      { question: T('Can I request revisions?', 'Bolehkah saya meminta semakan?'), answer: T("Yes. We offer unlimited revisions until you're 100% satisfied with the final product.", 'Ya. Kami menawarkan semakan tanpa had sehingga anda 100% berpuas hati dengan produk akhir.') },
-      { question: T('What platforms are the videos optimized for?', 'Untuk platform apa video dioptimumkan?'), answer: T('We optimize for TikTok, Instagram Reels, YouTube Shorts, and Facebook. Each platform has different aspect ratios and pacing requirements.', 'Kami mengoptimumkan untuk TikTok, Instagram Reels, YouTube Shorts, dan Facebook. Setiap platform mempunyai nisbah aspek dan keperluan rentak yang berbeza.') }
+      { question: T('What makes UGC different from traditional ads?', 'Apa beza UGC dengan iklan biasa?'), answer: T("UGC feels authentic because it's created by real people (or people who look like real customers). Traditional ads feel polished and corporate, which triggers ad-blindness. UGC bypasses that.", 'UGC terasa real sebab ia dibuat oleh orang biasa (atau orang yang nampak macam pelanggan sebenar). Iklan biasa nampak terlalu korporat, jadi orang cepat skip. UGC tak rasa macam iklan.') },
+      {
+        question: T('How many videos do I need?', 'Berapa banyak video yang saya perlukan?'),
+        answer: T(
+          `Our packages start at ${starter.videos} videos a month (Starter) — enough to test plenty of hooks and angles in your ads. Growth gives you ${growth.videos} a month, and a Custom package can go beyond that.`,
+          `Pakej kami bermula dengan ${starter.videos} video sebulan (Starter) — cukup untuk test banyak hook dan angle dalam ads anda. Pakej Growth bagi ${growth.videos} video sebulan, dan pakej Custom boleh lebih lagi.`,
+        ),
+      },
+      {
+        question: T('Can I request revisions?', 'Boleh minta revision?'),
+        answer: T(
+          `Yes. Starter includes ${starter.revisions} round of revisions and Growth includes ${growth.revisions}. Custom packages come with unlimited revisions.`,
+          `Boleh. Pakej Starter termasuk ${starter.revisions} kali revision, Growth ${growth.revisions} kali, dan pakej Custom tanpa had.`,
+        ),
+      },
+      { question: T('What platforms are the videos optimized for?', 'Video ni sesuai untuk platform apa?'), answer: T('We optimize for TikTok, Instagram Reels, YouTube Shorts, and Facebook. Each platform has different aspect ratios and pacing requirements.', 'TikTok, Instagram Reels, YouTube Shorts dan Facebook. Setiap platform ada saiz skrin dan rentak video yang berbeza, jadi kami edit ikut platform.') }
     ]
   };
 
   const industries = [
-    { title: T('Food & Beverage', 'Makanan & Minuman'), slug: "food-beverage", icon: Coffee, description: T('Mouth-watering content that drives cravings and boosts local or e-commerce sales.', 'Kandungan menyelerakan yang memacu keinginan dan meningkatkan jualan tempatan atau e-dagang.') },
-    { title: T('Agriculture', 'Pertanian'), slug: "agriculture-agribusiness", icon: Sprout, description: T('Authentic stories from the field to the table, highlighting sustainability and scale.', 'Kisah autentik dari ladang ke meja, menyerlahkan kemampanan dan skala.') },
-    { title: T('Manufacturing', 'Pembuatan'), slug: "manufacturing-industrial", icon: Factory, description: T('Behind-the-scenes content that builds trust, transparency, and B2B leads.', 'Kandungan di sebalik tabir yang membina kepercayaan, ketelusan, dan petunjuk B2B.') },
-    { title: T('Construction', 'Pembinaan'), slug: "construction-engineering", icon: HardHat, description: T('Showcase projects, safety standards, and equipment in action.', 'Pamerkan projek, piawaian keselamatan, dan peralatan dalam tindakan.') },
-    { title: T('Real Estate', 'Hartanah'), slug: "real-estate-property", icon: Home, description: T('Property tours and lifestyle content that sells homes faster.', 'Lawatan hartanah dan kandungan gaya hidup yang menjual rumah lebih pantas.') },
-    { title: T('Retail', 'Runcit'), slug: "retail-ecommerce", icon: ShoppingBag, description: T('Unboxings, hauls, and styling videos that drive direct conversions.', 'Video buka kotak, haul, dan penggayaan yang memacu penukaran langsung.') },
-    { title: T('Transportation', 'Pengangkutan'), slug: "transportation-logistics", icon: Truck, description: T('Reliable and engaging content for logistics, transit, and delivery fleets.', 'Kandungan boleh dipercayai dan menarik untuk logistik, transit, dan armada penghantaran.') },
-    { title: T('Travel', 'Pelancongan'), slug: "travel-tourism-hospitality", icon: Plane, description: T('Inspiring destination content that drives bookings and wanderlust.', 'Kandungan destinasi yang memberi inspirasi yang memacu tempahan dan keinginan mengembara.') },
-    { title: T('Automotive', 'Automotif'), slug: "automotive", icon: Car, description: T('Test drives, hidden features, and passionate owner stories.', 'Pandu uji, ciri tersembunyi, dan kisah pemilik yang bersemangat.') },
-    { title: T('Technology', 'Teknologi'), slug: "technology-software", icon: Cpu, description: T('Tech reviews, app tutorials, and software feature highlights.', 'Ulasan teknologi, tutorial aplikasi, dan sorotan ciri perisian.') },
-    { title: T('Media', 'Media'), slug: "media-entertainment", icon: Clapperboard, description: T('Engaging promos, event coverage, and behind-the-scenes entertainment.', 'Promosi menarik, liputan acara, dan hiburan di sebalik tabir.') },
-    { title: T('Telecommunications', 'Telekomunikasi'), slug: "telecommunications", icon: Wifi, description: T('Connecting people with relatable network stories and device showcases.', 'Menghubungkan orang dengan kisah rangkaian yang relatable dan pameran peranti.') },
-    { title: T('Finance', 'Kewangan'), slug: "finance-insurance", icon: Landmark, description: T('Trust-building educational content for banking, crypto, and fintech.', 'Kandungan pendidikan membina kepercayaan untuk perbankan, kripto, dan fintech.') },
-    { title: T('Professional Services', 'Perkhidmatan Profesional'), slug: "professional-services", icon: Briefcase, description: T('Expertise-driven content for B2B consulting, legal, and accounting.', 'Kandungan dipacu kepakaran untuk perundingan B2B, guaman, dan perakaunan.') },
-    { title: T('Education', 'Pendidikan'), slug: "education-training", icon: GraduationCap, description: T('Student testimonials, course previews, and campus life highlights.', 'Testimoni pelajar, pratonton kursus, dan sorotan kehidupan kampus.') },
-    { title: T('Healthcare', 'Penjagaan Kesihatan'), slug: "healthcare-medical", icon: Stethoscope, description: T('Patient success stories and accessible medical professional insights.', 'Kisah kejayaan pesakit dan pandangan profesional perubatan yang mudah difahami.') },
-    { title: T('Beauty', 'Kecantikan'), slug: "beauty-personal-care", icon: Sparkles, description: T('Tutorials, skincare routines, and authentic transformative results.', 'Tutorial, rutin penjagaan kulit, dan hasil transformasi yang autentik.') },
-    { title: T('Energy', 'Tenaga'), slug: "energy-utilities", icon: Zap, description: T('Highlighting sustainability, renewables, and innovation in the energy sector.', 'Menyerlahkan kemampanan, tenaga boleh diperbaharui, dan inovasi dalam sektor tenaga.') },
-    { title: T('Government', 'Kerajaan'), slug: "government-public-sector", icon: Building2, description: T('Public service announcements and effective community engagement.', 'Pengumuman perkhidmatan awam dan penglibatan komuniti yang berkesan.') },
-    { title: T('Non-Profit', 'Bukan Untung'), slug: "non-profit-social", icon: HeartHandshake, description: T('Impactful, emotional storytelling that drives awareness and donations.', 'Penceritaan emosi berimpak yang memacu kesedaran dan derma.') }
+    { title: T('Food & Beverage', 'Makanan & Minuman'), slug: "food-beverage", icon: Coffee, description: T('Mouth-watering content that drives cravings and boosts local or e-commerce sales.', 'Video yang buat orang terliur — dan terus nak beli, di kedai atau online.') },
+    { title: T('Agriculture', 'Pertanian'), slug: "agriculture-agribusiness", icon: Sprout, description: T('Authentic stories from the field to the table, highlighting sustainability and scale.', 'Cerita sebenar dari ladang ke meja makan — tonjolkan amalan mampan dan skala operasi anda.') },
+    { title: T('Manufacturing', 'Pembuatan'), slug: "manufacturing-industrial", icon: Factory, description: T('Behind-the-scenes content that builds trust, transparency, and B2B leads.', 'Video di sebalik tabir yang bina kepercayaan dan bawa lebih banyak prospek B2B.') },
+    { title: T('Construction', 'Pembinaan'), slug: "construction-engineering", icon: HardHat, description: T('Showcase projects, safety standards, and equipment in action.', 'Tunjuk projek, standard keselamatan dan jentera anda beraksi di tapak.') },
+    { title: T('Real Estate', 'Hartanah'), slug: "real-estate-property", icon: Home, description: T('Property tours and lifestyle content that sells homes faster.', 'Video house tour dan gaya hidup yang bantu jual rumah lebih cepat.') },
+    { title: T('Retail', 'Runcit'), slug: "retail-ecommerce", icon: ShoppingBag, description: T('Unboxings, hauls, and styling videos that drive direct conversions.', 'Video unboxing, haul dan styling yang terus bawa jualan.') },
+    { title: T('Transportation', 'Pengangkutan'), slug: "transportation-logistics", icon: Truck, description: T('Reliable and engaging content for logistics, transit, and delivery fleets.', 'Video yang menarik untuk syarikat logistik, pengangkutan awam dan penghantaran.') },
+    { title: T('Travel', 'Pelancongan'), slug: "travel-tourism-hospitality", icon: Plane, description: T('Inspiring destination content that drives bookings and wanderlust.', 'Video destinasi yang buat orang teringin bercuti — dan terus buat tempahan.') },
+    { title: T('Automotive', 'Automotif'), slug: "automotive", icon: Car, description: T('Test drives, hidden features, and passionate owner stories.', 'Video test drive, ciri tersembunyi dan cerita pemilik kereta yang sebenar.') },
+    { title: T('Technology', 'Teknologi'), slug: "technology-software", icon: Cpu, description: T('Tech reviews, app tutorials, and software feature highlights.', 'Review gajet, tutorial app dan demo ciri perisian.') },
+    { title: T('Media', 'Media'), slug: "media-entertainment", icon: Clapperboard, description: T('Engaging promos, event coverage, and behind-the-scenes entertainment.', 'Video promo, liputan event dan suasana di sebalik tabir yang menghiburkan.') },
+    { title: T('Telecommunications', 'Telekomunikasi'), slug: "telecommunications", icon: Wifi, description: T('Connecting people with relatable network stories and device showcases.', 'Cerita pengguna yang relatable tentang line, internet dan gajet terkini.') },
+    { title: T('Finance', 'Kewangan'), slug: "finance-insurance", icon: Landmark, description: T('Trust-building educational content for banking, crypto, and fintech.', 'Video edukasi yang bina kepercayaan untuk perbankan, kripto dan fintech.') },
+    { title: T('Professional Services', 'Perkhidmatan Profesional'), slug: "professional-services", icon: Briefcase, description: T('Expertise-driven content for B2B consulting, legal, and accounting.', 'Video yang tonjolkan kepakaran anda — untuk firma konsultansi, guaman dan perakaunan.') },
+    { title: T('Education', 'Pendidikan'), slug: "education-training", icon: GraduationCap, description: T('Student testimonials, course previews, and campus life highlights.', 'Testimoni pelajar, preview kursus dan suasana kehidupan kampus.') },
+    { title: T('Healthcare', 'Penjagaan Kesihatan'), slug: "healthcare-medical", icon: Stethoscope, description: T('Patient success stories and accessible medical professional insights.', 'Cerita pesakit dan tips daripada doktor yang senang difahami.') },
+    { title: T('Beauty', 'Kecantikan'), slug: "beauty-personal-care", icon: Sparkles, description: T('Tutorials, skincare routines, and authentic transformative results.', 'Tutorial, rutin skincare dan hasil sebenar yang orang boleh nampak.') },
+    { title: T('Energy', 'Tenaga'), slug: "energy-utilities", icon: Zap, description: T('Highlighting sustainability, renewables, and innovation in the energy sector.', 'Tonjolkan inovasi, tenaga boleh baharu dan usaha kemampanan syarikat anda.') },
+    { title: T('Government', 'Kerajaan'), slug: "government-public-sector", icon: Building2, description: T('Public service announcements and effective community engagement.', 'Video hebahan awam yang sampai kepada rakyat dan rapatkan hubungan dengan komuniti.') },
+    { title: T('Non-Profit', 'Bukan Untung'), slug: "non-profit-social", icon: HeartHandshake, description: T('Impactful, emotional storytelling that drives awareness and donations.', 'Cerita yang menyentuh hati — bina kesedaran dan galakkan orang menderma.') }
   ];
 
   return (
@@ -124,12 +146,12 @@ function UGCContentCreationPage() {
               className="max-w-3xl mx-auto text-center mb-16"
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
-                {T('UGC Content for Every Industry', 'Kandungan UGC untuk Setiap Industri')}
+                {T('UGC Content for Every Industry', 'Video UGC untuk setiap industri')}
               </h2>
               <p className="text-lg text-muted-foreground">
                 {T(
                   'We tailor our content creation strategies to fit the unique language, audience, and algorithms of your specific niche. Explore our industry-specific solutions below.',
-                  'Kami menyesuaikan strategi penciptaan kandungan kami dengan bahasa, penonton, dan algoritma unik niche khusus anda. Terokai penyelesaian khusus industri kami di bawah.',
+                  'Setiap niche ada bahasa, audience dan algoritma tersendiri — jadi strategi video kami pun ikut niche anda. Pilih industri anda di bawah.',
                 )}
               </p>
             </motion.div>

@@ -15,6 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { OFFICE, OFFICE_POSTAL_ADDRESS, OFFICE_GEO } from '../src/data/office.js';
+import { AD_LANDING_PATHS } from '../src/data/adLandingPages.js';
 
 const SITE = 'https://www.brandkraf.com';
 const PRIVATE_PREFIXES = ['/admin', '/admin-login', '/checkout', '/payment', '/media-upload'];
@@ -96,8 +97,13 @@ function extractMeta(file) {
   return { title, desc };
 }
 
-function buildHtml(template, { title, desc, url, bodyHtml, schema }) {
+function buildHtml(template, { title, desc, url, bodyHtml, schema, robots }) {
   let html = template;
+  // Ads landing pages are noindex — say so in the static HTML too, for crawlers that
+  // never run the JS that adds it (Hreflang.jsx).
+  if (robots) {
+    html = html.replace('</head>', `\t\t<meta name="robots" content="${escAttr(robots)}" />\n\t</head>`);
+  }
   if (title) {
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escText(title)}</title>`);
     html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escAttr(title)}" />`);
@@ -294,7 +300,8 @@ async function main() {
     const { title, desc } = file ? extractMeta(file) : {};
 
     const url = SITE + (routePath === '/' ? '' : routePath);
-    const html = buildHtml(template, { title, desc, url });
+    const robots = AD_LANDING_PATHS.includes(routePath) ? 'noindex,follow' : null;
+    const html = buildHtml(template, { title, desc, url, robots });
 
     // Flat files (`contact.html`), NOT directories (`contact/index.html`): a real
     // directory makes the server 301 to a trailing-slash URL, contradicting our

@@ -15,95 +15,84 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import {
+  UGC_PACKAGES,
+  UGC_CUSTOM,
+  UGC_TURNAROUND,
+  packageFeatures,
+  formatRM,
+  formatNumber,
+} from '@/data/ugcPackages.js';
+import { isPromoActive } from '@/data/promo.js';
 
 export default function UGCContentCreationPricingPage() {
   const { lang, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
+  const promo = isPromoActive();
 
+  // Tiers come from the shared UGC offer data, so this page can never disagree with
+  // the service page or the /ugc landing page.
   const TIERS = [
+    ...UGC_PACKAGES.map((pkg) => {
+      const saved = formatNumber(pkg.originalPrice - pkg.price);
+      return {
+        name: pkg.name[lang] || pkg.name.en,
+        originalPrice: formatRM(pkg.originalPrice),
+        discountPrice: formatRM(pkg.price),
+        numericPrice: pkg.price,
+        savings: T(`Save RM${saved}`, `Jimat RM${saved}`),
+        showTimer: true,
+        description: pkg.tagline[lang] || pkg.tagline.en,
+        features: packageFeatures(pkg, lang),
+        isPopular: pkg.popular,
+        isCustom: false,
+        ctaText: T('Ask a Question', 'Tanya Soalan'),
+      };
+    }),
     {
-      name: T('Starter Pack', 'Pakej Permulaan'),
-      originalPrice: "RM 4,000",
-      discountPrice: "RM 2,999",
-      numericPrice: 2999,
-      savings: T('Save RM1,000', 'Jimat RM1,000'),
-      showTimer: true,
-      description: T('Test the waters with high-converting UGC for your ads.', 'Cuba dahulu dengan UGC berpenukaran tinggi untuk iklan anda.'),
-      features: [
-        T('40 simple UGC Videos', '40 Video UGC ringkas'),
-        T('1 Professional Creator/Talent', '1 Pencipta/Bakat Profesional'),
-        T('Scriptwriting & Storyboarding', 'Penulisan Skrip & Papan Cerita'),
-        T('Basic Editing & Captions', 'Penyuntingan Asas & Kapsyen'),
-        T('Usage Rights Included', 'Hak Penggunaan Termasuk'),
-        T('1 Round of Revisions', '1 Pusingan Semakan'),
-      ],
-      isPopular: false,
-      isCustom: false,
-      ctaText: T('Ask a Question', 'Tanya Soalan')
-    },
-    {
-      name: T('Growth Pack', 'Pakej Pertumbuhan'),
-      originalPrice: "RM 12,000",
-      discountPrice: "RM 7,999",
-      numericPrice: 7999,
-      savings: T('Save RM4,000', 'Jimat RM4,000'),
-      showTimer: true,
-      description: T('Scale your ad testing with diverse creator content.', 'Kembangkan ujian iklan anda dengan kandungan pencipta yang pelbagai.'),
-      features: [
-        T('120 simple UGC Videos', '120 Video UGC ringkas'),
-        T('1 Professional Creator/Talent', '1 Pencipta/Bakat Profesional'),
-        T('Scriptwriting & Storyboarding', 'Penulisan Skrip & Papan Cerita'),
-        T('Basic Editing & Captions', 'Penyuntingan Asas & Kapsyen'),
-        T('Usage Rights Included', 'Hak Penggunaan Termasuk'),
-        T('2 Rounds of Revisions', '2 Pusingan Semakan'),
-      ],
-      isPopular: true,
-      isCustom: false,
-      ctaText: T('Ask a Question', 'Tanya Soalan')
-    },
-    {
-      name: T('Custom Pack', 'Pakej Tersuai'),
-      price: "Custom",
-      description: T('Tailored solutions for unique business needs.', 'Penyelesaian disesuaikan untuk keperluan perniagaan yang unik.'),
-      features: [
-        T('Custom Video Volume', 'Volum Video Tersuai'),
-        T('Multiple Creator Profiles', 'Pelbagai Profil Pencipta'),
-        T('Extensive Hook & CTA Variations', 'Variasi Kail & CTA yang Luas'),
-        T('Premium Editing & Motion Graphics', 'Penyuntingan Premium & Grafik Gerakan'),
-        T('Perpetual Usage Rights', 'Hak Penggunaan Kekal'),
-        T('Unlimited Revisions', 'Semakan Tanpa Had'),
-        T('Dedicated Creative Director', 'Pengarah Kreatif Khusus'),
-      ],
+      name: UGC_CUSTOM.name[lang] || UGC_CUSTOM.name.en,
+      price: 'Custom',
+      description: UGC_CUSTOM.tagline[lang] || UGC_CUSTOM.tagline.en,
+      features: UGC_CUSTOM.features[lang] || UGC_CUSTOM.features.en,
       isPopular: false,
       isCustom: true,
-      ctaText: T('Contact Sales Team', 'Hubungi Pasukan Jualan')
-    }
+      ctaText: T('Contact Sales Team', 'Hubungi Team Jualan'),
+    },
   ];
 
   const FAQS = [
     {
-      q: T('Do I get to choose the creators?', 'Bolehkah saya memilih pencipta?'),
-      a: T('Yes, we provide a roster of vetted creators that match your brand demographic for you to approve before shooting begins.', 'Ya, kami menyediakan senarai pencipta yang disaring yang sepadan dengan demografi jenama anda untuk kelulusan anda sebelum penggambaran bermula.')
+      q: T('Do I get to choose the creators?', 'Boleh saya pilih creator?'),
+      a: T(
+        'Yes, we provide a roster of vetted creators that match your brand demographic for you to approve before shooting begins.',
+        'Boleh. Kami bagi senarai creator yang dah disaring dan sesuai dengan demografi brand anda — anda approve dulu sebelum shooting bermula.',
+      ),
     },
     {
-      q: T('How long does it take to get the videos?', 'Berapa lama untuk mendapat video?'),
-      a: T('Typically, the turnaround time is 14-21 days from the moment the creators receive your product.', 'Biasanya, masa penyiapan ialah 14-21 hari dari saat pencipta menerima produk anda.')
+      q: T('How long does it take to get the videos?', 'Berapa lama untuk dapat video?'),
+      a: T(
+        `Typically, the turnaround time is ${UGC_TURNAROUND.en} from the moment the creators receive your product.`,
+        `Biasanya ${UGC_TURNAROUND.ms} dari masa creator terima produk anda.`,
+      ),
     },
     {
-      q: T('Do I need to send free products?', 'Adakah saya perlu menghantar produk percuma?'),
-      a: T('Yes, you will need to provide the product to the creators. The cost of the product and shipping is not included in the package price.', 'Ya, anda perlu menyediakan produk kepada pencipta. Kos produk dan penghantaran tidak termasuk dalam harga pakej.')
+      q: T('Do I need to send free products?', 'Perlu hantar produk percuma ke?'),
+      a: T(
+        'Yes, you will need to provide the product to the creators. The cost of the product and shipping is not included in the package price.',
+        'Ya, anda perlu sediakan produk untuk creator. Kos produk dan penghantaran tidak termasuk dalam harga pakej.',
+      ),
     },
     {
-      q: T('Is transport charge included?', 'Adakah caj pengangkutan termasuk?'),
-      a: T('No, transport charge is not included.', 'Tidak, caj pengangkutan tidak termasuk.')
-    }
+      q: T('Is transport charge included?', 'Caj transport termasuk ke?'),
+      a: T('No, transport charge is not included.', 'Tidak, caj transport tidak termasuk.'),
+    },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>{T('UGC Content Creation Pricing | BrandKraf', 'Harga Penciptaan Kandungan UGC | BrandKraf')}</title>
-        <meta name="description" content={T('Transparent pricing for authentic User-Generated Content creation. Limited time offers available.', 'Harga telus untuk penciptaan Kandungan Jana Pengguna yang autentik. Tawaran masa terhad tersedia.')} />
+        <title>{T('UGC Content Creation Pricing | BrandKraf', 'Harga Pakej Video UGC | BrandKraf')}</title>
+        <meta name="description" content={T('Transparent monthly pricing for UGC videos: 40 videos for RM2,999 or 120 videos for RM7,999 a month, with scripts, creators and editing included.', 'Harga bulanan yang jelas untuk video UGC: 40 video RM2,999 atau 120 video RM7,999 sebulan, termasuk skrip, creator dan editing.')} />
       </Helmet>
 
       <Header />
@@ -118,13 +107,13 @@ export default function UGCContentCreationPricingPage() {
             className="max-w-3xl mb-16"
           >
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-wide mb-6">
-              {T('Limited Time Offer', 'Tawaran Masa Terhad')}
+              {promo ? T('Limited Time Offer', 'Tawaran Masa Terhad') : T('Monthly packages', 'Pakej bulanan')}
             </div>
-            <h1 className="mb-6">{T('UGC Content Creation Pricing', 'Harga Penciptaan Kandungan UGC')}</h1>
+            <h1 className="mb-6">{T('UGC Content Creation Pricing', 'Harga Pakej Video UGC')}</h1>
             <p className="text-xl text-muted-foreground">
               {T(
                 'Stop scrolling with authentic, high-converting User-Generated Content. We handle sourcing, scripting, shooting, and editing.',
-                'Hentikan susur dengan Kandungan Jana Pengguna yang autentik dan berpenukaran tinggi. Kami mengendalikan pencarian, penulisan skrip, penggambaran, dan penyuntingan.',
+                'Video UGC yang real, yang buat orang berhenti scroll — dan beli. Kami uruskan semuanya: cari creator, tulis skrip, shooting dan editing.',
               )}
             </p>
           </motion.div>
