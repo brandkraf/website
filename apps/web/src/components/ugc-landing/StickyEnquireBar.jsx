@@ -35,17 +35,17 @@ export default function StickyEnquireBar({ heroId, finalId }) {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/90 px-4 pt-3 shadow-[0_-12px_30px_-16px_rgba(15,23,42,0.3)] backdrop-blur-xl transition-[transform,visibility] duration-300 md:hidden',
-        visible ? 'visible translate-y-0' : 'invisible translate-y-full',
+        'fixed inset-x-3 bottom-3 z-40 rounded-[26px] border border-white/10 bg-[#0b0b13]/85 px-4 py-3 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-[transform,opacity,visibility] duration-300 md:hidden',
+        visible ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-[130%] opacity-0',
       )}
-      style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-slate-500">{T('Packages from', 'Pakej dari')}</p>
-          <p className="truncate text-lg font-extrabold leading-tight text-slate-900">
+          <p className="text-[11px] font-medium text-white/50">{T('Packages from', 'Pakej dari')}</p>
+          <p className="truncate text-lg font-extrabold leading-tight text-white">
             {formatRM(FROM_PRICE)}
-            <span className="text-sm font-semibold text-slate-500">{T('/month', '/bulan')}</span>
+            <span className="text-sm font-semibold text-white/50">{T('/month', '/bulan')}</span>
           </p>
         </div>
         <EnquireButton size="md" placement="sticky-bar" tabIndex={visible ? undefined : -1} />

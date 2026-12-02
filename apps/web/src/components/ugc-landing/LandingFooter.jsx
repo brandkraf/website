@@ -20,26 +20,25 @@ export default function LandingFooter() {
   const { lang, t, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const socials = SOCIAL_LINKS.map((s) => ({ ...s, Icon: SOCIAL_ICONS[s.id] })).filter((s) => s.Icon);
+  const row = 'flex items-start gap-3 text-sm text-white/60';
+  const icon = 'mt-0.5 h-4 w-4 shrink-0 text-teal-300/80';
 
   return (
-    <footer className="relative overflow-hidden bg-slate-950 pb-28 pt-14 text-slate-400 md:pb-12">
-      <div className="absolute inset-x-0 top-0 h-1 gradient-animated" />
-      <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brandkraf-teal/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-brandkraf-purple/10 blur-3xl" />
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-[#05050a] pb-32 pt-16 md:pb-14">
+      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 right-0 h-80 w-80 rounded-full bg-purple-600/10 blur-3xl" />
 
-      <div className="container-custom relative grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="container-custom relative grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <span className="inline-block rounded-xl bg-white px-4 py-3">
-            <img src="/brandkraf-wordmark.webp" alt="BrandKraf" width="488" height="96" className="h-7 w-auto" loading="lazy" />
-          </span>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed">
+          <img src="/brandkraf-wordmark-light.webp" alt="BrandKraf" width="488" height="96" className="h-8 w-auto" loading="lazy" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
             {T(
               'BrandKraf is an SSM-registered digital marketing agency in Cheras, Kuala Lumpur — UGC, TikTok, ads and social media for Malaysian brands.',
               'BrandKraf ialah agensi pemasaran digital berdaftar SSM di Cheras, Kuala Lumpur — UGC, TikTok, ads dan media sosial untuk brand Malaysia.',
             )}
           </p>
           {socials.length > 0 && (
-            <div className="mt-5 flex gap-2.5">
+            <div className="mt-6 flex gap-2.5">
               {socials.map(({ id, label, href, Icon }) => (
                 <a
                   key={id}
@@ -47,7 +46,7 @@ export default function LandingFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 ring-1 ring-white/10 transition-all hover:bg-gradient-to-br hover:from-brandkraf-teal hover:to-brandkraf-purple hover:text-white hover:ring-transparent"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-all hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -57,40 +56,40 @@ export default function LandingFooter() {
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">{t('footer.contactInfo')}</p>
-          <ul className="space-y-3 text-sm">
-            <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brandkraf-teal" />
+          <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">{t('footer.contactInfo')}</p>
+          <ul className="space-y-3.5">
+            <li className={row}>
+              <MapPin className={icon} />
               <span className="leading-snug">{OFFICE_LINE_1}<br />{OFFICE_LINE_2}</span>
             </li>
-            <li className="flex items-center gap-2.5">
-              <WhatsAppIcon className="h-4 w-4 shrink-0 text-brandkraf-teal" />
+            <li className={row}>
+              <WhatsAppIcon className={icon} />
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{WHATSAPP_DISPLAY}</a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-brandkraf-teal" />
+            <li className={row}>
+              <Phone className={icon} />
               <a href={`tel:${PHONE_TEL}`} className="transition-colors hover:text-white">{PHONE_DISPLAY}</a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-brandkraf-teal" />
+            <li className={row}>
+              <Mail className={icon} />
               <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
             </li>
           </ul>
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">{t('footer.businessHours')}</p>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-start gap-2.5"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brandkraf-teal" />{t('footer.monFri')}</li>
-            <li className="pl-[1.6rem]">{t('footer.sat')}</li>
-            <li className="pl-[1.6rem]">{t('footer.sun')}</li>
+          <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">{t('footer.businessHours')}</p>
+          <ul className="space-y-2.5 text-sm text-white/60">
+            <li className="flex items-start gap-3"><Clock className={icon} />{t('footer.monFri')}</li>
+            <li className="pl-7">{t('footer.sat')}</li>
+            <li className="pl-7">{t('footer.sun')}</li>
           </ul>
         </div>
       </div>
 
-      <div className="container-custom relative mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-custom relative mt-14 flex flex-col gap-3 border-t border-white/[0.06] pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} BrandKraf. {t('footer.rights')}</p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link to={lp('/privacy-policy')} className="transition-colors hover:text-white">{t('footer.privacy')}</Link>
           <Link to={lp('/terms-and-conditions')} className="transition-colors hover:text-white">{t('footer.terms')}</Link>
           <Link to={lp('/refund-policy')} className="transition-colors hover:text-white">{t('footer.refund')}</Link>

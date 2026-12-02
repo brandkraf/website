@@ -20,3 +20,14 @@ export function trackEnquiry({ placement, pkg, lang } = {}) {
     // ignore — analytics must not get in the way of the enquiry
   }
 }
+
+// Any other GA4 event (e.g. a portfolio video being played). Never throws.
+export function trackEvent(name, params = {}) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', name, { page_path: window.location.pathname, ...params });
+    }
+  } catch {
+    // ignore
+  }
+}

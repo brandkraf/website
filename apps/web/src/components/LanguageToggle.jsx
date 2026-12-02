@@ -5,7 +5,7 @@ import { matchAdLanding } from '@/data/adLandingPages.js';
 
 // Toggles between the EN and BM versions of the CURRENT page by navigating
 // to the same path with/without the /ms prefix.
-export default function LanguageToggle({ className = '' }) {
+export default function LanguageToggle({ className = '', variant = 'light' }) {
   const { pathname, search, hash } = useLocation();
   const { lang } = useLanguage();
 
@@ -15,12 +15,16 @@ export default function LanguageToggle({ className = '' }) {
   const enTo = `${ad ? ad.page.en : base}${search}${hash}`;
   const msTo = `${ad ? ad.page.ms : base === '/' ? '/ms' : `/ms${base}`}${search}${hash}`;
 
+  // `dark` is for dark surfaces (the ads landing page header).
+  const dark = variant === 'dark';
   const item = (active) =>
-    `px-2.5 py-1 transition-colors ${active ? 'bg-brandkraf-teal text-white' : 'text-gray-600 hover:text-brandkraf-teal'}`;
+    dark
+      ? `rounded-full px-3 py-1.5 transition-colors ${active ? 'bg-white text-slate-950' : 'text-white/60 hover:text-white'}`
+      : `px-2.5 py-1 transition-colors ${active ? 'bg-brandkraf-teal text-white' : 'text-gray-600 hover:text-brandkraf-teal'}`;
 
   return (
     <div
-      className={`inline-flex items-center overflow-hidden rounded-lg border border-border text-xs font-bold ${className}`}
+      className={`inline-flex items-center overflow-hidden text-xs font-bold ${dark ? 'gap-0.5 rounded-full border border-white/10 bg-white/[0.04] p-0.5' : 'rounded-lg border border-border'} ${className}`}
       role="group"
       aria-label="Language"
     >

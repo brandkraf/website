@@ -1,13 +1,14 @@
 import React from 'react';
-import { Check } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import CountdownTimer from '@/components/CountdownTimer.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { UGC_PACKAGES, formatRM, packageFeatures, perVideoPrice } from '@/data/ugcPackages.js';
-
-const MAX_PACKAGE_VIDEOS = Math.max(...UGC_PACKAGES.map((p) => p.videos));
+import { UGC_PACKAGES, formatNumber, formatRM, packageFeatures, perVideoPrice } from '@/data/ugcPackages.js';
 import { isPromoActive, promoEndTime } from '@/data/promo.js';
 import EnquireButton from './EnquireButton.jsx';
+import { SpotlightCard } from './primitives.jsx';
+
+const MAX_PACKAGE_VIDEOS = Math.max(...UGC_PACKAGES.map((p) => p.videos));
 
 // A UGC package (from src/data/ugcPackages.js). Pass `pkg` for Starter/Growth, or
 // `custom` for the quote-based package.
@@ -21,89 +22,86 @@ export default function PackageCard({ pkg, custom }) {
   const features = isCustom ? custom.features[lang] || custom.features.en : packageFeatures(pkg, lang);
 
   const body = (
-    <div
+    <SpotlightCard
       className={cn(
-        'relative flex h-full flex-col rounded-[1.65rem] p-7 sm:p-8',
-        isCustom ? 'bg-slate-950 text-white' : 'bg-white text-slate-900',
+        'flex h-full flex-col rounded-[28px] p-7 sm:p-8',
+        popular ? 'bg-[#0e0e18]' : 'border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015]',
       )}
     >
-      {popular && (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-brandkraf-teal to-brandkraf-purple px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brandkraf-purple/30">
-          {T('Most popular', 'Paling popular')}
-        </span>
-      )}
-
-      <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">{item.name[lang] || item.name.en}</h3>
-      <p className={cn('mt-1.5 min-h-[2.5rem] text-sm', isCustom ? 'text-slate-400' : 'text-slate-500')}>
-        {item.tagline[lang] || item.tagline.en}
-      </p>
-
-      <div className="mt-6 min-h-[7.5rem]">
-        {isCustom ? (
-          <>
-            <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">{T('Custom quote', 'Harga ikut keperluan')}</p>
-            <p className="mt-3 text-sm text-slate-400">
-              {T(
-                `More than ${MAX_PACKAGE_VIDEOS} videos, or several creators? We'll price it for you.`,
-                `Nak lebih dari ${MAX_PACKAGE_VIDEOS} video, atau ramai creator? Kami sebut harga untuk anda.`,
-              )}
-            </p>
-          </>
-        ) : (
-          <>
-            {promo && <p className="text-sm font-semibold text-slate-400 line-through">{formatRM(pkg.originalPrice)}</p>}
-            <p className="flex items-baseline gap-1.5">
-              <span className="bg-gradient-to-r from-teal-600 to-purple-600 bg-clip-text text-[2.6rem] font-extrabold leading-none tracking-tight text-transparent sm:text-5xl">
-                {formatRM(pkg.price)}
-              </span>
-              <span className="font-semibold text-slate-500">{T('/month', '/bulan')}</span>
-            </p>
-            <p className="mt-4 inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-sm font-bold text-teal-800 ring-1 ring-teal-600/15">
-              ≈ RM{perVideoPrice(pkg)} {T('per video', 'sevideo')}
-            </p>
-            {promo && <CountdownTimer endsAt={promoEndTime()} />}
-          </>
-        )}
-      </div>
-
-      <ul className="mt-6 flex-1 space-y-3">
-        {features.map((f) => (
-          <li key={f} className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brandkraf-teal to-brandkraf-purple text-white">
-              <Check className="h-3 w-3" strokeWidth={3} />
+      <div className="relative z-[1] flex h-full flex-col">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-xl font-bold tracking-tight text-white">{item.name[lang] || item.name.en}</h3>
+          {popular && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-400 to-purple-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+              <Sparkles className="h-3 w-3" /> {T('Most popular', 'Paling popular')}
             </span>
-            <span className={cn('text-[15px]', isCustom ? 'text-slate-200' : 'text-slate-700')}>{f}</span>
-          </li>
-        ))}
-      </ul>
+          )}
+        </div>
+        <p className="mt-2 min-h-[2.75rem] text-sm leading-relaxed text-white/55">{item.tagline[lang] || item.tagline.en}</p>
 
-      <EnquireButton
-        pkg={item.id}
-        placement="pricing"
-        size="md"
-        variant={isCustom ? 'white' : 'gradient'}
-        className="mt-8 w-full"
-      />
-    </div>
+        <div className="mt-7 min-h-[8.5rem]">
+          {isCustom ? (
+            <>
+              <p className="text-[2rem] font-extrabold leading-tight tracking-tight text-white">{T('Custom quote', 'Harga ikut keperluan')}</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/55">
+                {T(
+                  `More than ${MAX_PACKAGE_VIDEOS} videos, or several creators? We'll price it for you.`,
+                  `Nak lebih dari ${MAX_PACKAGE_VIDEOS} video, atau ramai creator? Kami sebut harga untuk anda.`,
+                )}
+              </p>
+            </>
+          ) : (
+            <>
+              {promo && <p className="text-sm font-semibold text-white/40 line-through">{formatRM(pkg.originalPrice)}</p>}
+              <p className="flex items-baseline gap-1.5">
+                <span className="text-sm font-bold text-white/60">RM</span>
+                <span className="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-6xl">
+                  {formatNumber(pkg.price)}
+                </span>
+                <span className="font-semibold text-white/50">{T('/month', '/bulan')}</span>
+              </p>
+              <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-teal-300/[0.08] px-3 py-1 text-sm font-bold text-teal-200">
+                ≈ RM{perVideoPrice(pkg)} {T('per video', 'sevideo')}
+                <span className="text-white/35">·</span>
+                <span className="text-white/70">
+                  {pkg.videos} {T('videos', 'video')}
+                </span>
+              </p>
+              {promo && <CountdownTimer endsAt={promoEndTime()} />}
+            </>
+          )}
+        </div>
+
+        <div className="my-7 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+
+        <ul className="flex-1 space-y-3.5">
+          {features.map((f) => (
+            <li key={f} className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-purple-500">
+                <Check className="h-3 w-3 text-white" strokeWidth={3} />
+              </span>
+              <span className="text-[15px] text-white/75">{f}</span>
+            </li>
+          ))}
+        </ul>
+
+        <EnquireButton
+          pkg={item.id}
+          placement="pricing"
+          size="md"
+          variant={popular ? 'primary' : isCustom ? 'white' : 'glass'}
+          className="mt-8 w-full"
+        />
+      </div>
+    </SpotlightCard>
   );
 
   if (popular) {
     return (
-      <div className="relative h-full rounded-[1.8rem] bg-gradient-to-b from-brandkraf-teal to-brandkraf-purple p-[2px] shadow-[0_30px_60px_-24px_rgba(139,92,246,0.45)] lg:-translate-y-4">
+      <div className="lp-rim relative h-full rounded-[30px] p-[1.5px] shadow-[0_40px_100px_-40px_rgba(168,85,247,0.7)] lg:-translate-y-5">
         {body}
       </div>
     );
   }
-  return (
-    <div
-      className={cn(
-        'relative h-full overflow-hidden rounded-[1.8rem]',
-        isCustom
-          ? 'shadow-[0_30px_60px_-28px_rgba(15,23,42,0.6)]'
-          : 'border border-slate-200 shadow-[0_24px_50px_-30px_rgba(15,23,42,0.35)]',
-      )}
-    >
-      {body}
-    </div>
-  );
+  return <div className="h-full">{body}</div>;
 }

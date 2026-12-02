@@ -7,6 +7,9 @@ import { UGC_PACKAGES, UGC_CUSTOM } from './ugcPackages.js';
 export const thumbUrl = (guid) => `https://${BUNNY_CDN}/${guid}/thumbnail.jpg`;
 export const embedUrl = (guid) =>
   `https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${guid}?autoplay=true&preload=false`;
+// Bunny "MP4 fallback" renditions (240p / 360p / 480p): the hero loops, hover previews
+// and the lightbox player use these directly, so no iframe player is needed.
+export const mp4Url = (guid, quality = '360p') => `https://${BUNNY_CDN}/${guid}/play_${quality}.mp4`;
 
 // Portfolio filter chips. Clients are grouped by what they sell.
 export const PORTFOLIO_CATEGORIES = [
@@ -81,6 +84,20 @@ export const HERO_AVATARS = [
   pick('klinik-suzana-jb', 0),
   pick('rpg-properties', 0),
 ].filter(Boolean);
+
+// The two moving rows of the video wall — real client videos, mixed niches.
+const WALL = [
+  ['izzah-medispa', 0], ['brightness-apparel', 0], ['goren-goren', 0], ['healora-skincare', 2],
+  ['jml-magic-cues', 2], ['klinik-suzana-jb', 0], ['velora-design', 3], ['aluna-group-spa', 2],
+  ['tok-dagang-emas', 2], ['express-beauty-bar', 1], ['leqlu-cafe', 0], ['the-dentist-hub', 1],
+  ['ghania-skincare', 1], ['iq-lighting', 2], ['matt-senam', 2], ['rpg-properties', 2],
+  ['initial-blue-diving-equipment', 0], ['shining-ray-dental', 1], ['mobhaus-cookies', 2], ['es-laser-aesthetic', 3],
+  ['taqwa-takaful', 1], ['future-heritage-developer', 0], ['marina-island', 2], ['allspark-stevia', 1],
+];
+export const WALL_ROWS = [
+  WALL.slice(0, 12).map(([s, i]) => pick(s, i)).filter(Boolean),
+  WALL.slice(12).map(([s, i]) => pick(s, i)).filter(Boolean),
+];
 
 // Hand-picked first screen of the portfolio: strong thumbnails across niches.
 const FEATURED = [

@@ -3,6 +3,11 @@
 // pages should present them as "brands we've worked with".
 const CDN = 'https://horizons-cdn.hostinger.com/6602f595-c4d7-40bf-a729-a377f9b27c39';
 
+// White transparent silhouette of a logo, for dark backgrounds. Generated from the
+// originals (which sit on white boxes) into public/ugc-landing/logos/, same file name
+// as .webp. A logo added later without a silhouette falls back to its original.
+export const monoLogoUrl = (logo) => `/ugc-landing/logos/${logo.url.split('/').pop().replace(/\.png$/, '.webp')}`;
+
 export const clientLogos = [
   { id: 1, url: `${CDN}/d88b10e3d123a1d831b83172fde9a86f.png`, alt: 'KTM logo' },
   { id: 2, url: `${CDN}/d3fa27bf2552353538a6f925980a6ca4.png`, alt: 'Mitsubishi Corporation logo' },

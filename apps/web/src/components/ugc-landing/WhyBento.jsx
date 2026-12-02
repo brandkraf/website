@@ -1,0 +1,188 @@
+import React, { useRef } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import { Check, Clock, Lightbulb, Repeat2, Wallet, X } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import AnimatedCounter from '@/components/AnimatedCounter.jsx';
+import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
+import { Reveal, SpotlightCard } from './primitives.jsx';
+
+const [STARTER, GROWTH] = UGC_PACKAGES;
+const CARD = 'h-full overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-7 sm:p-9';
+
+function CardIcon({ icon: Icon }) {
+  return (
+    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-teal-400/25 to-purple-500/25 text-white shadow-[0_0_30px_-8px_rgba(45,212,191,0.6)]">
+      <Icon className="h-5 w-5" />
+    </span>
+  );
+}
+
+// "40 videos a month", drawn: forty clips that light up one after another.
+function FortyTiles({ count }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+  const reduce = useReducedMotion();
+  const { lang } = useLanguage();
+  return (
+    // Fixed width: in the card's auto-sized column a fluid width collapses to nothing.
+    <div ref={ref} className="relative mx-auto w-full max-w-[300px] sm:w-[280px]" aria-hidden="true">
+      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
+        {Array.from({ length: count }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              'aspect-[9/16] rounded-[5px] bg-gradient-to-b',
+              i % 3 === 0 ? 'from-teal-300/90 to-teal-500/60' : i % 3 === 1 ? 'from-cyan-300/80 to-indigo-500/60' : 'from-purple-300/90 to-purple-600/60',
+              inView && !reduce ? 'lp-tile-anim' : '',
+              !inView && !reduce ? 'opacity-[0.12]' : '',
+            )}
+            style={inView && !reduce ? { animation: `lp-tile .45s ${i * 38}ms cubic-bezier(.22,1,.36,1) both` } : undefined}
+          />
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="rounded-2xl border border-white/15 bg-[#0b0b13]/80 px-5 py-3 text-center backdrop-blur-xl">
+          <div className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <AnimatedCounter value={count} />
+          </div>
+          <div className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
+            {lang === 'ms' ? 'video baru / bulan' : 'new videos / month'}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function WhyBento() {
+  const { lang } = useLanguage();
+  const T = (en, ms) => (lang === 'ms' ? ms : en);
+
+  const handled = [
+    T('Script & storyboard', 'Skrip & storyboard'),
+    T('Creator / talent', 'Creator / talent'),
+    T('Filming', 'Shooting'),
+    T('Editing & captions', 'Editing & caption'),
+  ];
+  const board = [T('Hook', 'Hook'), T('Problem', 'Masalah'), T('Solution', 'Solusi'), T('CTA', 'CTA')];
+  const compare = [
+    [T('Videographer & editor salaries', 'Gaji videographer & editor'), T('Paid monthly, plus EPF & SOCSO', 'Bayar tiap bulan, + EPF & SOCSO'), T('Included in the package', 'Termasuk dalam pakej')],
+    [T('Talent / creator', 'Talent / creator'), T('Find and pay them yourself', 'Cari & bayar sendiri'), T('From our vetted roster', 'Dari senarai yang kami saring')],
+    [T('Equipment & software', 'Peralatan & software'), T('Buy your own', 'Beli sendiri'), T('Included', 'Termasuk')],
+    [T('Scripts & ideas', 'Skrip & idea'), T('Think them up yourself', 'Fikir sendiri'), T('Our team writes them', 'Team kami tulis')],
+    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), `${STARTER.videos}–${GROWTH.videos} video`],
+  ];
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-6 lg:gap-5">
+      <Reveal className="lg:col-span-4">
+        <SpotlightCard className={CARD}>
+          <div className="relative z-[1] grid items-center gap-9 sm:grid-cols-[1fr_auto] sm:gap-10">
+            <div>
+              <CardIcon icon={Repeat2} />
+              <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('Ads burning out fast?', "Ads cepat 'penat'?")}</h3>
+              <p className="mt-3 max-w-md leading-relaxed text-white/60">
+                {T(
+                  `People tune out when they keep seeing the same video. With ${STARTER.videos} videos a month you always have fresh hooks and angles to test — and you keep the ones that convert.`,
+                  `Orang cepat bosan tengok video yang sama. Dengan ${STARTER.videos} video sebulan, anda sentiasa ada hook & angle baru untuk test — dan teruskan yang paling convert.`,
+                )}
+              </p>
+            </div>
+            <FortyTiles count={STARTER.videos} />
+          </div>
+        </SpotlightCard>
+      </Reveal>
+
+      <Reveal className="lg:col-span-2" delay={0.06}>
+        <SpotlightCard className={CARD}>
+          <div className="relative z-[1]">
+            <CardIcon icon={Clock} />
+            <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{T('No time to film?', 'Takde masa nak shoot?')}</h3>
+            <p className="mt-3 leading-relaxed text-white/60">{T('We handle all of it — you just focus on selling.', 'Kami handle semua — anda fokus jual je.')}</p>
+            <ul className="mt-6 space-y-2.5">
+              {handled.map((h) => (
+                <li key={h} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-sm font-semibold text-white/85">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-purple-500">
+                    <Check className="h-3 w-3 text-white" strokeWidth={3} />
+                  </span>
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </SpotlightCard>
+      </Reveal>
+
+      <Reveal className="lg:col-span-2" delay={0.04}>
+        <SpotlightCard className={CARD}>
+          <div className="relative z-[1]">
+            <CardIcon icon={Lightbulb} />
+            <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{T('Not sure what to post?', 'Tak tahu nak buat content apa?')}</h3>
+            <p className="mt-3 leading-relaxed text-white/60">
+              {T(
+                'Our team writes the script and storyboard for your product — and you approve the creator before filming.',
+                'Team kami tulis skrip & storyboard untuk produk anda — dan anda approve creator sebelum shooting.',
+              )}
+            </p>
+            <div className="mt-7 grid grid-cols-4 gap-2" aria-hidden="true">
+              {board.map((b, i) => (
+                <div key={b} className="flex aspect-[9/14] flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-2">
+                  <span className="text-[10px] font-bold text-teal-300/90">0{i + 1}</span>
+                  <span className="text-[11px] font-semibold leading-tight text-white/80">{b}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SpotlightCard>
+      </Reveal>
+
+      <Reveal className="lg:col-span-4" delay={0.08}>
+        <SpotlightCard className={CARD}>
+          <div className="relative z-[1]">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <CardIcon icon={Wallet} />
+                <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('In-house team too expensive?', 'Hire team in‑house mahal?')}</h3>
+                <p className="mt-3 max-w-md leading-relaxed text-white/60">
+                  {T(
+                    `A whole production team in one monthly price, from ${formatRM(STARTER.price)}.`,
+                    `Satu team produksi lengkap dalam satu harga bulanan, dari ${formatRM(STARTER.price)}.`,
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-7 overflow-hidden rounded-2xl border border-white/[0.08]" role="table" aria-label={T('In-house team vs BrandKraf', 'Team in-house vs BrandKraf')}>
+              <div role="row" className="hidden grid-cols-[1.1fr_1fr_1fr] bg-white/[0.04] text-xs font-bold uppercase tracking-[0.14em] sm:grid">
+                <span role="columnheader" className="px-4 py-3 text-white/40" />
+                <span role="columnheader" className="px-4 py-3 text-white/50">{T('In-house team', 'Team in-house')}</span>
+                <span role="columnheader" className="bg-gradient-to-r from-teal-400/15 to-purple-500/15 px-4 py-3 text-teal-200">BrandKraf</span>
+              </div>
+              {/* Phones: the column header above is hidden, so label the two columns here. */}
+              <div aria-hidden="true" className="grid grid-cols-2 bg-white/[0.04] text-[11px] font-bold uppercase tracking-[0.14em] sm:hidden">
+                <span className="px-4 py-2.5 text-white/50">{T('In-house team', 'Team in-house')}</span>
+                <span className="bg-gradient-to-r from-teal-400/15 to-purple-500/15 px-4 py-2.5 text-teal-200">BrandKraf</span>
+              </div>
+              {compare.map(([label, inhouse, us]) => (
+                <div key={label} role="row" className="grid grid-cols-2 border-t border-white/[0.06] first:border-t-0 sm:grid-cols-[1.1fr_1fr_1fr] sm:first:border-t">
+                  <span role="rowheader" className="col-span-2 px-4 pt-3 text-xs font-bold uppercase tracking-[0.12em] text-white/45 sm:col-span-1 sm:py-3.5 sm:text-sm sm:normal-case sm:tracking-normal sm:text-white/80">
+                    {label}
+                  </span>
+                  <span role="cell" className="flex items-start gap-2 px-4 py-3 text-sm text-white/50 sm:py-3.5">
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-400/80" />
+                    {inhouse}
+                  </span>
+                  <span role="cell" className="flex items-start gap-2 bg-gradient-to-r from-teal-400/[0.08] to-purple-500/[0.08] px-4 py-3 text-sm font-semibold text-white sm:py-3.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" strokeWidth={3} />
+                    {us}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SpotlightCard>
+      </Reveal>
+    </div>
+  );
+}

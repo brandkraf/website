@@ -7,15 +7,17 @@ import { trackEnquiry } from '@/lib/track.js';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 
 const VARIANTS = {
-  gradient:
-    'bg-gradient-to-r from-brandkraf-teal via-brandkraf-purple to-brandkraf-teal bg-[length:200%_100%] bg-left text-white shadow-lg shadow-brandkraf-teal/30 hover:bg-right hover:shadow-xl hover:shadow-brandkraf-purple/30',
-  white: 'bg-white text-teal-800 shadow-xl shadow-slate-950/10 hover:bg-teal-50',
+  // Brand gradient pill with a soft glow and a light sweep.
+  primary:
+    'lp-shine bg-gradient-to-r from-[hsl(175_72%_41%)] via-[hsl(220_75%_58%)] to-[hsl(280_74%_56%)] text-white shadow-[0_10px_40px_-10px_rgba(45,212,191,0.65)] hover:shadow-[0_14px_50px_-10px_rgba(168,85,247,0.7)]',
+  white: 'lp-shine bg-white text-slate-950 shadow-[0_10px_40px_-12px_rgba(255,255,255,0.45)] hover:bg-white/90',
+  glass: 'border border-white/15 bg-white/[0.06] text-white backdrop-blur hover:bg-white/[0.12]',
 };
 
 const SIZES = {
-  sm: 'h-10 gap-2 rounded-xl px-4 text-sm',
-  md: 'h-12 gap-2 rounded-2xl px-6 text-base',
-  lg: 'h-14 gap-2.5 rounded-2xl px-8 text-base sm:text-lg',
+  sm: 'h-10 gap-2 px-4 text-sm',
+  md: 'h-12 gap-2 px-6 text-[15px]',
+  lg: 'h-14 gap-2.5 px-8 text-base sm:text-[17px]',
 };
 
 // "Enquire Now" — opens WhatsApp with a message naming the package (so sales knows
@@ -24,7 +26,7 @@ const SIZES = {
 export default function EnquireButton({
   pkg,
   placement,
-  variant = 'gradient',
+  variant = 'primary',
   size = 'lg',
   className = '',
   label = 'Enquire Now',
@@ -40,14 +42,14 @@ export default function EnquireButton({
       onClick={() => trackEnquiry({ placement, pkg, lang })}
       aria-label={`${label} — WhatsApp`}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center whitespace-nowrap font-bold transition-[background-position,box-shadow,transform,background-color] duration-500 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
-        VARIANTS[variant],
+        'inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center whitespace-nowrap rounded-full font-bold transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40',
+        VARIANTS[variant] || VARIANTS.primary,
         SIZES[size],
         className,
       )}
     >
-      <WhatsAppIcon className={size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} />
-      <span>{label}</span>
+      <WhatsAppIcon className={cn('relative z-[2]', size === 'sm' ? 'h-4 w-4' : 'h-5 w-5')} />
+      <span className="relative z-[2]">{label}</span>
     </a>
   );
 }
