@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
-import { Check, Clock, Lightbulb, Repeat2, Wallet, X } from 'lucide-react';
+import { Check, Clock, FileText, Lightbulb, Repeat2, Wallet, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import AnimatedCounter from '@/components/AnimatedCounter.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
@@ -15,6 +15,60 @@ function CardIcon({ icon: Icon }) {
     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-teal-400/25 to-purple-500/25 text-white shadow-[0_0_30px_-8px_rgba(45,212,191,0.6)]">
       <Icon className="h-5 w-5" />
     </span>
+  );
+}
+
+// A page from one of our scripts: a 30-second video split into hook, problem,
+// solution and CTA. Illustrative — the timing bar fills in when it scrolls into view.
+function ScriptDoc() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+  const reduce = useReducedMotion();
+  const { lang } = useLanguage();
+  const T = (en, ms) => (lang === 'ms' ? ms : en);
+  const show = inView || reduce;
+  const beats = [
+    { from: '0:00', to: '0:03', label: 'Hook', line: T('“Ever felt like this?”', '“Korang pernah rasa macam ni?”'), share: 10, bar: 'from-teal-300 to-teal-400', text: 'text-teal-300' },
+    { from: '0:03', to: '0:10', label: T('Problem', 'Masalah'), line: T("Show the customer's pain point", 'Tunjuk masalah yang pelanggan rasa'), share: 23, bar: 'from-cyan-300 to-sky-400', text: 'text-cyan-300' },
+    { from: '0:10', to: '0:22', label: T('Solution', 'Solusi'), line: T('Your product fixes it, on camera', 'Produk anda selesaikan — depan kamera'), share: 40, bar: 'from-indigo-300 to-violet-400', text: 'text-indigo-300' },
+    { from: '0:22', to: '0:30', label: 'CTA', line: T('“Tap the link and order now!”', '“Klik link & order sekarang!”'), share: 27, bar: 'from-purple-300 to-fuchsia-400', text: 'text-purple-300' },
+  ];
+  return (
+    <div ref={ref} aria-hidden="true" className="rounded-2xl border border-white/10 bg-[#0b0b13]/70 p-4 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)] sm:p-5">
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">
+          <FileText className="h-3.5 w-3.5 text-teal-300" />
+          {T('Script · Video 07', 'Skrip · Video 07')}
+        </span>
+        <span className="rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[11px] font-semibold text-white/60">30s</span>
+      </div>
+      <div className="mt-4 flex h-1.5 gap-1">
+        {beats.map((b, i) => (
+          <span
+            key={b.from}
+            style={{ width: `${b.share}%`, transitionDelay: `${i * 160}ms` }}
+            className={cn('h-full origin-left rounded-full bg-gradient-to-r transition-transform duration-700 ease-out', b.bar, show ? 'scale-x-100' : 'scale-x-0')}
+          />
+        ))}
+      </div>
+      <ol className="mt-2 divide-y divide-white/[0.06]">
+        {beats.map((b, i) => (
+          <li
+            key={b.from}
+            style={{ transitionDelay: `${120 + i * 160}ms` }}
+            className={cn('py-2.5 transition-all duration-500 ease-out', show ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0')}
+          >
+            <span className="flex items-center justify-between">
+              <span className={cn('text-[11px] font-bold uppercase tracking-[0.14em]', b.text)}>{b.label}</span>
+              <span className="font-mono text-[11px] text-white/35">
+                {b.from}–{b.to}
+              </span>
+            </span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-white/80">{b.line}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -65,13 +119,12 @@ export default function WhyBento() {
     T('Filming', 'Shooting'),
     T('Editing & captions', 'Editing & caption'),
   ];
-  const board = [T('Hook', 'Hook'), T('Problem', 'Masalah'), T('Solution', 'Solusi'), T('CTA', 'CTA')];
   const compare = [
     [T('Videographer & editor salaries', 'Gaji videographer & editor'), T('Paid monthly, plus EPF & SOCSO', 'Bayar tiap bulan, + EPF & SOCSO'), T('Included in the package', 'Termasuk dalam pakej')],
     [T('Talent / creator', 'Talent / creator'), T('Find and pay them yourself', 'Cari & bayar sendiri'), T('From our vetted roster', 'Dari senarai yang kami saring')],
     [T('Equipment & software', 'Peralatan & software'), T('Buy your own', 'Beli sendiri'), T('Included', 'Termasuk')],
     [T('Scripts & ideas', 'Skrip & idea'), T('Think them up yourself', 'Fikir sendiri'), T('Our team writes them', 'Team kami tulis')],
-    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), `${STARTER.videos}–${GROWTH.videos} video`],
+    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), T(`${STARTER.videos}–${GROWTH.videos} videos`, `${STARTER.videos}–${GROWTH.videos} video`)],
   ];
 
   return (
@@ -81,7 +134,7 @@ export default function WhyBento() {
           <div className="relative z-[1] grid items-center gap-9 sm:grid-cols-[1fr_auto] sm:gap-10">
             <div>
               <CardIcon icon={Repeat2} />
-              <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('Ads burning out fast?', "Ads cepat 'penat'?")}</h3>
+              <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('Ads burning out fast?', 'Ads cepat ‘penat’?')}</h3>
               <p className="mt-3 max-w-md leading-relaxed text-white/60">
                 {T(
                   `People tune out when they keep seeing the same video. With ${STARTER.videos} videos a month you always have fresh hooks and angles to test — and you keep the ones that convert.`,
@@ -116,7 +169,7 @@ export default function WhyBento() {
 
       <Reveal className="lg:col-span-2" delay={0.04}>
         <SpotlightCard className={CARD}>
-          <div className="relative z-[1]">
+          <div className="relative z-[1] flex h-full flex-col">
             <CardIcon icon={Lightbulb} />
             <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{T('Not sure what to post?', 'Tak tahu nak buat content apa?')}</h3>
             <p className="mt-3 leading-relaxed text-white/60">
@@ -125,13 +178,8 @@ export default function WhyBento() {
                 'Team kami tulis skrip & storyboard untuk produk anda — dan anda approve creator sebelum shooting.',
               )}
             </p>
-            <div className="mt-7 grid grid-cols-4 gap-2" aria-hidden="true">
-              {board.map((b, i) => (
-                <div key={b} className="flex aspect-[9/14] flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-2">
-                  <span className="text-[10px] font-bold text-teal-300/90">0{i + 1}</span>
-                  <span className="text-[11px] font-semibold leading-tight text-white/80">{b}</span>
-                </div>
-              ))}
+            <div className="mt-auto pt-7">
+              <ScriptDoc />
             </div>
           </div>
         </SpotlightCard>
@@ -139,7 +187,7 @@ export default function WhyBento() {
 
       <Reveal className="lg:col-span-4" delay={0.08}>
         <SpotlightCard className={CARD}>
-          <div className="relative z-[1]">
+          <div className="relative z-[1] flex h-full flex-col">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <CardIcon icon={Wallet} />
@@ -153,7 +201,8 @@ export default function WhyBento() {
               </div>
             </div>
 
-            <div className="mt-7 overflow-hidden rounded-2xl border border-white/[0.08]" role="table" aria-label={T('In-house team vs BrandKraf', 'Team in-house vs BrandKraf')}>
+            <div className="mt-auto pt-7" />
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08]" role="table" aria-label={T('In-house team vs BrandKraf', 'Team in-house vs BrandKraf')}>
               <div role="row" className="hidden grid-cols-[1.1fr_1fr_1fr] bg-white/[0.04] text-xs font-bold uppercase tracking-[0.14em] sm:grid">
                 <span role="columnheader" className="px-4 py-3 text-white/40" />
                 <span role="columnheader" className="px-4 py-3 text-white/50">{T('In-house team', 'Team in-house')}</span>

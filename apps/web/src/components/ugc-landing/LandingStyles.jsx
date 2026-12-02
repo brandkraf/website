@@ -24,6 +24,10 @@ const CSS = `
 
 .lp-grain { background-image: ${GRAIN}; background-size: 160px 160px; }
 
+/* Even line lengths: no one-word last lines in paragraphs, balanced headlines. */
+.lp-root p, .lp-root li, .lp-root dd, .lp-root blockquote { text-wrap: pretty; }
+.lp-root h1, .lp-root h2, .lp-root h3 { text-wrap: balance; }
+
 .lp-marquee-track { animation: lp-marquee var(--lp-dur, 40s) linear infinite; will-change: transform; }
 .lp-marquee-track.lp-rev { animation-name: lp-marquee-rev; }
 .lp-marquee:hover .lp-marquee-track, .lp-marquee:focus-within .lp-marquee-track { animation-play-state: paused; }

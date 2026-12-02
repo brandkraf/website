@@ -51,6 +51,11 @@ const PAGE_BG = '#07070c';
 const GRID =
   'pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:72px_72px]';
 
+// Where the page switches between dark and light, the next section slides over the
+// previous one like a sheet: rounded top corners, pulled up into its padding.
+const SHEET = 'relative z-10 -mt-8 rounded-t-[2rem] sm:-mt-10 sm:rounded-t-[2.75rem]';
+const DARK_SHEET = 'bg-[#07070c] shadow-[0_-28px_60px_-28px_rgba(15,23,42,0.45)]';
+
 function WordBand({ words }) {
   const items = [...words, ...words];
   return (
@@ -197,7 +202,7 @@ export default function UGCLandingPage() {
 
   return (
     <VideoLightboxProvider>
-      <div className="min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
+      <div className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
         <Helmet defer={false}>
           <title>{T('UGC Video Packages: 40 Videos a Month | BrandKraf', 'Pakej Video UGC: 40 Video Sebulan | BrandKraf')}</title>
           <meta name="description" content={T('40 UGC videos a month from RM2,999. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', '40 video UGC sebulan dari RM2,999. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
@@ -348,7 +353,7 @@ export default function UGCLandingPage() {
           </section>
 
           {/* ── Proof (light) ────────────────────────────────────────────────── */}
-          <section className="relative bg-[#f4f4f7] py-20 text-slate-950 sm:py-28">
+          <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
             <div className="container-custom">
               <SectionHeading
                 light
@@ -369,7 +374,7 @@ export default function UGCLandingPage() {
           </section>
 
           {/* ── Team ─────────────────────────────────────────────────────────── */}
-          <section className="relative overflow-hidden py-20 sm:py-28">
+          <section className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-28`}>
             <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-teal-500/15 blur-[140px]" />
             <div className="pointer-events-none absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-purple-600/15 blur-[140px]" />
             <div className="container-custom relative">
@@ -428,7 +433,7 @@ export default function UGCLandingPage() {
           </section>
 
           {/* ── How it works (light) ─────────────────────────────────────────── */}
-          <section className="relative bg-[#f4f4f7] py-20 text-slate-950 sm:py-28">
+          <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
             <div className="container-custom grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <Reveal className="lg:sticky lg:top-32 lg:self-start">
                 <Eyebrow light>{T('How it works', 'Cara ia berfungsi')}</Eyebrow>
@@ -487,7 +492,7 @@ export default function UGCLandingPage() {
           </section>
 
           {/* ── Closing CTA ──────────────────────────────────────────────────── */}
-          <section id="final-cta" className="relative overflow-hidden py-24 sm:py-32">
+          <section id="final-cta" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-24 sm:py-32`}>
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-teal-500/25 via-cyan-500/10 to-purple-600/30 blur-[140px]" />
             <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_75%)]`} />
             <Grain />

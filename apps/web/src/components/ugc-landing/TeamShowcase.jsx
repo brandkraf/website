@@ -1,6 +1,5 @@
 import React from 'react';
 import { Quote } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import AnimatedCounter from '@/components/AnimatedCounter.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { FOUNDER, TEAM_SIZE, findMember } from '@/data/team.js';
@@ -13,7 +12,7 @@ function Avatar({ member }) {
   return (
     <div className="flex flex-col items-center text-center">
       <div className="rounded-full bg-gradient-to-br from-teal-300 to-purple-500 p-[2px] shadow-[0_14px_34px_-14px_rgba(45,212,191,0.7)]">
-        <div className="h-[4.5rem] w-[4.5rem] overflow-hidden rounded-full bg-slate-800 sm:h-20 sm:w-20">
+        <div className="h-[4.5rem] w-[4.5rem] overflow-hidden rounded-full bg-slate-800 xl:h-20 xl:w-20">
           <img src={member.image} alt={member.name} width="400" height="400" loading="lazy" decoding="async" className="h-full w-full scale-[1.12] object-cover" />
         </div>
       </div>
@@ -97,9 +96,10 @@ export default function TeamShowcase() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className={cn('mt-10 flex flex-wrap justify-center gap-y-7 sm:justify-start')}>
+          {/* Phones: rows of four, the last row centred. Wider screens: the whole team on one row. */}
+          <div className="mt-10 flex flex-wrap justify-center gap-y-7 sm:flex-nowrap sm:justify-between sm:gap-x-2">
             {team.map((m) => (
-              <div key={m.name} className="w-1/4 px-1 sm:w-auto sm:px-0 sm:pr-7">
+              <div key={m.name} className="w-1/4 min-w-0 px-1 sm:w-auto sm:flex-1 sm:px-0">
                 <Avatar member={m} />
               </div>
             ))}
