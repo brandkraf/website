@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { ChevronDown, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { LANDING_PORTFOLIO, VIDEO_LANGUAGES, mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
+import { LANDING_PORTFOLIO, VIDEO_LANGUAGES, mp4Url, portfolioMessage, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
+import EnquireButton from './EnquireButton.jsx';
 
 // Videos shown before "See more".
 const FIRST = 4;
@@ -79,7 +80,8 @@ function VideoTile({ video, language, label, onOpen }) {
 
 // The portfolio by category: one tab per category that has videos (src/data/ugcLanding.js,
 // LANDING_PORTFOLIO). The first four videos show, the rest behind "See more"; the
-// player steps through the whole category.
+// player steps through the whole category. An Enquire button closes the section, its
+// WhatsApp message naming the category on screen.
 export default function PortfolioGrid() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
@@ -96,6 +98,7 @@ export default function PortfolioGrid() {
   const more = current.videos.length - shown.length;
   const videos = current.videos.map((v) => ({
     ...v,
+    categoryId: current.id,
     client: v.client || languageOf(v) || label(current),
     categoryLabel: [label(current), languageOf(v)].filter(Boolean).join(' · '),
   }));
@@ -151,6 +154,13 @@ export default function PortfolioGrid() {
           </button>
         </div>
       )}
+
+      <div className="mt-12 flex flex-col items-center gap-5 text-center sm:mt-14">
+        <p className="mx-auto text-xl font-bold tracking-tight text-white sm:text-2xl">
+          {T('Want videos like these for your brand?', 'Nak video macam ni untuk brand anda?')}
+        </p>
+        <EnquireButton placement="portfolio" category={current.id} message={portfolioMessage(lang, current.id)} />
+      </div>
     </div>
   );
 }

@@ -13,9 +13,12 @@ import {
   WHATSAPP_DISPLAY,
   whatsappUrl,
 } from '@/data/office.js';
+import { enquiryMessage } from '@/data/ugcLanding.js';
+import { trackEnquiry } from '@/lib/track.js';
 
 // Compact footer for the ads landing page: who we are, how to reach us, legal links.
-// No site navigation on purpose.
+// No site navigation on purpose. Its WhatsApp, phone and email links count as leads
+// too (trackEnquiry, placement "footer").
 export default function LandingFooter() {
   const { lang, t, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
@@ -64,15 +67,35 @@ export default function LandingFooter() {
             </li>
             <li className={row}>
               <WhatsAppIcon className={icon} />
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{WHATSAPP_DISPLAY}</a>
+              <a
+                href={whatsappUrl(enquiryMessage(lang))}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEnquiry({ placement: 'footer', lang })}
+                className="transition-colors hover:text-white"
+              >
+                {WHATSAPP_DISPLAY}
+              </a>
             </li>
             <li className={row}>
               <Phone className={icon} />
-              <a href={`tel:${PHONE_TEL}`} className="transition-colors hover:text-white">{PHONE_DISPLAY}</a>
+              <a
+                href={`tel:${PHONE_TEL}`}
+                onClick={() => trackEnquiry({ placement: 'footer', method: 'phone', lang })}
+                className="transition-colors hover:text-white"
+              >
+                {PHONE_DISPLAY}
+              </a>
             </li>
             <li className={row}>
               <Mail className={icon} />
-              <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={() => trackEnquiry({ placement: 'footer', method: 'email', lang })}
+                className="transition-colors hover:text-white"
+              >
+                {EMAIL}
+              </a>
             </li>
           </ul>
         </div>

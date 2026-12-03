@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { mp4Url, posterUrl } from '@/data/ugcLanding.js';
+import { mp4Url, portfolioMessage, posterUrl } from '@/data/ugcLanding.js';
 import { trackEvent } from '@/lib/track.js';
 import EnquireButton from './EnquireButton.jsx';
 
@@ -102,6 +102,8 @@ function Player({ video, index, total, onPrev, onNext }) {
         <EnquireButton
           size="md"
           placement="lightbox"
+          category={video.categoryId}
+          message={video.categoryId ? portfolioMessage(lang, video.categoryId, video.lang) : undefined}
           label={T('I want videos like this', 'Nak video macam ni')}
           className="flex-1 md:flex-none md:mx-auto"
         />
@@ -120,7 +122,7 @@ export function VideoLightboxProvider({ children }) {
     if (!list || !list.length) return;
     setState({ list, index });
     const v = list[index];
-    trackEvent('portfolio_video_open', { source: source || 'unknown', client: v && v.client });
+    trackEvent('portfolio_video_open', { source: source || 'unknown', client: v && v.client, video_category: v && v.categoryId });
   }, []);
 
   const step = useCallback(

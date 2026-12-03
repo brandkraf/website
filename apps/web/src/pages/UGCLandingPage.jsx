@@ -130,6 +130,13 @@ export default function UGCLandingPage() {
       ),
     },
     {
+      q: T('Not sure which package to pick?', 'Tak pasti nak pilih pakej mana?'),
+      a: T(
+        "Just message us on WhatsApp. Tell us about your product, goals and budget and we'll suggest the right package. You can ask for examples from your industry too.",
+        'Mesej je kami di WhatsApp. Ceritakan produk, target dan bajet anda, kami cadangkan pakej yang sesuai. Boleh minta contoh video dari industri anda sekali.',
+      ),
+    },
+    {
       q: T('Can I choose the creator?', 'Boleh pilih creator?'),
       a: T(
         "Yes. We send you a roster of vetted creators that match your brand's audience, and you approve before filming starts.",
@@ -155,10 +162,10 @@ export default function UGCLandingPage() {
       a: T("No, transport charges aren't included.", 'Tidak, caj transport tidak termasuk.'),
     },
     {
-      q: T('Can I ask for revisions?', 'Boleh minta revision?'),
+      q: T("What if I'm not happy with a video?", 'Kalau tak puas hati dengan video?'),
       a: T(
-        `Yes. Starter includes ${STARTER.revisions} round of revisions and Growth ${GROWTH.revisions}. Custom comes with unlimited revisions.`,
-        `Boleh. Starter termasuk ${STARTER.revisions} kali revision, Growth ${GROWTH.revisions} kali, dan Custom tanpa had.`,
+        `You can ask for revisions: Starter includes ${STARTER.revisions} round, Growth ${GROWTH.revisions}, and Custom comes with unlimited revisions.`,
+        `Anda boleh minta revision: Starter termasuk ${STARTER.revisions} kali, Growth ${GROWTH.revisions} kali, dan Custom tanpa had.`,
       ),
     },
     {

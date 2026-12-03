@@ -4,7 +4,7 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import { UGC_PACKAGES, perVideoPrice } from '@/data/ugcPackages.js';
 import { BRAND_STATS } from '@/data/ugcLanding.js';
-import { Eyebrow, GRID, Grain, Serif } from './primitives.jsx';
+import { GRID, Grain, Serif } from './primitives.jsx';
 import EnquireButton from './EnquireButton.jsx';
 import LogoStrip from './LogoStrip.jsx';
 
@@ -29,16 +29,15 @@ export default function LandingHero({ shell = false }) {
   ];
 
   return (
-    <section id={shell ? undefined : 'top'} className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-40">
+    <section id={shell ? undefined : 'top'} className="relative overflow-hidden pb-14 pt-24 sm:pt-32 lg:pb-20 lg:pt-40">
       <div className="pointer-events-none absolute -left-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-teal-500/20 blur-[130px]" />
       <div className="pointer-events-none absolute -right-48 top-0 h-[44rem] w-[44rem] rounded-full bg-purple-600/25 blur-[140px]" />
       <div className={`${GRID} [mask-image:radial-gradient(ellipse_70%_60%_at_50%_25%,#000_25%,transparent_80%)]`} />
       <Grain />
 
       <div className="container-custom relative flex flex-col items-center text-center">
-        <Eyebrow>{T('UGC video agency · Kuala Lumpur', 'Agensi video UGC · Kuala Lumpur')}</Eyebrow>
-
-        <h1 className="mt-7 text-[2.95rem] font-extrabold leading-[0.95] tracking-[-0.05em] text-white sm:text-[4.3rem] lg:text-[5.5rem]">
+        {/* No eyebrow above the headline: the headline is what must match the ad. */}
+        <h1 className="text-[2.95rem] font-extrabold leading-[0.95] tracking-[-0.05em] text-white sm:text-[4.3rem] lg:text-[5.5rem]">
           <span className="block lg:inline">{T(`${STARTER.videos} UGC videos`, `${STARTER.videos} video UGC`)}</span>{' '}
           <span className="block lg:inline">{T('a month.', 'sebulan.')}</span>
           <Serif gradient className="mt-1 block text-[1.1em] leading-[1]">
@@ -46,15 +45,15 @@ export default function LandingHero({ shell = false }) {
           </Serif>
         </h1>
 
-        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65 sm:text-xl">
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/65 sm:mt-7 sm:text-xl">
           {T(
-            'Scripts, creators, filming and editing: our in-house team makes TikTok & Reels videos that are ready for your ads. You just send the product.',
-            'Skrip, creator, shooting sampai editing: team in-house kami siapkan video TikTok & Reels yang ready untuk ads brand anda. Anda cuma hantar produk.',
+            'Scripts, creators, filming and editing: our in-house team in Kuala Lumpur makes TikTok & Reels videos that are ready for your ads. You just send the product.',
+            'Skrip, creator, shooting sampai editing: team in-house kami di KL siapkan video TikTok & Reels yang ready untuk ads brand anda. Anda cuma hantar produk.',
           )}
         </p>
 
         <div className="w-full">
-          <div id={shell ? undefined : 'hero-cta'} className="mt-9 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div id={shell ? undefined : 'hero-cta'} className="mt-7 flex w-full flex-col items-center gap-3 sm:mt-9 sm:flex-row sm:justify-center">
             <EnquireButton placement="hero" className="w-full sm:w-auto" />
             <a
               href="#pakej"
