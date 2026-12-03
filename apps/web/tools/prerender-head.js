@@ -231,6 +231,21 @@ function pagePreloads(distDir, template, component) {
 // like the site font in index.html, so its headline doesn't reflow when it arrives.
 const LANDING_FONTS = '\t\t<link rel="preload" href="/fonts/instrument-serif-v5-italic-latin.woff2" as="font" type="font/woff2" crossorigin />';
 
+// The stylesheet's @font-face rules again, with font-display: block instead of swap,
+// for the ads landing pages only (later rules win). Those pages paint a static copy
+// of their first screen, then React swaps in an identical live one. With swap, the
+// static copy's first frame can still use the fallback font, whose text is smaller,
+// so Chrome counts the live copy as new, larger content and reports the main content
+// (LCP) only once it appears: about 3.5s instead of 2.1s on a throttled phone. The
+// fonts are preloaded, so blocking costs a frame or two, not seconds.
+function landingFontFaces(distDir, template) {
+  const css = template.match(/<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"/);
+  if (!css) return '';
+  const rules = fs.readFileSync(path.join(distDir, 'assets', css[1]), 'utf8').match(/@font-face\s*\{[^}]*\}/g) || [];
+  const blocking = rules.filter((r) => /font-display:\s*swap/.test(r)).map((r) => r.replace(/font-display:\s*swap/, 'font-display:block'));
+  return blocking.length ? `\t\t<style>${blocking.join('')}</style>` : '';
+}
+
 
 // ---------- crawler-visible body builders ----------
 // Plain semantic HTML (no Tailwind classes): React throws this away on mount, so
@@ -378,6 +393,12 @@ async function main() {
   } catch (err) {
     console.warn('[prerender] ads landing first screens skipped:', err && err.message);
   }
+  let landingFaces = '';
+  try {
+    landingFaces = landingFontFaces(distDir, template);
+  } catch (err) {
+    console.warn('[prerender] landing font rules skipped:', err && err.message);
+  }
   const preloads = new Map();
   for (const [, , component] of adRoutes) {
     if (preloads.has(component)) continue;
@@ -408,7 +429,7 @@ async function main() {
 
     const url = SITE + (routePath === '/' ? '' : routePath);
     const robots = ad ? 'noindex,follow' : null;
-    const headHtml = ad ? [preloads.get(component), LANDING_FONTS].filter(Boolean).join('\n') : null;
+    const headHtml = ad ? [preloads.get(component), LANDING_FONTS, landingFaces].filter(Boolean).join('\n') : null;
     const shellHtml = ad ? shells.get(routePath) : null;
     const html = buildHtml(template, { title, desc, url, robots, lang: pageLang, headHtml, shellHtml });
 
