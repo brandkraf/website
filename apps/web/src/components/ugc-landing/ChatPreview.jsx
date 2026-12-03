@@ -13,7 +13,7 @@ export default function ChatPreview() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const message = enquiryMessage(lang);
   const reply = T(
-    "Hi! Thanks for reaching out to BrandKraf. Tell us a bit about your product and goals — we'll suggest the package that fits best.",
+    "Hi! Thanks for reaching out to BrandKraf. Tell us a bit about your product and goals, and we'll suggest the package that fits best.",
     'Hai! Terima kasih hubungi BrandKraf. Boleh share sikit pasal produk & target anda? Nanti kami cadangkan pakej yang paling sesuai.',
   );
   const ref = useRef(null);

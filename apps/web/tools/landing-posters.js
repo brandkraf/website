@@ -3,10 +3,10 @@
  * Small WebP posters for the UGC ads landing page (/ugc-landing-page).
  *
  * Bunny Stream serves each video's thumbnail.jpg only at full resolution
- * (1080×1920, some 2160×3840: 70–230 KB each) and this pull zone can't resize,
- * while the landing page shows them 120–200 px wide. On phones they were most of
+ * (1080×1920, some 2160×3840: 70 to 230 KB each) and this pull zone can't resize,
+ * while the landing page shows them 120 to 200 px wide. On phones they were most of
  * the page weight. This tool downloads the thumbnails of the videos the page
- * shows first (hero, video wall, first page of every portfolio filter), saves
+ * shows (the drifting thumbnail rows and the portfolio categories), saves
  * them as 360 px wide WebP in public/ugc-landing/posters/, and lists them in
  * src/data/landingPosters.js. posterUrl() in src/data/ugcLanding.js uses that
  * list and falls back to the Bunny thumbnail for every other video.
@@ -23,7 +23,6 @@ import { pathToFileURL } from 'url';
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'ugc-landing', 'posters');
 const LIST_FILE = path.join(ROOT, 'src', 'data', 'landingPosters.js');
-const FIRST_PAGE = 12; // PortfolioGrid shows 12 per page on desktop, 6 on phones
 const WIDTH = 360;
 const HEIGHT = 640;
 
@@ -57,9 +56,8 @@ async function main() {
 
   const guids = [];
   const add = (v) => v && v.guid && !guids.includes(v.guid) && guids.push(v.guid);
-  data.HERO_VIDEOS.forEach(add);
   data.WALL_ROWS.flat().forEach(add);
-  for (const c of data.PORTFOLIO_CATEGORIES) data.portfolioFeed(c.id).slice(0, FIRST_PAGE).forEach(add);
+  for (const c of data.LANDING_PORTFOLIO) c.videos.forEach(add);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'landing-posters-'));

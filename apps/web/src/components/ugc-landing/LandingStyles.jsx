@@ -21,7 +21,6 @@ const CSS = `
 @keyframes lp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
 @keyframes lp-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
-@keyframes lp-ping { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 100% { box-shadow: 0 0 0 12px rgba(45,212,191,0); } }
 @keyframes lp-tile { 0% { opacity: .12; transform: scale(.86); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes lp-caret { 50% { opacity: 0; } }
 
@@ -43,7 +42,6 @@ const CSS = `
 }
 
 .lp-float { animation: lp-float 6s ease-in-out infinite; }
-.lp-ping { animation: lp-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
 .lp-dot { animation: lp-dot 1.2s ease-in-out infinite; }
 .lp-caret { animation: lp-caret 1s step-end infinite; }
 
@@ -74,16 +72,8 @@ const CSS = `
   animation: lp-spin 7s linear infinite;
 }
 
-/* Resting 3D depth of the hero phones and chips, where HeroStage tilts the stage
-   toward the pointer (desktop, mouse, motion allowed). CSS rather than JS so the
-   static first screen in the HTML has it too. */
-@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lp-keep3d { transform-style: preserve-3d; }
-  .lp-z { transform: translateZ(var(--lp-z, 0px)); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .lp-marquee-track, .lp-shine::after, .lp-float, .lp-ping, .lp-dot, .lp-caret, .lp-rim::before,
+  .lp-marquee-track, .lp-shine::after, .lp-float, .lp-dot, .lp-caret, .lp-rim::before,
   .lp-tile-anim { animation: none !important; }
 }
 `;

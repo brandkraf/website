@@ -18,7 +18,7 @@ export default function LogoStrip({ title }) {
   const logos = [...clientLogos, ...clientLogos];
   return (
     <div>
-      {title && <p className="px-4 text-center text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">{title}</p>}
+      {title && <p className="mx-auto px-4 text-center text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">{title}</p>}
       <div className="lp-marquee relative mt-7 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
         <div className="lp-marquee-track flex h-11 w-max items-center gap-12 pr-12 sm:h-[58px] sm:gap-20 sm:pr-20" style={{ '--lp-dur': '60s' }}>
           {logos.map((logo, i) => {

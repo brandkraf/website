@@ -21,7 +21,7 @@ import {
   Building2, HeartHandshake
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { UGC_PACKAGES, UGC_TURNAROUND } from '@/data/ugcPackages.js';
+import { UGC_PACKAGES } from '@/data/ugcPackages.js';
 
 function UGCContentCreationPage() {
   const { lang } = useLanguage();
@@ -49,10 +49,6 @@ function UGCContentCreationPage() {
         T('Authentic, relatable storytelling', 'Gaya bercerita yang real dan relatable'),
         T('Optimized for platform algorithms', 'Disesuaikan dengan algoritma setiap platform'),
         T(
-          `Videos delivered ${UGC_TURNAROUND.en} after we receive your product`,
-          `Video siap ${UGC_TURNAROUND.ms} selepas kami terima produk anda`,
-        ),
-        T(
           `${starter.revisions}–${growth.revisions} revision rounds included (unlimited on Custom)`,
           `${starter.revisions}–${growth.revisions} kali revision termasuk (tanpa had untuk pakej Custom)`,
         ),
@@ -65,7 +61,6 @@ function UGCContentCreationPage() {
       { icon: Award, title: T('Platform Optimized', 'Ikut gaya setiap platform'), description: T('Every video is tailored for TikTok, Instagram, YouTube, and Facebook algorithms.', 'Setiap video disesuaikan untuk algoritma TikTok, Instagram, YouTube dan Facebook.') }
     ],
     timeline: {
-      duration: T(`${UGC_TURNAROUND.en} from product receipt`, `${UGC_TURNAROUND.ms} selepas produk diterima`),
       phases: [
         { title: T('Brief & Strategy', 'Brief & strategi'), description: T('Understanding your product, target audience, and campaign goals.', 'Kami fahamkan produk, target audience dan matlamat kempen anda.') },
         { title: T('Script Development', 'Penulisan skrip'), description: T('Creating authentic scripts that highlight key benefits and pain points.', 'Kami tulis skrip yang real, yang tonjolkan kelebihan produk dan masalah yang ia selesaikan.') },

@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
   Clapperboard,
-  Clock,
   FileText,
   Info,
   PackageCheck,
@@ -31,8 +30,8 @@ import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
 import LandingFooter from '@/components/ugc-landing/LandingFooter.jsx';
-import { UGC_CUSTOM, UGC_PACKAGES, UGC_TURNAROUND, formatRM } from '@/data/ugcPackages.js';
-import { PORTFOLIO_TOTALS, WALL_ROWS } from '@/data/ugcLanding.js';
+import { UGC_CUSTOM, UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
+import { PORTFOLIO_READY, UGC_TESTIMONIALS, WALL_ROWS } from '@/data/ugcLanding.js';
 
 // Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
 // the BM page ads link to, /en/ugc-landing-page the English one. No site navigation;
@@ -68,6 +67,7 @@ export default function UGCLandingPage() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const rootRef = useRef(null);
+  const hasProof = UGC_TESTIMONIALS.length > 0;
 
   // Take over from the static first screen built into the HTML (see staticShell.js).
   useLayoutEffect(() => adoptStaticShell(rootRef.current), []);
@@ -111,17 +111,13 @@ export default function UGCLandingPage() {
     {
       icon: PackageCheck,
       title: T('Get your videos', 'Terima video'),
-      body: T(
-        `Videos are ready ${UGC_TURNAROUND.en} after the product arrives, with revisions included.`,
-        `Video siap ${UGC_TURNAROUND.ms} selepas produk sampai, dengan revision termasuk.`,
-      ),
+      body: T('We send you the edited videos, with revisions included.', 'Kami hantar video yang dah siap edit, dengan revision termasuk.'),
     },
   ];
 
   const assurances = [
     { icon: ShieldCheck, text: T('Usage rights included', 'Hak guna termasuk') },
-    { icon: RefreshCw, text: T(`${STARTER.revisions}–${GROWTH.revisions} revision rounds`, `${STARTER.revisions}–${GROWTH.revisions} kali revision`) },
-    { icon: Clock, text: T(`Ready in ${UGC_TURNAROUND.en}`, `Siap ${UGC_TURNAROUND.ms}`) },
+    { icon: RefreshCw, text: T(`${STARTER.revisions}-${GROWTH.revisions} revision rounds`, `${STARTER.revisions}-${GROWTH.revisions} kali revision`) },
     { icon: UserCheck, text: T('You approve the creator', 'Anda approve creator') },
   ];
 
@@ -134,17 +130,10 @@ export default function UGCLandingPage() {
       ),
     },
     {
-      q: T('When do I get the videos?', 'Bila saya dapat video?'),
-      a: T(
-        `Usually ${UGC_TURNAROUND.en} from when the creator receives your product.`,
-        `Biasanya ${UGC_TURNAROUND.ms} dari masa creator terima produk anda.`,
-      ),
-    },
-    {
       q: T('Can I choose the creator?', 'Boleh pilih creator?'),
       a: T(
         "Yes. We send you a roster of vetted creators that match your brand's audience, and you approve before filming starts.",
-        'Boleh. Kami bagi senarai creator yang dah disaring dan sesuai dengan audience brand anda — anda approve dulu sebelum shooting.',
+        'Boleh. Kami bagi senarai creator yang dah disaring dan sesuai dengan audience brand anda, dan anda approve dulu sebelum shooting.',
       ),
     },
     {
@@ -175,22 +164,22 @@ export default function UGCLandingPage() {
     {
       q: T('Can I use the videos in my ads?', 'Video boleh guna untuk ads?'),
       a: T(
-        'Yes — usage rights are included in every package, so you can post the videos and run them as ads. Need perpetual rights? Choose the Custom package.',
-        'Boleh — hak guna termasuk dalam setiap pakej, jadi anda boleh post dan run sebagai ads. Nak hak guna kekal (perpetual)? Pilih pakej Custom.',
+        'Yes. Usage rights are included in every package, so you can post the videos and run them as ads. Need perpetual rights? Choose the Custom package.',
+        'Boleh. Hak guna termasuk dalam setiap pakej, jadi anda boleh post dan run sebagai ads. Nak hak guna kekal (perpetual)? Pilih pakej Custom.',
       ),
     },
     {
       q: T('Which platforms are the videos for?', 'Video ni untuk platform apa?'),
       a: T(
-        'TikTok, Instagram Reels, YouTube Shorts and Facebook — delivered with basic editing and captions.',
-        'TikTok, Instagram Reels, YouTube Shorts dan Facebook — siap dengan editing asas & caption.',
+        'TikTok, Instagram Reels, YouTube Shorts and Facebook, delivered with basic editing and captions.',
+        'TikTok, Instagram Reels, YouTube Shorts dan Facebook, siap dengan editing asas & caption.',
       ),
     },
   ];
 
   const hours = T(
-    'We reply during business hours: Mon–Fri 9am–6pm, Sat 10am–4pm.',
-    'Kami balas dalam waktu pejabat: Isnin–Jumaat 9 pagi–6 petang, Sabtu 10 pagi–4 petang.',
+    'We reply during business hours: Mon to Fri 9am to 6pm, Sat 10am to 4pm.',
+    'Kami balas dalam waktu pejabat: Isnin hingga Jumaat 9 pagi hingga 6 petang, Sabtu 10 pagi hingga 4 petang.',
   );
 
   return (
@@ -219,7 +208,6 @@ export default function UGCLandingPage() {
                     <Serif gradient>{T('Every clip is real client work.', 'Semua video client sebenar.')}</Serif>
                   </>
                 }
-                intro={T('Tap any video to watch it — with sound.', 'Tekan mana-mana video untuk tengok — siap dengan bunyi.')}
               />
             </div>
             <VideoWall rows={WALL_ROWS} />
@@ -242,53 +230,46 @@ export default function UGCLandingPage() {
             </div>
           </section>
 
-          {/* ── Portfolio ────────────────────────────────────────────────────── */}
-          <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
-            <div className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-purple-600/15 blur-[140px]" />
-            <div className="container-custom relative">
-              <SectionHeading
-                eyebrow={T('Our portfolio', 'Portfolio kami')}
-                title={
-                  <>
-                    {T(
-                      `${PORTFOLIO_TOTALS.videos} videos for ${PORTFOLIO_TOTALS.brands} brands.`,
-                      `${PORTFOLIO_TOTALS.videos} video untuk ${PORTFOLIO_TOTALS.brands} brand.`,
-                    )}{' '}
-                    <Serif gradient>{T('Pick your niche.', 'Pilih niche anda.')}</Serif>
-                  </>
-                }
-                intro={T(
-                  'From F&B and skincare to clinics and property — hover to preview, tap to watch.',
-                  'Dari F&B, skincare, klinik sampai hartanah — tekan mana-mana video untuk tengok.',
-                )}
-              />
-              <PortfolioGrid />
-            </div>
-          </section>
+          {/* ── Portfolio (hidden until LANDING_PORTFOLIO has videos) ──────────── */}
+          {PORTFOLIO_READY && (
+            <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
+              <div className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-purple-600/15 blur-[140px]" />
+              <div className="container-custom relative">
+                <SectionHeading
+                  eyebrow={T('Our portfolio', 'Portfolio kami')}
+                  title={
+                    <>
+                      {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
+                    </>
+                  }
+                  intro={T('Pick a category and tap a video to watch.', 'Pilih kategori, tekan video untuk tengok.')}
+                />
+                <PortfolioGrid />
+              </div>
+            </section>
+          )}
 
-          {/* ── Proof (light) ────────────────────────────────────────────────── */}
-          <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
-            <div className="container-custom">
-              <SectionHeading
-                light
-                eyebrow={T('Real results', 'Bukti sebenar')}
-                title={
-                  <>
-                    {T('Messages from our clients,', 'Mesej daripada client kami,')}{' '}
-                    <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
-                  </>
-                }
-                intro={T(
-                  'Results from Meta Ads campaigns run by the BrandKraf team: numbers from Ads Manager, messages exactly as the clients sent them.',
-                  'Hasil kempen Meta Ads yang diurus oleh team BrandKraf: nombor dari Ads Manager, mesej asal dari client.',
-                )}
-              />
-              <ClientProof />
-            </div>
-          </section>
+          {/* ── Proof (light; hidden until UGC_TESTIMONIALS has entries) ────────── */}
+          {hasProof && (
+            <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
+              <div className="container-custom">
+                <SectionHeading
+                  light
+                  eyebrow={T('Real results', 'Bukti sebenar')}
+                  title={
+                    <>
+                      {T('Messages from our clients,', 'Mesej daripada client kami,')}{' '}
+                      <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
+                    </>
+                  }
+                />
+                <ClientProof />
+              </div>
+            </section>
+          )}
 
           {/* ── Team ─────────────────────────────────────────────────────────── */}
-          <section className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-28`}>
+          <section className={`${hasProof ? `${SHEET} ${DARK_SHEET}` : 'relative border-t border-white/[0.06]'} overflow-hidden py-20 sm:py-28`}>
             <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-teal-500/15 blur-[140px]" />
             <div className="pointer-events-none absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-purple-600/15 blur-[140px]" />
             <div className="container-custom relative">
@@ -317,8 +298,8 @@ export default function UGCLandingPage() {
                   </>
                 }
                 intro={T(
-                  'Clear monthly pricing — the more videos, the less each one costs.',
-                  'Harga bulanan yang jelas — lagi banyak video, lagi murah sevideo.',
+                  'Clear monthly pricing. The more videos, the less each one costs.',
+                  'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.',
                 )}
               />
               <div className="mx-auto grid max-w-6xl items-stretch gap-5 pt-2 md:grid-cols-3 lg:gap-6">
@@ -338,8 +319,8 @@ export default function UGCLandingPage() {
                 <Info className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   {T(
-                    `Product cost, product shipping and transport charges aren't included. Videos are ready ${UGC_TURNAROUND.en} after the creator receives your product.`,
-                    `Kos produk, penghantaran produk & caj transport tidak termasuk. Video siap ${UGC_TURNAROUND.ms} selepas creator terima produk anda.`,
+                    "Product cost, product shipping and transport charges aren't included.",
+                    'Kos produk, penghantaran produk & caj transport tidak termasuk.',
                   )}
                 </span>
               </p>
@@ -357,8 +338,8 @@ export default function UGCLandingPage() {
                 </h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
                   {T(
-                    'No briefs to write, no forms. Message us, approve the creator, send your product — we do the rest.',
-                    'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk — selebihnya kami buat.',
+                    'No briefs to write, no forms. Message us, approve the creator, send your product. We do the rest.',
+                    'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk. Selebihnya kami buat.',
                   )}
                 </p>
                 <EnquireButton placement="process" className="mt-8" />
@@ -379,7 +360,7 @@ export default function UGCLandingPage() {
                   <div className="mt-8 rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
                     <p className="text-lg font-bold text-slate-950">{T('Still have a question?', 'Masih ada soalan?')}</p>
                     <p className="mt-2 leading-relaxed text-slate-600">
-                      {T('Chat with the BrandKraf team on WhatsApp — no forms.', 'Chat terus dengan team BrandKraf di WhatsApp — takde borang.')}
+                      {T('Chat with the BrandKraf team on WhatsApp. No forms.', 'Chat terus dengan team BrandKraf di WhatsApp. Takde borang.')}
                     </p>
                     <EnquireButton placement="faq" size="md" className="mt-6" />
                   </div>
@@ -418,8 +399,8 @@ export default function UGCLandingPage() {
                 </h2>
                 <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/65 lg:mx-0">
                   {T(
-                    "Chat with our team on WhatsApp — we'll suggest the right package for your brand.",
-                    'Chat dengan team kami di WhatsApp — kami cadangkan pakej yang sesuai untuk brand anda.',
+                    "Chat with our team on WhatsApp and we'll suggest the right package for your brand.",
+                    'Chat dengan team kami di WhatsApp, kami cadangkan pakej yang sesuai untuk brand anda.',
                   )}
                 </p>
                 <div className="mt-9 flex flex-col items-center gap-4 lg:items-start">

@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { PORTFOLIO_CATEGORIES, mp4Url, posterUrl } from '@/data/ugcLanding.js';
+import { mp4Url, posterUrl } from '@/data/ugcLanding.js';
 import { trackEvent } from '@/lib/track.js';
 import EnquireButton from './EnquireButton.jsx';
 
@@ -16,7 +16,6 @@ function Player({ video, index, total, onPrev, onNext }) {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const ref = useRef(null);
   const [muted, setMuted] = useState(false);
-  const category = PORTFOLIO_CATEGORIES.find((c) => c.id === video.category);
 
   // Try to play with sound (the click that opened us usually allows it); if the
   // browser refuses, play muted and offer a tap-to-unmute button.
@@ -52,7 +51,8 @@ function Player({ video, index, total, onPrev, onNext }) {
         <div className="min-w-0">
           <Dialog.Title className="truncate text-base font-bold">{video.client}</Dialog.Title>
           <Dialog.Description className="text-xs text-white/55">
-            {category ? (lang === 'ms' ? category.ms : category.en) : ''} · {index + 1} / {total}
+            {video.categoryLabel ? `${video.categoryLabel} · ` : ''}
+            {index + 1} / {total}
           </Dialog.Description>
         </div>
         <Dialog.Close className={navBtn} aria-label={T('Close video', 'Tutup video')}>

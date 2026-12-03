@@ -40,7 +40,7 @@ export default function EnquireButton({
       rel="noopener noreferrer"
       tabIndex={tabIndex}
       onClick={() => trackEnquiry({ placement, pkg, lang })}
-      aria-label={`${label} — WhatsApp`}
+      aria-label={`${label}, WhatsApp`}
       className={cn(
         'inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center whitespace-nowrap rounded-full font-bold transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40',
         VARIANTS[variant] || VARIANTS.primary,

@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import LanguageToggle from '@/components/LanguageToggle.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { PORTFOLIO_READY } from '@/data/ugcLanding.js';
 import EnquireButton from './EnquireButton.jsx';
 
 // Floating glass header for the ads landing page: logo, in-page links, language
@@ -22,10 +23,10 @@ export default function LandingHeader() {
   }, []);
 
   const links = [
-    { href: '#portfolio', label: T('Portfolio', 'Portfolio') },
+    PORTFOLIO_READY && { href: '#portfolio', label: T('Portfolio', 'Portfolio') },
     { href: '#pakej', label: T('Packages', 'Pakej') },
     { href: '#faq', label: 'FAQ' },
-  ];
+  ].filter(Boolean);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">

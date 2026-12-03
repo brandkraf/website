@@ -1,6 +1,6 @@
 // Content for the /ugc-landing-page ads page (src/pages/UGCLandingPage.jsx) that isn't
-// copy: which real portfolio videos it shows, how clients are grouped, and the
-// pre-filled WhatsApp messages. Offer facts live in ugcPackages.js.
+// copy: the headline numbers, which real client videos it shows, and the pre-filled
+// WhatsApp messages. Offer facts live in ugcPackages.js.
 import { BUNNY_CDN, BUNNY_LIBRARY_ID, portfolioClients } from './portfolioVideos.js';
 import { UGC_PACKAGES, UGC_CUSTOM } from './ugcPackages.js';
 import { LANDING_POSTERS } from './landingPosters.js';
@@ -21,48 +21,9 @@ export const embedUrl = (guid) =>
 // and the lightbox player use these directly, so no iframe player is needed.
 export const mp4Url = (guid, quality = '360p') => `https://${BUNNY_CDN}/${guid}/play_${quality}.mp4`;
 
-// Portfolio filter chips. Clients are grouped by what they sell.
-export const PORTFOLIO_CATEGORIES = [
-  { id: 'all', en: 'All', ms: 'Semua' },
-  { id: 'fnb', en: 'F&B', ms: 'F&B' },
-  { id: 'beauty', en: 'Beauty', ms: 'Kecantikan' },
-  { id: 'clinic', en: 'Clinics', ms: 'Klinik' },
-  { id: 'property', en: 'Property & Home', ms: 'Hartanah & Rumah' },
-  { id: 'finance', en: 'Finance', ms: 'Kewangan' },
-  { id: 'more', en: 'More', ms: 'Lain-lain' },
-];
-
-const CLIENT_CATEGORY = {
-  'allspark-stevia': 'fnb',
-  'goren-goren': 'fnb',
-  'leqlu-cafe': 'fnb',
-  'mobhaus-cookies': 'fnb',
-  'nachi-toddy': 'fnb',
-  'aluna-group-spa': 'beauty',
-  'express-beauty-bar': 'beauty',
-  'ghania-skincare': 'beauty',
-  'healora-skincare': 'beauty',
-  'clinic-dr-sonia': 'clinic',
-  'es-laser-aesthetic': 'clinic',
-  'izzah-medispa': 'clinic',
-  'klinik-suzana-jb': 'clinic',
-  'matt-senam': 'clinic',
-  'shining-ray-dental': 'clinic',
-  'the-dentist-hub': 'clinic',
-  'zaim-healthcare': 'clinic',
-  'future-heritage-developer': 'property',
-  'iq-lighting': 'property',
-  'rpg-properties': 'property',
-  'velora-design': 'property',
-  'ambika-insurance-leader': 'finance',
-  'taqwa-takaful': 'finance',
-  'tok-dagang-emas': 'finance',
-  'brightness-apparel': 'more',
-  'initial-blue-diving-equipment': 'more',
-  'jml-magic-cues': 'more',
-  'marina-island': 'more',
-  'qurban-aid': 'more',
-};
+// Headline numbers, as BrandKraf states them (2026-12-03): more than 1,000 videos
+// produced, for 200+ brands.
+export const BRAND_STATS = { videos: '1,000+', brands: '200+' };
 
 const clients = portfolioClients.filter((c) => c.videos && c.videos.length > 0);
 const bySlug = Object.fromEntries(clients.map((c) => [c.slug, c]));
@@ -73,29 +34,11 @@ function pick(slug, index) {
   const c = bySlug[slug];
   const v = c && c.videos[index];
   if (!v) return null;
-  return { guid: v.guid, title: v.title, client: c.client, slug, category: CLIENT_CATEGORY[slug] || 'more' };
+  return { guid: v.guid, title: v.title, client: c.client, slug };
 }
 
-export const PORTFOLIO_TOTALS = {
-  videos: clients.reduce((n, c) => n + c.videos.length, 0),
-  brands: clients.length,
-};
-
-// The three phones in the hero (left, centre, right) and the faces in its trust row.
-export const HERO_VIDEOS = [
-  pick('healora-skincare', 0),
-  pick('allspark-stevia', 0),
-  pick('shining-ray-dental', 0),
-].filter(Boolean);
-
-export const HERO_AVATARS = [
-  pick('ghania-skincare', 0),
-  pick('tok-dagang-emas', 1),
-  pick('klinik-suzana-jb', 0),
-  pick('rpg-properties', 0),
-].filter(Boolean);
-
-// The two moving rows of the video wall — real client videos, mixed niches.
+// The two drifting rows of thumbnails ("Ini bukan stock footage"): real client videos,
+// mixed niches. Pictures only, nothing plays.
 const WALL = [
   ['izzah-medispa', 0], ['brightness-apparel', 0], ['goren-goren', 0], ['healora-skincare', 2],
   ['jml-magic-cues', 2], ['klinik-suzana-jb', 0], ['velora-design', 3], ['aluna-group-spa', 2],
@@ -109,55 +52,23 @@ export const WALL_ROWS = [
   WALL.slice(12).map(([s, i]) => pick(s, i)).filter(Boolean),
 ];
 
-// Hand-picked first screen of the portfolio: strong thumbnails across niches.
-const FEATURED = [
-  ['allspark-stevia', 2],
-  ['ghania-skincare', 0],
-  ['rpg-properties', 0],
-  ['izzah-medispa', 3],
-  ['goren-goren', 0],
-  ['taqwa-takaful', 2],
-  ['healora-skincare', 1],
-  ['jml-magic-cues', 0],
-  ['shining-ray-dental', 2],
-  ['velora-design', 1],
-  ['tok-dagang-emas', 1],
-  ['mobhaus-cookies', 0],
-];
+// The portfolio section: four categories, four videos each, chosen by BrandKraf.
+// `videos` lists Bunny Stream videos from library 717589 (BUNNY_LIBRARY_ID), as
+// { guid, client? }. A category without videos isn't shown, and the whole section
+// (with its menu link) stays hidden until at least one category has videos.
+// After adding videos, run tools/landing-posters.js for their small posters.
+export const LANDING_PORTFOLIO = [
+  { id: 'product', en: 'Product', ms: 'Produk', videos: [] },
+  { id: 'service', en: 'Service', ms: 'Servis', videos: [] },
+  { id: 'personal-branding', en: 'Personal Branding', ms: 'Personal Branding', videos: [] },
+  { id: 'public-opinion', en: 'Public Opinion', ms: 'Public Opinion', videos: [] },
+].map((c) => ({ ...c, videos: c.videos.filter((v) => v && v.guid) }));
 
-// Videos for a category: featured picks first, then everything else round-robin
-// across clients, so every "Show more" page mixes brands instead of showing 40
-// videos of one client in a row.
-export function portfolioFeed(category = 'all') {
-  const inCat = (v) => category === 'all' || v.category === category;
-  const featured = FEATURED.map(([s, i]) => pick(s, i)).filter((v) => v && inCat(v));
-  const seen = new Set(featured.map((v) => v.guid));
-  const pool = clients.filter((c) => category === 'all' || (CLIENT_CATEGORY[c.slug] || 'more') === category);
-  const longest = Math.max(0, ...pool.map((c) => c.videos.length));
-  const rest = [];
-  for (let i = 0; i < longest; i += 1) {
-    for (const c of pool) {
-      const v = c.videos[i] && pick(c.slug, i);
-      if (v && !seen.has(v.guid)) rest.push(v);
-    }
-  }
-  return [...featured, ...rest];
-}
+export const PORTFOLIO_READY = LANDING_PORTFOLIO.some((c) => c.videos.length > 0);
 
-// Team members shown on the landing page, in order.
-export const LANDING_TEAM = [
-  'Muhammad Marzuk',
-  'Ahmad Harith',
-  'Muhd Haziq',
-  'Luqman',
-  'Daniel Dean',
-  'Norafieza',
-  'Muhd Shauqi',
-  'Muhd Najmi',
-];
-
-// UGC client testimonials. Add them here when you have them — the landing page shows
-// them above the WhatsApp results automatically (nothing renders while it's empty):
+// UGC client testimonials. Add them here when you have them: the landing page shows
+// them as WhatsApp messages in its "Bukti sebenar" section, which is hidden while
+// this list is empty:
 //   { name: 'Aisyah', company: 'Brand Sdn Bhd', quote: { ms: '...', en: '...' } },
 export const UGC_TESTIMONIALS = [];
 

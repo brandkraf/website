@@ -1,14 +1,12 @@
 // UGC offer — the single source of truth for every page that describes it: the UGC
 // pricing page, the UGC service page and the /ugc-landing-page ads page. Those pages used
-// to carry their own copies and drifted apart (5–7 vs 14–21 days, "unlimited
-// revisions" vs 1–2 rounds, "diverse creators" vs 1 creator), so change the offer HERE
-// and nowhere else.
+// to carry their own copies and drifted apart ("unlimited revisions" vs 1-2 rounds,
+// "diverse creators" vs 1 creator), so change the offer HERE and nowhere else.
+//
+// No delivery time is stated anywhere (BrandKraf's call, 2026-12-03).
 //
 // Prices are RM per month. `originalPrice` is only shown while a real promotion is
 // running — see src/data/promo.js.
-
-// Delivery time, counted from when the creator receives the client's product.
-export const UGC_TURNAROUND = { en: '14–21 days', ms: '14–21 hari' };
 
 export const UGC_PACKAGES = [
   {

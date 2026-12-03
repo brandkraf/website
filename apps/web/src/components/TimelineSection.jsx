@@ -24,9 +24,11 @@ function TimelineSection({ phases, duration }) {
               <>Project <span className="text-gradient">timeline</span></>
             )}
           </h2>
-          <p className="inline-flex items-center rounded-full border border-brandkraf-teal/20 bg-brandkraf-teal/5 px-4 py-2 text-base font-semibold text-brandkraf-teal">
-            {T('Estimated Duration:', 'Anggaran Tempoh:')} {duration}
-          </p>
+          {duration && (
+            <p className="inline-flex items-center rounded-full border border-brandkraf-teal/20 bg-brandkraf-teal/5 px-4 py-2 text-base font-semibold text-brandkraf-teal">
+              {T('Estimated Duration:', 'Anggaran Tempoh:')} {duration}
+            </p>
+          )}
         </motion.div>
 
         <div className="relative ml-4 space-y-12 border-l-2 border-brandkraf-teal/20 md:left-1/2 md:ml-0 md:-translate-x-1/2">

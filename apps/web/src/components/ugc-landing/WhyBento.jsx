@@ -30,7 +30,7 @@ function ScriptDoc() {
   const beats = [
     { from: '0:00', to: '0:03', label: 'Hook', line: T('“Ever felt like this?”', '“Korang pernah rasa macam ni?”'), share: 10, bar: 'from-teal-300 to-teal-400', text: 'text-teal-300' },
     { from: '0:03', to: '0:10', label: T('Problem', 'Masalah'), line: T("Show the customer's pain point", 'Tunjuk masalah yang pelanggan rasa'), share: 23, bar: 'from-cyan-300 to-sky-400', text: 'text-cyan-300' },
-    { from: '0:10', to: '0:22', label: T('Solution', 'Solusi'), line: T('Your product fixes it, on camera', 'Produk anda selesaikan — depan kamera'), share: 40, bar: 'from-indigo-300 to-violet-400', text: 'text-indigo-300' },
+    { from: '0:10', to: '0:22', label: T('Solution', 'Solusi'), line: T('Your product fixes it, on camera', 'Produk anda selesaikan, depan kamera'), share: 40, bar: 'from-indigo-300 to-violet-400', text: 'text-indigo-300' },
     { from: '0:22', to: '0:30', label: 'CTA', line: T('“Tap the link and order now!”', '“Klik link & order sekarang!”'), share: 27, bar: 'from-purple-300 to-fuchsia-400', text: 'text-purple-300' },
   ];
   return (
@@ -61,7 +61,7 @@ function ScriptDoc() {
             <span className="flex items-center justify-between">
               <span className={cn('text-[11px] font-bold uppercase tracking-[0.14em]', b.text)}>{b.label}</span>
               <span className="font-mono text-[11px] text-white/35">
-                {b.from}–{b.to}
+                {b.from}-{b.to}
               </span>
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-white/80">{b.line}</span>
@@ -124,7 +124,7 @@ export default function WhyBento() {
     [T('Talent / creator', 'Talent / creator'), T('Find and pay them yourself', 'Cari & bayar sendiri'), T('From our vetted roster', 'Dari senarai yang kami saring')],
     [T('Equipment & software', 'Peralatan & software'), T('Buy your own', 'Beli sendiri'), T('Included', 'Termasuk')],
     [T('Scripts & ideas', 'Skrip & idea'), T('Think them up yourself', 'Fikir sendiri'), T('Our team writes them', 'Team kami tulis')],
-    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), T(`${STARTER.videos}–${GROWTH.videos} videos`, `${STARTER.videos}–${GROWTH.videos} video`)],
+    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), T(`${STARTER.videos}-${GROWTH.videos} videos`, `${STARTER.videos}-${GROWTH.videos} video`)],
   ];
 
   return (
@@ -137,8 +137,8 @@ export default function WhyBento() {
               <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('Ads burning out fast?', 'Ads cepat ‘penat’?')}</h3>
               <p className="mt-3 max-w-md leading-relaxed text-white/60">
                 {T(
-                  `People tune out when they keep seeing the same video. With ${STARTER.videos} videos a month you always have fresh hooks and angles to test — and you keep the ones that convert.`,
-                  `Orang cepat bosan tengok video yang sama. Dengan ${STARTER.videos} video sebulan, anda sentiasa ada hook & angle baru untuk test — dan teruskan yang paling convert.`,
+                  `People tune out when they keep seeing the same video. With ${STARTER.videos} videos a month you always have fresh hooks and angles to test, and you keep the ones that convert.`,
+                  `Orang cepat bosan tengok video yang sama. Dengan ${STARTER.videos} video sebulan, anda sentiasa ada hook & angle baru untuk test, dan teruskan yang paling convert.`,
                 )}
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function WhyBento() {
           <div className="relative z-[1]">
             <CardIcon icon={Clock} />
             <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{T('No time to film?', 'Takde masa nak shoot?')}</h3>
-            <p className="mt-3 leading-relaxed text-white/60">{T('We handle all of it — you just focus on selling.', 'Kami handle semua — anda fokus jual je.')}</p>
+            <p className="mt-3 leading-relaxed text-white/60">{T('We handle all of it. You just focus on selling.', 'Kami handle semua. Anda fokus jual je.')}</p>
             <ul className="mt-6 space-y-2.5">
               {handled.map((h) => (
                 <li key={h} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-sm font-semibold text-white/85">
@@ -174,8 +174,8 @@ export default function WhyBento() {
             <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{T('Not sure what to post?', 'Tak tahu nak buat content apa?')}</h3>
             <p className="mt-3 leading-relaxed text-white/60">
               {T(
-                'Our team writes the script and storyboard for your product — and you approve the creator before filming.',
-                'Team kami tulis skrip & storyboard untuk produk anda — dan anda approve creator sebelum shooting.',
+                'Our team writes the script and storyboard for your product, and you approve the creator before filming.',
+                'Team kami tulis skrip & storyboard untuk produk anda, dan anda approve creator sebelum shooting.',
               )}
             </p>
             <div className="mt-auto pt-7">

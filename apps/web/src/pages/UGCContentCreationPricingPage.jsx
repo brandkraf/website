@@ -18,7 +18,6 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import {
   UGC_PACKAGES,
   UGC_CUSTOM,
-  UGC_TURNAROUND,
   packageFeatures,
   formatRM,
   formatNumber,
@@ -66,13 +65,6 @@ export default function UGCContentCreationPricingPage() {
       a: T(
         'Yes, we provide a roster of vetted creators that match your brand demographic for you to approve before shooting begins.',
         'Boleh. Kami bagi senarai creator yang dah disaring dan sesuai dengan demografi brand anda — anda approve dulu sebelum shooting bermula.',
-      ),
-    },
-    {
-      q: T('How long does it take to get the videos?', 'Berapa lama untuk dapat video?'),
-      a: T(
-        `Typically, the turnaround time is ${UGC_TURNAROUND.en} from the moment the creators receive your product.`,
-        `Biasanya ${UGC_TURNAROUND.ms} dari masa creator terima produk anda.`,
       ),
     },
     {
