@@ -52,9 +52,10 @@ export const WALL_ROWS = [
   WALL.slice(12).map(([s, i]) => pick(s, i)).filter(Boolean),
 ];
 
-// The portfolio section: four categories, four videos each, chosen by BrandKraf.
+// The portfolio section: five categories, four videos each, chosen by BrandKraf.
 // `videos` lists Bunny Stream videos from library 717589 (BUNNY_LIBRARY_ID), as
-// { guid, client? }. A category without videos isn't shown, and the whole section
+// { guid, client?, lang? }. `lang` (a key of VIDEO_LANGUAGES) puts the video's
+// language on its tile. A category without videos isn't shown, and the whole section
 // (with its menu link) stays hidden until at least one category has videos.
 // After adding videos, run tools/landing-posters.js for their small posters.
 export const LANDING_PORTFOLIO = [
@@ -62,7 +63,15 @@ export const LANDING_PORTFOLIO = [
   { id: 'service', en: 'Service', ms: 'Servis', videos: [] },
   { id: 'personal-branding', en: 'Personal Branding', ms: 'Personal Branding', videos: [] },
   { id: 'public-opinion', en: 'Public Opinion', ms: 'Public Opinion', videos: [] },
+  // "We do any language": two Tamil and two Chinese videos, each with its `lang`.
+  { id: 'languages', en: 'All Languages', ms: 'Semua Bahasa', videos: [] },
 ].map((c) => ({ ...c, videos: c.videos.filter((v) => v && v.guid) }));
+
+// Language labels for a portfolio video's `lang`.
+export const VIDEO_LANGUAGES = {
+  tamil: { en: 'Tamil', ms: 'Tamil' },
+  chinese: { en: 'Chinese', ms: 'Cina' },
+};
 
 export const PORTFOLIO_READY = LANDING_PORTFOLIO.some((c) => c.videos.length > 0);
 

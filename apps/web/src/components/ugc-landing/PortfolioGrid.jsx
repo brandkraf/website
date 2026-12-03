@@ -2,18 +2,19 @@ import React, { useState } from 'react';
 import { Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { LANDING_PORTFOLIO, mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
+import { LANDING_PORTFOLIO, VIDEO_LANGUAGES, mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
 
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // A portfolio video: poster first; on desktop a muted preview plays while hovered
-// (the clip only loads then); a click opens the full player.
-function VideoTile({ video, label, onOpen }) {
+// (the clip only loads then); a click opens the full player. `language` labels a
+// video from the "All Languages" category.
+function VideoTile({ video, language, label, onOpen }) {
   const [hover, setHover] = useState(false);
   const [ready, setReady] = useState(false);
   const { lang } = useLanguage();
-  const name = video.client || label;
+  const name = [video.client, language].filter(Boolean).join(', ') || label;
 
   return (
     <button
@@ -47,6 +48,11 @@ function VideoTile({ video, label, onOpen }) {
         />
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/10" />
+      {language && (
+        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white ring-1 ring-white/15 backdrop-blur-sm">
+          {language}
+        </span>
+      )}
       <span
         className={cn(
           'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-950 shadow-lg transition duration-300',
@@ -74,7 +80,13 @@ export default function PortfolioGrid() {
   if (!current) return null;
 
   const label = (c) => (lang === 'ms' ? c.ms : c.en);
-  const videos = current.videos.slice(0, 4).map((v) => ({ ...v, client: v.client || label(current), categoryLabel: label(current) }));
+  const languageOf = (v) => (VIDEO_LANGUAGES[v.lang] ? VIDEO_LANGUAGES[v.lang][lang] : null);
+  const shown = current.videos.slice(0, 4);
+  const videos = shown.map((v) => ({
+    ...v,
+    client: v.client || languageOf(v) || label(current),
+    categoryLabel: [label(current), languageOf(v)].filter(Boolean).join(' · '),
+  }));
 
   return (
     <div>
@@ -107,8 +119,8 @@ export default function PortfolioGrid() {
       )}
 
       <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {current.videos.slice(0, 4).map((v, i) => (
-          <VideoTile key={v.guid} video={v} label={label(current)} onOpen={() => open(videos, i, 'portfolio')} />
+        {shown.map((v, i) => (
+          <VideoTile key={v.guid} video={v} language={languageOf(v)} label={label(current)} onOpen={() => open(videos, i, 'portfolio')} />
         ))}
       </div>
     </div>
