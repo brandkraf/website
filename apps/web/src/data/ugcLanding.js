@@ -59,8 +59,9 @@ export const WALL_ROWS = [
 // language on its tile. The page shows a category's first four videos and the rest
 // behind "See more". A category without videos isn't shown, and the whole section
 // (with its menu link) stays hidden until at least one category has videos.
-// After adding videos, run tools/landing-posters.js for their small posters.
-export const LANDING_PORTFOLIO = [
+// After adding videos, run tools/landing-posters.js for their small posters: a video
+// only shows once it has one (see LANDING_PORTFOLIO below).
+export const LANDING_PORTFOLIO_PICKS = [
   { id: 'product', en: 'Product', ms: 'Produk', videos: [
     { guid: 'a647ec12-12d4-4731-a0df-d47b9baac87d' }, // 04. BEEGO BUKAN COFFEE JE.mp4
     { guid: 'b06bb2da-3b63-4c13-99a7-4ef827921b2c' }, // 10. rasa macam cafe, harga macam mana.mp4
@@ -128,6 +129,16 @@ export const LANDING_PORTFOLIO = [
     { guid: '32923d92-c791-49cd-ab02-73170055fdb4', lang: 'chinese' }, // C4 POLIKLINIK QAUSAR.mp4
   ] },
 ].map((c) => ({ ...c, videos: c.videos.filter((v) => v && v.guid) }));
+
+// What the page shows: the picks Bunny has finished encoding. tools/landing-posters.js
+// only makes a poster once Bunny serves the video's thumbnail, so a video without one
+// is still encoding (it would show a blank tile that doesn't play). It stays hidden,
+// with its category if none of that category's videos are ready, until the tool is
+// re-run after Bunny finishes.
+export const LANDING_PORTFOLIO = LANDING_PORTFOLIO_PICKS.map((c) => ({
+  ...c,
+  videos: c.videos.filter((v) => LANDING_POSTERS.has(v.guid)),
+}));
 
 // Language labels for a portfolio video's `lang` (`videos`: how the WhatsApp message
 // names them, see portfolioMessage).
