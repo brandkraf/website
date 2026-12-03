@@ -2,7 +2,9 @@ import React from 'react';
 import { clientLogos, monoLogoUrl } from '@/data/clientLogos.js';
 
 // Square marks need more height than wide wordmarks to carry the same visual weight,
-// so each logo is sized from its own aspect ratio once it has loaded.
+// so each logo is sized from its own aspect ratio once it has loaded: between 0.62x and
+// 1.45x a base height (30px, 40px from `sm`). The strip itself is fixed at the tallest
+// a logo can get (h-11 / sm:h-[58px] below), so it doesn't grow as the logos come in.
 function balance(img) {
   const ratio = img.naturalWidth / img.naturalHeight || 2.2;
   const base = window.matchMedia('(min-width: 640px)').matches ? 40 : 30;
@@ -18,7 +20,7 @@ export default function LogoStrip({ title }) {
     <div>
       {title && <p className="px-4 text-center text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">{title}</p>}
       <div className="lp-marquee relative mt-7 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
-        <div className="lp-marquee-track flex w-max items-center gap-12 pr-12 sm:gap-20 sm:pr-20" style={{ '--lp-dur': '60s' }}>
+        <div className="lp-marquee-track flex h-11 w-max items-center gap-12 pr-12 sm:h-[58px] sm:gap-20 sm:pr-20" style={{ '--lp-dur': '60s' }}>
           {logos.map((logo, i) => {
             const copy = i >= clientLogos.length;
             return (

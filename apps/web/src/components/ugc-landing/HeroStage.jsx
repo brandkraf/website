@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { Heart, MessageCircle, Send } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mp4Url, thumbUrl } from '@/data/ugcLanding.js';
+import { mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
@@ -16,15 +16,18 @@ function useMediaQuery(query) {
   return matches;
 }
 
-// Start the loops only once the page is idle, and never on data-saver / 2G or for
-// reduced-motion users — the poster image stays in place for them.
-function useDeferredPlayback(enabled) {
-  const [go, setGo] = useState(false);
+// Load the loops only once the page is idle AND the phones are on (or near) the
+// screen — on phones they sit below the first screen, so the video waits until
+// the visitor scrolls to it. Never on data-saver / 2G or for reduced-motion users:
+// the poster image stays in place for them.
+function useDeferredPlayback(enabled, ref) {
+  const [idle, setIdle] = useState(false);
+  const [near, setNear] = useState(false);
   useEffect(() => {
     if (!enabled) return undefined;
     const c = navigator.connection;
     if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return undefined;
-    const start = () => setGo(true);
+    const start = () => setIdle(true);
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(start, { timeout: 2200 });
       return () => window.cancelIdleCallback(id);
@@ -32,7 +35,26 @@ function useDeferredPlayback(enabled) {
     const id = setTimeout(start, 1200);
     return () => clearTimeout(id);
   }, [enabled]);
-  return go;
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '150px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [enabled, ref]);
+  return idle && near;
 }
 
 function Phone({ video, play, quality, front = false, badge }) {
@@ -47,7 +69,7 @@ function Phone({ video, play, quality, front = false, badge }) {
       )}
     >
       <div className="relative aspect-[9/19] overflow-hidden rounded-[1.65rem] bg-slate-900 sm:rounded-[1.95rem]">
-        <img src={thumbUrl(video.guid)} alt="" decoding="async" loading={front ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={posterUrl(video.guid)} onError={posterFallback(video.guid)} alt="" decoding="async" loading={front ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover" />
         {play && (
           <video
             src={mp4Url(video.guid, quality)}
@@ -78,14 +100,15 @@ function Phone({ video, play, quality, front = false, badge }) {
 }
 
 // Positioning lives on the outer box, 3D depth on the inner one, so the two
-// transforms never overwrite each other.
+// transforms never overwrite each other. The depth only applies where the stage
+// tilts (.lp-z in LandingStyles).
 function Chip({ icon: Icon, children, className, accent = false, depth = 0 }) {
   return (
-    <div className={cn('pointer-events-none absolute z-20', className)} style={{ transformStyle: 'preserve-3d' }}>
+    <div className={cn('lp-keep3d pointer-events-none absolute z-20', className)}>
       <div
-        style={depth ? { transform: `translateZ(${depth}px)` } : undefined}
+        style={{ '--lp-z': `${depth}px` }}
         className={cn(
-          'flex items-center gap-2 whitespace-nowrap rounded-2xl px-2.5 py-1.5 text-[11px] font-bold shadow-[0_20px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:gap-2.5 sm:px-3.5 sm:py-2.5 sm:text-sm',
+          'lp-z flex items-center gap-2 whitespace-nowrap rounded-2xl px-2.5 py-1.5 text-[11px] font-bold shadow-[0_20px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:gap-2.5 sm:px-3.5 sm:py-2.5 sm:text-sm',
           accent
             ? 'bg-gradient-to-r from-[hsl(175_72%_41%)] to-[hsl(280_74%_56%)] text-white'
             : 'border border-white/15 bg-white/10 text-white',
@@ -101,11 +124,14 @@ function Chip({ icon: Icon, children, className, accent = false, depth = 0 }) {
 }
 
 // Hero visual: three phones playing real client videos, fanned out in 3D, with
-// floating proof chips. Tilts toward the pointer on desktop.
+// floating proof chips. Tilts toward the pointer on desktop. The resting depth is
+// CSS (.lp-keep3d / .lp-z in LandingStyles, same media query as `tilt`), so the
+// static copy of the hero built into the HTML looks the same as the live one.
 export default function HeroStage({ videos, chips = [], badgeText }) {
   const reduce = useReducedMotion();
   const desktop = useMediaQuery('(min-width: 1024px) and (pointer: fine)');
-  const play = useDeferredPlayback(!reduce);
+  const stageRef = useRef(null);
+  const play = useDeferredPlayback(!reduce, stageRef);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -135,16 +161,16 @@ export default function HeroStage({ videos, chips = [], badgeText }) {
   );
 
   return (
-    <div onPointerMove={onMove} onPointerLeave={onLeave} className="relative mx-auto w-full max-w-[24rem] select-none [perspective:1400px] sm:max-w-[34rem]" aria-hidden="true">
+    <div ref={stageRef} onPointerMove={onMove} onPointerLeave={onLeave} className="relative mx-auto w-full max-w-[24rem] select-none [perspective:1400px] sm:max-w-[34rem]" aria-hidden="true">
       <div className="pointer-events-none absolute inset-x-[8%] bottom-[8%] top-[12%] rounded-full bg-gradient-to-tr from-teal-500/35 via-cyan-400/10 to-purple-600/40 blur-[70px]" />
-      <motion.div style={tilt ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined} className="relative">
+      <motion.div style={tilt ? { rotateX, rotateY } : undefined} className="lp-keep3d relative">
         <div className="relative flex items-end justify-center px-1 pb-10 pt-6 sm:pb-14" style={{ transformStyle: 'preserve-3d' }}>
           <div className="relative z-0 w-[31%] translate-x-[18%] translate-y-[6%] -rotate-[9deg]">
             <div className="lp-float" style={{ animationDelay: '-2s' }}>
               <Phone video={left} play={play && desktop} quality="240p" />
             </div>
           </div>
-          <div className="relative z-10 w-[40%]" style={tilt ? { transform: 'translateZ(40px)' } : undefined}>
+          <div className="lp-z relative z-10 w-[40%]" style={{ '--lp-z': '40px' }}>
             <div className="lp-float">
               <Phone video={center} play={play} quality="360p" front badge={badge} />
             </div>
@@ -157,17 +183,17 @@ export default function HeroStage({ videos, chips = [], badgeText }) {
         </div>
 
         {chips[0] && (
-          <Chip icon={chips[0].icon} className="left-0 top-[38%] sm:-left-6 sm:top-[16%]" depth={tilt ? 90 : 0}>
+          <Chip icon={chips[0].icon} className="left-0 top-[38%] sm:-left-6 sm:top-[16%]" depth={90}>
             {chips[0].text}
           </Chip>
         )}
         {chips[1] && (
-          <Chip icon={chips[1].icon} className="right-0 top-[60%] sm:-right-8 sm:top-[46%]" depth={tilt ? 110 : 0}>
+          <Chip icon={chips[1].icon} className="right-0 top-[60%] sm:-right-8 sm:top-[46%]" depth={110}>
             {chips[1].text}
           </Chip>
         )}
         {chips[2] && (
-          <Chip icon={chips[2].icon} accent className="inset-x-0 bottom-1 flex justify-center sm:bottom-3" depth={tilt ? 130 : 0}>
+          <Chip icon={chips[2].icon} accent className="inset-x-0 bottom-1 flex justify-center sm:bottom-3" depth={130}>
             {chips[2].text}
           </Chip>
         )}

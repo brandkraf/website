@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
-  ArrowDown,
   Clapperboard,
   Clock,
   FileText,
@@ -11,18 +10,16 @@ import {
   ShieldCheck,
   Sparkle,
   UserCheck,
-  Video,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion.jsx';
-import AnimatedCounter from '@/components/AnimatedCounter.jsx';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
-import LandingStyles from '@/components/ugc-landing/LandingStyles.jsx';
-import { Eyebrow, Grain, Reveal, SectionHeading, Serif } from '@/components/ugc-landing/primitives.jsx';
+import LandingStyles, { PAGE_BG } from '@/components/ugc-landing/LandingStyles.jsx';
+import { Eyebrow, GRID, Grain, Reveal, SectionHeading, Serif } from '@/components/ugc-landing/primitives.jsx';
 import LandingHeader from '@/components/ugc-landing/LandingHeader.jsx';
 import EnquireButton from '@/components/ugc-landing/EnquireButton.jsx';
-import HeroStage from '@/components/ugc-landing/HeroStage.jsx';
-import LogoStrip from '@/components/ugc-landing/LogoStrip.jsx';
+import LandingHero from '@/components/ugc-landing/LandingHero.jsx';
+import { adoptStaticShell } from '@/components/ugc-landing/staticShell.js';
 import VideoWall from '@/components/ugc-landing/VideoWall.jsx';
 import { VideoLightboxProvider } from '@/components/ugc-landing/VideoLightbox.jsx';
 import WhyBento from '@/components/ugc-landing/WhyBento.jsx';
@@ -34,8 +31,8 @@ import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
 import LandingFooter from '@/components/ugc-landing/LandingFooter.jsx';
-import { UGC_CUSTOM, UGC_PACKAGES, UGC_TURNAROUND, formatRM, perVideoPrice } from '@/data/ugcPackages.js';
-import { HERO_VIDEOS, PORTFOLIO_TOTALS, WALL_ROWS } from '@/data/ugcLanding.js';
+import { UGC_CUSTOM, UGC_PACKAGES, UGC_TURNAROUND, formatRM } from '@/data/ugcPackages.js';
+import { PORTFOLIO_TOTALS, WALL_ROWS } from '@/data/ugcLanding.js';
 
 // Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
 // the BM page ads link to, /en/ugc-landing-page the English one. No site navigation;
@@ -45,11 +42,6 @@ import { HERO_VIDEOS, PORTFOLIO_TOTALS, WALL_ROWS } from '@/data/ugcLanding.js';
 // RM2,999 as literal text because the prerenderer reads them from source).
 
 const [STARTER, GROWTH] = UGC_PACKAGES;
-const PAGE_BG = '#07070c';
-
-// Grid lines that fade out from the centre — a quiet texture behind dark sections.
-const GRID =
-  'pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:72px_72px]';
 
 // Where the page switches between dark and light, the next section slides over the
 // previous one like a sheet: rounded top corners, pulled up into its padding.
@@ -75,13 +67,20 @@ function WordBand({ words }) {
 export default function UGCLandingPage() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
+  const rootRef = useRef(null);
 
-  // Honour a #section in the URL (e.g. an ad linking to /ugc-landing-page#pakej). The site-wide
-  // ScrollToTop resets every route to the top, and this lazy page renders after it.
+  // Take over from the static first screen built into the HTML (see staticShell.js).
+  useLayoutEffect(() => adoptStaticShell(rootRef.current), []);
+
+  // Honour a #section in the URL (e.g. an ad linking to /ugc-landing-page#pakej). The browser
+  // can't (this lazy page renders after the document has loaded), and the site-wide
+  // ScrollToTop resets routes to the top. Jump straight there, as a browser would: a smooth
+  // scroll down the whole page takes seconds on a slow phone and loads every lazy image it
+  // passes on the way.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     const el = id && document.getElementById(id);
-    if (el) requestAnimationFrame(() => el.scrollIntoView());
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' }));
   }, []);
 
   // Dark page: match the body, so iOS overscroll doesn't flash white.
@@ -92,12 +91,6 @@ export default function UGCLandingPage() {
       document.body.style.backgroundColor = prev;
     };
   }, []);
-
-  const heroChips = [
-    { icon: FileText, text: T('Scripts & storyboards', 'Skrip & storyboard') },
-    { icon: ShieldCheck, text: T('Usage rights included', 'Hak guna termasuk') },
-    { icon: Video, text: T(`${STARTER.videos} videos / month`, `${STARTER.videos} video / bulan`) },
-  ];
 
   const steps = [
     {
@@ -202,96 +195,17 @@ export default function UGCLandingPage() {
 
   return (
     <VideoLightboxProvider>
-      <div className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
+      <div ref={rootRef} className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
         <Helmet defer={false}>
           <title>{T('UGC Video Packages: 40 Videos a Month | BrandKraf', 'Pakej Video UGC: 40 Video Sebulan | BrandKraf')}</title>
           <meta name="description" content={T('40 UGC videos a month from RM2,999. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', '40 video UGC sebulan dari RM2,999. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
           <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" />
         </Helmet>
         <LandingStyles />
         <LandingHeader />
 
         <main>
-          {/* ── Hero ─────────────────────────────────────────────────────────── */}
-          <section id="top" className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-40">
-            <div className="pointer-events-none absolute -left-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-teal-500/20 blur-[130px]" />
-            <div className="pointer-events-none absolute -right-48 top-0 h-[44rem] w-[44rem] rounded-full bg-purple-600/25 blur-[140px]" />
-            <div className={`${GRID} [mask-image:radial-gradient(ellipse_70%_60%_at_50%_25%,#000_25%,transparent_80%)]`} />
-            <Grain />
-
-            <div className="container-custom relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
-              <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-                <Reveal>
-                  <Eyebrow>{T('UGC video agency · Kuala Lumpur', 'Agensi video UGC · Kuala Lumpur')}</Eyebrow>
-                </Reveal>
-
-                <Reveal delay={0.05}>
-                  <h1 className="mt-7 text-[2.95rem] font-extrabold leading-[0.95] tracking-[-0.05em] text-white sm:text-[4.3rem] lg:text-[4.75rem]">
-                    <span className="block">{T(`${STARTER.videos} UGC videos`, `${STARTER.videos} video UGC`)}</span>
-                    <span className="block">{T('a month —', 'sebulan —')}</span>
-                    <Serif gradient className="mt-1 block text-[1.1em] leading-[1]">
-                      {T('we handle everything.', 'semua kami handle.')}
-                    </Serif>
-                  </h1>
-                </Reveal>
-
-                <Reveal delay={0.1}>
-                  <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl lg:mx-0">
-                    {T(
-                      'Scripts, creators, filming and editing — our in-house team makes TikTok & Reels videos that are ready for your ads. You just send the product.',
-                      'Skrip, creator, shooting sampai editing — team in-house kami siapkan video TikTok & Reels yang ready untuk ads brand anda. Anda cuma hantar produk.',
-                    )}
-                  </p>
-                </Reveal>
-
-                <Reveal delay={0.15} className="w-full">
-                  <div id="hero-cta" className="mt-9 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-                    <EnquireButton placement="hero" className="w-full sm:w-auto" />
-                    <a
-                      href="#pakej"
-                      className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 text-base font-bold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/[0.09] sm:w-auto sm:text-[17px]"
-                    >
-                      {T('See packages', 'Tengok pakej')}
-                      <ArrowDown className="h-4 w-4" />
-                    </a>
-                  </div>
-                  <p className="mt-4 flex items-center justify-center gap-2 text-sm text-white/50 lg:justify-start">
-                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                    {T('Opens WhatsApp straight away — no forms.', 'Terus chat di WhatsApp — takde borang.')}
-                  </p>
-                </Reveal>
-
-                <Reveal delay={0.2} className="w-full">
-                  <dl className="mx-auto mt-10 grid max-w-md grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-7 lg:mx-0">
-                    <div className="flex flex-col-reverse px-2 text-center lg:pl-0 lg:text-left">
-                      <dt className="mt-1 text-xs text-white/50">{T('videos made', 'video dihasilkan')}</dt>
-                      <dd className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                        <AnimatedCounter value={PORTFOLIO_TOTALS.videos} />
-                      </dd>
-                    </div>
-                    <div className="flex flex-col-reverse px-2 text-center lg:px-5 lg:text-left">
-                      <dt className="mt-1 text-xs text-white/50">{T('Malaysian brands', 'brand Malaysia')}</dt>
-                      <dd className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                        <AnimatedCounter value={PORTFOLIO_TOTALS.brands} />
-                      </dd>
-                    </div>
-                    <div className="flex flex-col-reverse px-2 text-center lg:px-5 lg:text-left">
-                      <dt className="mt-1 text-xs text-white/50">{T('per video (Starter)', 'sevideo (Starter)')}</dt>
-                      <dd className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">≈RM{perVideoPrice(STARTER)}</dd>
-                    </div>
-                  </dl>
-                </Reveal>
-              </div>
-
-              <HeroStage videos={HERO_VIDEOS} chips={heroChips} badgeText={T('Real client video', 'Video client sebenar')} />
-            </div>
-
-            <div className="relative mt-16 lg:mt-24">
-              <LogoStrip title={T('Brands that have worked with BrandKraf', 'Brand yang pernah bekerjasama dengan BrandKraf')} />
-            </div>
-          </section>
+          <LandingHero />
 
           {/* ── Video wall ───────────────────────────────────────────────────── */}
           <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">

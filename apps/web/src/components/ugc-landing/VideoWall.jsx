@@ -2,7 +2,7 @@ import React from 'react';
 import { Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { thumbUrl } from '@/data/ugcLanding.js';
+import { posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
 
 // Two rows of real client videos drifting in opposite directions. Each tile opens the
@@ -35,7 +35,8 @@ export default function VideoWall({ rows }) {
                   className="group relative aspect-[9/16] w-[120px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 transition duration-500 hover:ring-teal-300/50 sm:w-[160px] lg:w-[184px]"
                 >
                   <img
-                    src={thumbUrl(v.guid)}
+                    src={posterUrl(v.guid)}
+                    onError={posterFallback(v.guid)}
                     alt=""
                     loading="lazy"
                     decoding="async"

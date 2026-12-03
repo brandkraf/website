@@ -3,8 +3,18 @@
 // pre-filled WhatsApp messages. Offer facts live in ugcPackages.js.
 import { BUNNY_CDN, BUNNY_LIBRARY_ID, portfolioClients } from './portfolioVideos.js';
 import { UGC_PACKAGES, UGC_CUSTOM } from './ugcPackages.js';
+import { LANDING_POSTERS } from './landingPosters.js';
 
 export const thumbUrl = (guid) => `https://${BUNNY_CDN}/${guid}/thumbnail.jpg`;
+// Small local WebP poster when tools/landing-posters.js made one (videos the page
+// shows first), otherwise Bunny's full-size thumbnail.
+export const posterUrl = (guid) => (LANDING_POSTERS.has(guid) ? `/ugc-landing/posters/${guid}.webp` : thumbUrl(guid));
+// onError for a poster <img>: if the local file is missing, use Bunny's thumbnail.
+export const posterFallback = (guid) => (e) => {
+  const img = e.currentTarget;
+  const full = thumbUrl(guid);
+  if (img.src !== full) img.src = full;
+};
 export const embedUrl = (guid) =>
   `https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${guid}?autoplay=true&preload=false`;
 // Bunny "MP4 fallback" renditions (240p / 360p / 480p): the hero loops, hover previews

@@ -3,7 +3,7 @@ import { ChevronDown, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/useIsMobile.js';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { PORTFOLIO_CATEGORIES, mp4Url, portfolioFeed, thumbUrl } from '@/data/ugcLanding.js';
+import { PORTFOLIO_CATEGORIES, mp4Url, portfolioFeed, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
 
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -28,7 +28,8 @@ function VideoTile({ video, categoryLabel, onOpen }) {
       className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[20px] bg-white/5 text-left ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:ring-teal-300/40 hover:shadow-[0_30px_60px_-30px_rgba(45,212,191,0.6)]"
     >
       <img
-        src={thumbUrl(video.guid)}
+        src={posterUrl(video.guid)}
+        onError={posterFallback(video.guid)}
         alt=""
         loading="lazy"
         decoding="async"

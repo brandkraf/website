@@ -20,6 +20,9 @@ const CHAT_BG = {
 };
 
 // A client's message, arriving the way it does on WhatsApp: "typing…", then the bubble.
+// The bubble holds its place from the start (invisible until it arrives), so the cards
+// don't grow when the messages come in — which would push the rest of the page down
+// under the visitor, and throw off a jump to #pakej.
 function IncomingMessage({ text }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
@@ -33,24 +36,24 @@ function IncomingMessage({ text }) {
   }, [inView, reduce]);
 
   return (
-    <div ref={ref} className="flex-1 px-4 py-5 sm:px-5" style={CHAT_BG}>
-      <AnimatePresence mode="wait" initial={false}>
-        {shown ? (
-          <motion.blockquote
-            key="msg"
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-w-[94%] origin-top-left rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[15px] leading-relaxed text-slate-800 shadow-[0_1px_1px_rgba(15,23,42,0.12)]"
-          >
-            <span className="absolute -left-1.5 top-0 h-3 w-3 bg-white [clip-path:polygon(100%_0,0_0,100%_100%)]" />
-            {text}
-          </motion.blockquote>
-        ) : (
+    <div ref={ref} className="grid flex-1 content-start items-start px-4 py-5 sm:px-5" style={CHAT_BG}>
+      {/* Always laid out, and read by screen readers straight away. */}
+      <motion.blockquote
+        initial={false}
+        animate={shown ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 8, scale: 0.97 }}
+        transition={{ duration: 0.35, delay: shown ? 0.12 : 0, ease: [0.22, 1, 0.36, 1] }}
+        className="relative col-start-1 row-start-1 max-w-[94%] origin-top-left rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[15px] leading-relaxed text-slate-800 shadow-[0_1px_1px_rgba(15,23,42,0.12)]"
+      >
+        <span className="absolute -left-1.5 top-0 h-3 w-3 bg-white [clip-path:polygon(100%_0,0_0,100%_100%)]" />
+        {text}
+      </motion.blockquote>
+      <AnimatePresence initial={false}>
+        {!shown && (
           <motion.div
             key="typing"
             exit={{ opacity: 0 }}
-            className="inline-flex items-center gap-1 rounded-2xl rounded-tl-md bg-white px-4 py-3.5 shadow-[0_1px_1px_rgba(15,23,42,0.12)]"
+            transition={{ duration: 0.15 }}
+            className="col-start-1 row-start-1 inline-flex items-center gap-1 justify-self-start rounded-2xl rounded-tl-md bg-white px-4 py-3.5 shadow-[0_1px_1px_rgba(15,23,42,0.12)]"
             aria-hidden="true"
           >
             {[0, 1, 2].map((i) => (
@@ -59,8 +62,6 @@ function IncomingMessage({ text }) {
           </motion.div>
         )}
       </AnimatePresence>
-      {/* Screen readers get the message straight away. */}
-      {!shown && <span className="sr-only">{text}</span>}
     </div>
   );
 }

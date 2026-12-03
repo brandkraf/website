@@ -5,6 +5,11 @@ import { SERIF } from './LandingStyles.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+// Grid lines that fade out from the centre — a quiet texture behind dark sections.
+// Pair it with a mask-image that sets where it fades.
+export const GRID =
+  'pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:72px_72px]';
+
 // Fade-up (with a little blur) as a block scrolls into view. Static for reduced motion.
 // `as` keeps markup valid where the wrapper must be a specific element (e.g. <li>).
 export function Reveal({ children, className, delay = 0, as = 'div', y = 22 }) {

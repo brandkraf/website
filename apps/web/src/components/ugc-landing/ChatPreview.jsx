@@ -76,12 +76,21 @@ export default function ChatPreview() {
           {T('Today', 'Hari ini')}
         </p>
 
-        <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-md bg-[#005c4b] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#e9edef] shadow">
-          {message.slice(0, typed)}
-          {!done && <span className="lp-caret ml-px inline-block h-4 w-[2px] translate-y-[3px] bg-[#e9edef]" />}
-          <span className={cn('mt-1 flex justify-end transition-opacity duration-300', done ? 'opacity-100' : 'opacity-0')}>
-            <CheckCheck className={cn('h-4 w-4 transition-colors duration-500', phase === 'idle' ? 'text-[#8696a0]' : 'text-[#53bdeb]')} />
-          </span>
+        {/* The bubble grows as the message types out, inside the space of an invisible
+            finished copy, so nothing below it moves. The caret has no net width, so it
+            never wraps onto a line of its own. */}
+        <div className="grid">
+          <div className="invisible col-start-1 row-start-1 ml-auto w-full max-w-[88%] px-3.5 py-2.5 text-[14px] leading-relaxed">
+            {message}
+            <span className="mt-1 block h-4" />
+          </div>
+          <div className="col-start-1 row-start-1 ml-auto w-full max-w-[88%] self-start rounded-2xl rounded-tr-md bg-[#005c4b] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#e9edef] shadow">
+            {message.slice(0, typed)}
+            {!done && <span className="lp-caret -mr-[3px] ml-px inline-block h-4 w-[2px] translate-y-[3px] bg-[#e9edef]" />}
+            <span className={cn('mt-1 flex justify-end transition-opacity duration-300', done ? 'opacity-100' : 'opacity-0')}>
+              <CheckCheck className={cn('h-4 w-4 transition-colors duration-500', phase === 'idle' ? 'text-[#8696a0]' : 'text-[#53bdeb]')} />
+            </span>
+          </div>
         </div>
 
         {/* The reply keeps its space from the start, so the card never changes height. */}

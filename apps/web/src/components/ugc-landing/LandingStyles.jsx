@@ -4,7 +4,10 @@ import React from 'react';
 // can't express on its own. Every class is prefixed `lp-` so nothing leaks into the
 // rest of the site. All motion is switched off for prefers-reduced-motion.
 
-// Accent typeface for emphasis words (loaded only on this page, see UGCLandingPage).
+// Page background (also the body's, so iOS overscroll doesn't flash white).
+export const PAGE_BG = '#07070c';
+
+// Accent typeface for emphasis words (self-hosted, @font-face in src/index.css).
 export const SERIF = { fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" };
 
 // Fine film grain, drawn as SVG noise (no image request).
@@ -71,12 +74,24 @@ const CSS = `
   animation: lp-spin 7s linear infinite;
 }
 
+/* Resting 3D depth of the hero phones and chips, where HeroStage tilts the stage
+   toward the pointer (desktop, mouse, motion allowed). CSS rather than JS so the
+   static first screen in the HTML has it too. */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lp-keep3d { transform-style: preserve-3d; }
+  .lp-z { transform: translateZ(var(--lp-z, 0px)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lp-marquee-track, .lp-shine::after, .lp-float, .lp-ping, .lp-dot, .lp-caret, .lp-rim::before,
   .lp-tile-anim { animation: none !important; }
 }
 `;
 
+// Raw, not as a text child: the static first screen is rendered on the server
+// (src/ssr/landingShell.jsx), which would HTML-escape the quotes and angle brackets —
+// and browsers don't unescape inside <style>, so `content: ''`, the grain's data URL
+// etc. would break there. CSS is a constant from this file.
 export default function LandingStyles() {
-  return <style>{CSS}</style>;
+  return <style dangerouslySetInnerHTML={{ __html: CSS }} />;
 }

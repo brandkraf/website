@@ -6,7 +6,8 @@
  * static route with that page's own <title>, meta description, Open Graph tags,
  * Twitter tags, and a per-route <link rel="canonical">. The body stays the SPA
  * shell (#root) — only the <head> is specialised — so all crawlers (Google,
- * Bing, social, AI) get correct per-page metadata without executing JS.
+ * Bing, social, AI) get correct per-page metadata without executing JS. The ads
+ * landing pages also get their first screen as static HTML (landingShells below).
  *
  * Self-guarding: any error is logged and the process exits 0, so a prerender
  * problem can never break the production build/deploy.
@@ -102,7 +103,7 @@ function extractMeta(file, lang = 'en') {
   return { title, desc };
 }
 
-function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang = 'en' }) {
+function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang = 'en', headHtml, shellHtml }) {
   let html = template;
   // BM-first pages: the static HTML must say so too (crawlers, link previews).
   if (lang === 'ms') {
@@ -154,8 +155,81 @@ function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang 
   if (bodyHtml) {
     html = html.replace('<div id="root"></div>', '<div id="root">' + bodyHtml + '</div>');
   }
+
+  // Ads landing pages: preloads and fonts for their first screen, and that screen
+  // itself as real, styled HTML just BEFORE #root (see landingShells below).
+  if (headHtml) html = html.replace('</head>', headHtml + '\n\t</head>');
+  if (shellHtml) html = html.replace('<div id="root">', shellHtml + '<div id="root">');
   return html;
 }
+
+
+// ---------- ads landing pages: first screen without waiting for JavaScript ----------
+// On a slow phone these pages showed nothing for seconds, until all of the app's
+// JavaScript had loaded and run. So the header + hero are rendered here, from the
+// same React components (src/ssr/landingShell.jsx), into <div id="lp-shell"> laid
+// over the top of the page: the browser paints it as soon as the HTML and CSS arrive,
+// and the page swaps in its live copy when it mounts
+// (src/components/ugc-landing/staticShell.js). Outside #root on purpose: React would
+// replace anything inside it with the route's loading spinner first.
+async function landingShells(cwd, routePaths) {
+  const shells = new Map();
+  if (!routePaths.length) return shells;
+  const { createServer } = await import('vite');
+  const { default: react } = await import('@vitejs/plugin-react');
+  const server = await createServer({
+    configFile: false,
+    root: cwd,
+    logLevel: 'error',
+    resolve: { alias: { '@': path.join(cwd, 'src') }, extensions: ['.jsx', '.js', '.json'] },
+    plugins: [react()],
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: 'custom',
+    optimizeDeps: { noDiscovery: true, include: [] },
+  });
+  // React Router's layout effects warn when rendered on the server; they don't
+  // apply to static markup, so keep them out of the build log.
+  const error = console.error;
+  console.error = (msg, ...rest) => {
+    if (typeof msg === 'string' && msg.includes('useLayoutEffect does nothing on the server')) return;
+    error(msg, ...rest);
+  };
+  try {
+    const { renderLandingShell } = await server.ssrLoadModule('/src/ssr/landingShell.jsx');
+    for (const p of routePaths) shells.set(p, renderLandingShell(p));
+  } finally {
+    console.error = error;
+    await server.close();
+  }
+  return shells;
+}
+
+// <link rel="modulepreload"> for a lazy page's chunk and everything it imports, so
+// the browser fetches them alongside the entry script instead of only after it has
+// run (entry → page chunk → its imports was three round trips on a slow phone).
+function pagePreloads(distDir, template, component) {
+  const entry = template.match(/<script type="module"[^>]*src="\/assets\/([^"]+\.js)"/);
+  if (!entry) return '';
+  const assets = path.join(distDir, 'assets');
+  const read = (f) => fs.readFileSync(path.join(assets, f), 'utf8');
+  const lazy = read(entry[1]).match(new RegExp(`import\\(\\s*[\`'"]\\./(${component}-[\\w-]+\\.js)[\`'"]\\s*\\)`));
+  if (!lazy) return '';
+  const inHtml = new Set([...template.matchAll(/\/assets\/([^"]+\.js)"/g)].map((m) => m[1]));
+  const found = [];
+  const queue = [lazy[1]];
+  while (queue.length) {
+    const f = queue.shift();
+    if (inHtml.has(f) || found.includes(f) || !fs.existsSync(path.join(assets, f))) continue;
+    found.push(f);
+    // Static imports only (`from"./x.js"`, `import"./x.js"`), not import("./x.js").
+    for (const m of read(f).matchAll(/(?:\bfrom|\bimport)\s*["'`]\.\/([\w.-]+\.js)["'`]/g)) queue.push(m[1]);
+  }
+  return found.map((f) => `\t\t<link rel="modulepreload" crossorigin href="/assets/${f}" />`).join('\n');
+}
+
+// The landing hero's accent face (@font-face in src/index.css), fetched straight away
+// like the site font in index.html, so its headline doesn't reflow when it arrives.
+const LANDING_FONTS = '\t\t<link rel="preload" href="/fonts/instrument-serif-v5-italic-latin.woff2" as="font" type="font/woff2" crossorigin />';
 
 
 // ---------- crawler-visible body builders ----------
@@ -294,6 +368,27 @@ async function main() {
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, ''); // rerun-safety: template may already be processed
   fs.writeFileSync(path.join(distDir, 'spa.html'), spaHtml, 'utf8');
 
+  // Static first screens + preloads for the ads landing pages (never fatal: without
+  // them the pages still work, they just paint later).
+  const adRoutes = [...appSrc.matchAll(ROUTE_RE)].filter(([, p]) => isPublicStatic(p) && matchAdLanding(p));
+  let shells = new Map();
+  try {
+    shells = await landingShells(cwd, [...new Set(adRoutes.map(([, p]) => p))]);
+    console.log(`[prerender] ads landing first screens: ${shells.size}`);
+  } catch (err) {
+    console.warn('[prerender] ads landing first screens skipped:', err && err.message);
+  }
+  const preloads = new Map();
+  for (const [, , component] of adRoutes) {
+    if (preloads.has(component)) continue;
+    try {
+      preloads.set(component, pagePreloads(distDir, template, component));
+    } catch (err) {
+      console.warn(`[prerender] preloads for ${component} skipped:`, err && err.message);
+      preloads.set(component, '');
+    }
+  }
+
   const seen = new Set();
   let written = 0;
   let m;
@@ -313,7 +408,9 @@ async function main() {
 
     const url = SITE + (routePath === '/' ? '' : routePath);
     const robots = ad ? 'noindex,follow' : null;
-    const html = buildHtml(template, { title, desc, url, robots, lang: pageLang });
+    const headHtml = ad ? [preloads.get(component), LANDING_FONTS].filter(Boolean).join('\n') : null;
+    const shellHtml = ad ? shells.get(routePath) : null;
+    const html = buildHtml(template, { title, desc, url, robots, lang: pageLang, headHtml, shellHtml });
 
     // Flat files (`contact.html`), NOT directories (`contact/index.html`): a real
     // directory makes the server 301 to a trailing-slash URL, contradicting our

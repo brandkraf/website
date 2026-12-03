@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { PORTFOLIO_CATEGORIES, mp4Url, thumbUrl } from '@/data/ugcLanding.js';
+import { PORTFOLIO_CATEGORIES, mp4Url, posterUrl } from '@/data/ugcLanding.js';
 import { trackEvent } from '@/lib/track.js';
 import EnquireButton from './EnquireButton.jsx';
 
@@ -73,7 +73,7 @@ function Player({ video, index, total, onPrev, onNext }) {
             key={video.guid}
             ref={ref}
             src={mp4Url(video.guid, '480p')}
-            poster={thumbUrl(video.guid)}
+            poster={posterUrl(video.guid)}
             playsInline
             controls
             preload="auto"
