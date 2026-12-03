@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import { ChevronDown, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { LANDING_PORTFOLIO, VIDEO_LANGUAGES, mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
 
-// Desktop columns by number of videos: tiles keep the width they have in a full row
-// of four, and a shorter row is centred.
-const ROW = {
-  1: 'lg:max-w-[15.25rem] lg:grid-cols-1',
-  2: 'lg:max-w-[31.5rem] lg:grid-cols-2',
-  3: 'lg:max-w-[47.75rem] lg:grid-cols-3',
-  4: 'lg:grid-cols-4',
-};
+// Videos shown before "See more".
+const FIRST = 4;
+// One tile width (two a row on phones, four from `lg`), with any unfinished row
+// centred, whatever a category's count.
+const TILE_W = 'w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]';
 
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -35,7 +32,10 @@ function VideoTile({ video, language, label, onOpen }) {
         setReady(false);
       }}
       aria-label={lang === 'ms' ? `Main video ${name}` : `Play ${name} video`}
-      className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[20px] bg-white/5 text-left ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:ring-teal-300/40 hover:shadow-[0_30px_60px_-30px_rgba(45,212,191,0.6)]"
+      className={cn(
+        'group relative aspect-[9/16] cursor-pointer overflow-hidden rounded-[20px] bg-white/5 text-left ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:ring-teal-300/40 hover:shadow-[0_30px_60px_-30px_rgba(45,212,191,0.6)]',
+        TILE_W,
+      )}
     >
       <img
         src={posterUrl(video.guid)}
@@ -77,21 +77,24 @@ function VideoTile({ video, language, label, onOpen }) {
   );
 }
 
-// The portfolio by category: one tab per category that has videos, four videos each
-// (src/data/ugcLanding.js, LANDING_PORTFOLIO).
+// The portfolio by category: one tab per category that has videos (src/data/ugcLanding.js,
+// LANDING_PORTFOLIO). The first four videos show, the rest behind "See more"; the
+// player steps through the whole category.
 export default function PortfolioGrid() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const { open } = useVideoLightbox();
   const categories = LANDING_PORTFOLIO.filter((c) => c.videos.length > 0);
   const [active, setActive] = useState(categories[0] && categories[0].id);
+  const [expanded, setExpanded] = useState(false);
   const current = categories.find((c) => c.id === active) || categories[0];
   if (!current) return null;
 
   const label = (c) => (lang === 'ms' ? c.ms : c.en);
   const languageOf = (v) => (VIDEO_LANGUAGES[v.lang] ? VIDEO_LANGUAGES[v.lang][lang] : null);
-  const shown = current.videos.slice(0, 4);
-  const videos = shown.map((v) => ({
+  const shown = expanded ? current.videos : current.videos.slice(0, FIRST);
+  const more = current.videos.length - shown.length;
+  const videos = current.videos.map((v) => ({
     ...v,
     client: v.client || languageOf(v) || label(current),
     categoryLabel: [label(current), languageOf(v)].filter(Boolean).join(' · '),
@@ -103,7 +106,7 @@ export default function PortfolioGrid() {
         <div
           role="group"
           aria-label={T('Video categories', 'Kategori video')}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="flex flex-wrap justify-center gap-2"
         >
           {categories.map((c) => {
             const on = c.id === current.id;
@@ -112,9 +115,12 @@ export default function PortfolioGrid() {
                 key={c.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setActive(c.id)}
+                onClick={() => {
+                  setActive(c.id);
+                  setExpanded(false);
+                }}
                 className={cn(
-                  'h-11 shrink-0 cursor-pointer rounded-full px-5 text-sm font-semibold transition-all duration-300',
+                  'h-11 shrink-0 cursor-pointer rounded-full px-4 text-sm font-semibold transition-all duration-300 sm:px-5',
                   on
                     ? 'bg-white text-slate-950 shadow-[0_8px_30px_-8px_rgba(255,255,255,0.5)]'
                     : 'border border-white/10 bg-white/[0.04] text-white/70 hover:border-white/25 hover:text-white',
@@ -127,11 +133,24 @@ export default function PortfolioGrid() {
         </div>
       )}
 
-      <div className={cn('mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4', ROW[shown.length])}>
+      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-3 sm:gap-4">
         {shown.map((v, i) => (
           <VideoTile key={v.guid} video={v} language={languageOf(v)} label={label(current)} onOpen={() => open(videos, i, 'portfolio')} />
         ))}
       </div>
+
+      {more > 0 && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-white/[0.09]"
+          >
+            {T(`See ${more} more`, `Tengok ${more} lagi`)}
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

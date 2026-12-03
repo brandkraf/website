@@ -52,10 +52,12 @@ export const WALL_ROWS = [
   WALL.slice(12).map(([s, i]) => pick(s, i)).filter(Boolean),
 ];
 
-// The portfolio section: five categories of up to four videos, chosen by BrandKraf.
+// The portfolio section, by category, with the videos BrandKraf chose (one Google
+// Drive folder per category, uploaded to the Bunny collections "Landing - <category>").
 // `videos` lists Bunny Stream videos from library 717589 (BUNNY_LIBRARY_ID), as
 // { guid, client?, lang? }. `lang` (a key of VIDEO_LANGUAGES) puts the video's
-// language on its tile. A category without videos isn't shown, and the whole section
+// language on its tile. The page shows a category's first four videos and the rest
+// behind "See more". A category without videos isn't shown, and the whole section
 // (with its menu link) stays hidden until at least one category has videos.
 // After adding videos, run tools/landing-posters.js for their small posters.
 export const LANDING_PORTFOLIO = [
