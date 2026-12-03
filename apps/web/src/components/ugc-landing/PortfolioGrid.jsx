@@ -5,6 +5,15 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { LANDING_PORTFOLIO, VIDEO_LANGUAGES, mp4Url, posterFallback, posterUrl } from '@/data/ugcLanding.js';
 import { useVideoLightbox } from './VideoLightbox.jsx';
 
+// Desktop columns by number of videos: tiles keep the width they have in a full row
+// of four, and a shorter row is centred.
+const ROW = {
+  1: 'lg:max-w-[15.25rem] lg:grid-cols-1',
+  2: 'lg:max-w-[31.5rem] lg:grid-cols-2',
+  3: 'lg:max-w-[47.75rem] lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+};
+
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // A portfolio video: poster first; on desktop a muted preview plays while hovered
@@ -118,7 +127,7 @@ export default function PortfolioGrid() {
         </div>
       )}
 
-      <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className={cn('mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4', ROW[shown.length])}>
         {shown.map((v, i) => (
           <VideoTile key={v.guid} video={v} language={languageOf(v)} label={label(current)} onOpen={() => open(videos, i, 'portfolio')} />
         ))}
