@@ -1,10 +1,13 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
+  BadgeCheck,
   Clapperboard,
   FileText,
+  Gift,
   Info,
   PackageCheck,
+  Quote,
   RefreshCw,
   ShieldCheck,
   Sparkle,
@@ -31,7 +34,16 @@ import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
 import LandingFooter from '@/components/ugc-landing/LandingFooter.jsx';
 import { UGC_CUSTOM, UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
-import { PORTFOLIO_READY, UGC_TESTIMONIALS, WALL_ROWS } from '@/data/ugcLanding.js';
+import {
+  LANDING_OFFER,
+  PORTFOLIO_READY,
+  RESHOOT_GUARANTEE,
+  UGC_TESTIMONIALS,
+  WALL_ROWS,
+  offerDaysLeft,
+  offerEndLabel,
+} from '@/data/ugcLanding.js';
+import { loadAdPixels } from '@/lib/adPixels.js';
 
 // Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
 // the BM page ads link to, /en/ugc-landing-page the English one. No site navigation;
@@ -83,6 +95,9 @@ export default function UGCLandingPage() {
     if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' }));
   }, []);
 
+  // Meta / TikTok / Google Ads tags, once the page has loaded (only those with an ID).
+  useEffect(() => loadAdPixels(), []);
+
   // Dark page: match the body, so iOS overscroll doesn't flash white.
   useEffect(() => {
     const prev = document.body.style.backgroundColor;
@@ -115,8 +130,13 @@ export default function UGCLandingPage() {
     },
   ];
 
+  const guaranteeDays = RESHOOT_GUARANTEE.days;
+  const offerDays = offerDaysLeft();
+  const offerEnd = offerEndLabel(lang);
+  const offerLeft = offerDays > 1 ? T(`${offerDays} days left`, `Tinggal ${offerDays} hari`) : T('Last day', 'Hari terakhir');
+
   const assurances = [
-    { icon: ShieldCheck, text: T('Usage rights included', 'Hak guna termasuk') },
+    { icon: BadgeCheck, text: T('Usage rights included', 'Hak guna termasuk') },
     { icon: RefreshCw, text: T(`${STARTER.revisions}-${GROWTH.revisions} revision rounds`, `${STARTER.revisions}-${GROWTH.revisions} kali revision`) },
     { icon: UserCheck, text: T('You approve the creator', 'Anda approve creator') },
   ];
@@ -164,8 +184,8 @@ export default function UGCLandingPage() {
     {
       q: T("What if I'm not happy with a video?", 'Kalau tak puas hati dengan video?'),
       a: T(
-        `You can ask for revisions: Starter includes ${STARTER.revisions} round, Growth ${GROWTH.revisions}, and Custom comes with unlimited revisions.`,
-        `Anda boleh minta revision: Starter termasuk ${STARTER.revisions} kali, Growth ${GROWTH.revisions} kali, dan Custom tanpa had.`,
+        `We reshoot it once at no extra charge: just tell us within ${guaranteeDays} days of delivery. For editing changes, Starter includes ${STARTER.revisions} round of revisions, Growth ${GROWTH.revisions}, and Custom unlimited.`,
+        `Kami shoot semula sekali tanpa caj tambahan, cuma beritahu kami dalam masa ${guaranteeDays} hari selepas video dihantar. Untuk perubahan editing, Starter termasuk ${STARTER.revisions} kali revision, Growth ${GROWTH.revisions} kali, dan Custom tanpa had.`,
       ),
     },
     {
@@ -309,12 +329,49 @@ export default function UGCLandingPage() {
                   'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.',
                 )}
               />
+              {offerDays > 0 && (
+                <Reveal className="mx-auto mb-8 max-w-3xl">
+                  <div className="flex flex-col items-center gap-3 rounded-[24px] border border-purple-300/25 bg-gradient-to-r from-teal-400/[0.08] via-purple-500/[0.10] to-purple-500/[0.06] px-5 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:text-left">
+                    <Gift className="h-6 w-6 shrink-0 text-purple-200" />
+                    <p className="text-[15px] leading-snug text-white/80">
+                      <strong className="font-bold text-white">{T('Year-end offer:', 'Promo hujung tahun:')}</strong>{' '}
+                      {T(
+                        `confirm a package by ${offerEnd} and get bonus videos in your first month: +${LANDING_OFFER.bonus.starter} on Starter, +${LANDING_OFFER.bonus.growth} on Growth.`,
+                        `confirm pakej sebelum ${offerEnd}, dapat bonus video untuk bulan pertama: +${LANDING_OFFER.bonus.starter} video untuk Starter, +${LANDING_OFFER.bonus.growth} untuk Growth.`,
+                      )}
+                    </p>
+                    <span className="shrink-0 rounded-full bg-gradient-to-r from-[hsl(175_72%_41%)] to-[hsl(280_74%_56%)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
+                      {offerLeft}
+                    </span>
+                  </div>
+                </Reveal>
+              )}
               <div className="mx-auto grid max-w-6xl items-stretch gap-5 pt-2 md:grid-cols-3 lg:gap-6">
                 <Reveal className="h-full"><PackageCard pkg={STARTER} /></Reveal>
                 <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} /></Reveal>
                 <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} /></Reveal>
               </div>
-              <Reveal className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2.5">
+              {/* The guarantee, in its own moment: what it is, how long, how to ask. */}
+              <Reveal className="mx-auto mt-10 max-w-4xl">
+                <div className="flex flex-col items-center gap-5 rounded-[28px] border border-teal-300/25 bg-gradient-to-br from-teal-400/[0.10] via-white/[0.03] to-purple-500/[0.10] p-6 text-center shadow-[0_30px_80px_-40px_rgba(45,212,191,0.55)] sm:flex-row sm:items-start sm:gap-6 sm:p-8 sm:text-left">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-300/15 ring-1 ring-teal-300/30">
+                    <ShieldCheck className="h-7 w-7 text-teal-300" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300/90">{T('Reshoot guarantee', 'Jaminan shoot semula')}</p>
+                    <p className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                      {T('Not happy with a video? We reshoot it.', 'Tak puas hati dengan video? Kami shoot semula.')}
+                    </p>
+                    <p className="mt-2 text-base leading-relaxed text-white/65">
+                      {T(
+                        `If you're not happy with any video, we film it again once at no extra charge. Just tell us within ${guaranteeDays} days of delivery.`,
+                        `Kalau anda tak puas hati dengan mana-mana video, kami shoot semula sekali tanpa caj tambahan. Cuma beritahu kami dalam masa ${guaranteeDays} hari selepas video dihantar.`,
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5">
                 {assurances.map(({ icon: Icon, text }) => (
                   <span key={text} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/75">
                     <Icon className="h-4 w-4 text-teal-300" />
@@ -390,6 +447,20 @@ export default function UGCLandingPage() {
                   </Accordion>
                 </Reveal>
               </div>
+
+              {/* A word from the founder before the last ask (adapted from the founder's
+                  foreword on the About page). */}
+              <Reveal className="mx-auto mt-20 max-w-3xl text-center sm:mt-28">
+                <Quote className="mx-auto h-9 w-9 text-teal-600/35" />
+                <blockquote className="mt-6 text-[1.3rem] font-semibold leading-snug tracking-[-0.01em] text-slate-900 sm:text-[1.7rem]">
+                  {T(
+                    "“When we started BrandKraf, we didn't want to be just another agency. A video that only looks good isn't enough: it has to make people buy. That's why our own team writes, films and edits every video, and if you're not happy with one, we reshoot it. Message us, and my team and I will take it from there.”",
+                    '“Bila kami mulakan BrandKraf, kami tak nak jadi sekadar satu lagi agensi. Video yang cantik je tak cukup, ia kena buat orang beli. Sebab tu team kami sendiri yang tulis skrip, shoot dan edit setiap video, dan kalau anda tak puas hati, kami shoot semula. Mesej kami, saya dan team sedia bantu brand anda.”',
+                  )}
+                </blockquote>
+                <p className="mx-auto mt-7 font-bold text-slate-950">Muhammad Marzuk</p>
+                <p className="mx-auto text-sm text-slate-500">{T('Founder & CEO, BrandKraf', 'Pengasas & CEO, BrandKraf')}</p>
+              </Reveal>
             </div>
           </section>
 
@@ -412,6 +483,16 @@ export default function UGCLandingPage() {
                 </p>
                 <div className="mt-9 flex flex-col items-center gap-4 lg:items-start">
                   <EnquireButton placement="final" />
+                  <p className="flex items-center gap-2 text-sm font-semibold text-white/80">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-teal-300" />
+                    {T('Not happy with a video? We reshoot it.', 'Tak puas hati dengan video? Kami shoot semula.')}
+                  </p>
+                  {offerDays > 0 && (
+                    <p className="flex items-center gap-2 text-sm font-semibold text-purple-200">
+                      <Gift className="h-4 w-4 shrink-0" />
+                      {T(`Bonus videos if you confirm by ${offerEnd}`, `Bonus video kalau confirm sebelum ${offerEnd}`)}
+                    </p>
+                  )}
                   <p className="text-sm text-white/45">{hours}</p>
                 </div>
               </Reveal>

@@ -151,6 +151,44 @@ const PORTFOLIO_TOPICS = {
 
 export const PORTFOLIO_READY = LANDING_PORTFOLIO.some((c) => c.videos.length > 0);
 
+// BrandKraf's reshoot guarantee (confirmed by BrandKraf on 2026-12-03): any video the
+// client isn't happy with is filmed again once at no extra charge, if they ask within
+// `days` of delivery. The page states it beside the packages and repeats it near the
+// Enquire buttons.
+export const RESHOOT_GUARANTEE = { days: 7 };
+
+// A real, time-limited offer on the ads page: BrandKraf's year-end promo (set
+// 2026-12-03). Everyone who confirms a package before `endsAt` (Malaysia time) gets
+// `bonus` extra videos in their first month, by package id. The page shows it beside
+// the packages and the closing button with the days left, and drops it by itself once
+// it ends. Set to null when no offer runs. Don't move the date just to keep the
+// urgency: the deadline has to be true.
+export const LANDING_OFFER = {
+  endsAt: '2026-12-31T23:59:59+08:00',
+  bonus: { starter: 4, growth: 12 },
+};
+
+// Whole days left in LANDING_OFFER (1 on its last day), or 0 when none is running.
+export function offerDaysLeft(now = Date.now()) {
+  const end = LANDING_OFFER ? Date.parse(LANDING_OFFER.endsAt) : NaN;
+  if (!Number.isFinite(end) || end <= now) return 0;
+  return Math.ceil((end - now) / 86400000);
+}
+
+// The offer's last day, e.g. "31 Disember" / "31 December" (Malaysia time).
+export function offerEndLabel(lang) {
+  if (!LANDING_OFFER) return '';
+  try {
+    return new Intl.DateTimeFormat(lang === 'ms' ? 'ms-MY' : 'en-MY', {
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'Asia/Kuala_Lumpur',
+    }).format(new Date(LANDING_OFFER.endsAt));
+  } catch {
+    return '';
+  }
+}
+
 // UGC client testimonials. Add them here when you have them: the landing page shows
 // them as WhatsApp messages in its "Bukti sebenar" section, which is hidden while
 // this list is empty:

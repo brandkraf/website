@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
 
                 <section id="cookies" className="scroll-mt-32">
                   <h2 className="text-2xl font-bold text-foreground mb-4">8. Cookies and Tracking Technologies</h2>
-                  <p>Our website uses cookies to enhance user experience, analyze traffic, and personalize content. You can set your browser to refuse all or some browser cookies, but this may affect the functionality of our website.</p>
+                  <p>Our website uses cookies to enhance user experience, analyze traffic, and personalize content. We also use analytics and advertising tools from Google, Meta and TikTok, which set cookies to measure our website traffic and how our ads perform. You can set your browser to refuse all or some browser cookies, but this may affect the functionality of our website.</p>
                 </section>
 
                 <section id="marketing" className="scroll-mt-32">

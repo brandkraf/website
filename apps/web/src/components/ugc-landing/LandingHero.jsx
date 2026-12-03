@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import { UGC_PACKAGES, perVideoPrice } from '@/data/ugcPackages.js';
@@ -63,10 +63,16 @@ export default function LandingHero({ shell = false }) {
               <ArrowDown className="h-4 w-4" />
             </a>
           </div>
-          <p className="mx-auto mt-4 flex items-center justify-center gap-2 text-sm text-white/50">
-            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-            {T('Opens WhatsApp straight away. No forms.', 'Terus chat di WhatsApp. Takde borang.')}
-          </p>
+          <div className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/55">
+            <span className="flex items-center gap-2">
+              <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+              {T('Opens WhatsApp straight away. No forms.', 'Terus chat di WhatsApp. Takde borang.')}
+            </span>
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-teal-300" />
+              {T('Not happy? We reshoot.', 'Tak puas hati? Kami shoot semula.')}
+            </span>
+          </div>
         </div>
 
         <dl className="mx-auto mt-12 grid w-full max-w-xl grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-7">
