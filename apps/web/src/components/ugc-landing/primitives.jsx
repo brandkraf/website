@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { SERIF } from './LandingStyles.jsx';
@@ -10,8 +10,10 @@ const EASE = [0.22, 1, 0.36, 1];
 export const GRID =
   'pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:72px_72px]';
 
-// Fade-up (with a little blur) as a block scrolls into view. Static for reduced motion.
-// `as` keeps markup valid where the wrapper must be a specific element (e.g. <li>).
+// Fade-up as a block scrolls into view. Opacity and position only: a blur (CSS filter)
+// here made iPhone Safari redraw every block through a filter, which is slow. Static
+// for reduced motion. `as` keeps markup valid where the wrapper must be a specific
+// element (e.g. <li>).
 export function Reveal({ children, className, delay = 0, as = 'div', y = 22 }) {
   const reduce = useReducedMotion();
   if (reduce) {
@@ -22,8 +24,8 @@ export function Reveal({ children, className, delay = 0, as = 'div', y = 22 }) {
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-70px' }}
       transition={{ duration: 0.75, delay, ease: EASE }}
     >
@@ -57,7 +59,7 @@ export function Eyebrow({ children, light = false, className }) {
         'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em]',
         light
           ? 'border border-slate-900/10 bg-white text-slate-600 shadow-sm'
-          : 'border border-white/10 bg-white/[0.04] text-white/70 backdrop-blur',
+          : 'border border-white/10 bg-white/[0.04] text-white/70',
         className,
       )}
     >
@@ -102,7 +104,63 @@ export function SpotlightCard({ as: Tag = 'div', className, children, ...rest })
   );
 }
 
-// Film grain layer for dark sections.
-export function Grain({ className }) {
-  return <div aria-hidden="true" className={cn('lp-grain pointer-events-none absolute inset-0 opacity-[0.045]', className)} />;
+// How much of a blurred disc's light lands `r` px from its centre: the share of a
+// Gaussian (standard deviation `blur`, as in CSS blur()) around that point which falls
+// inside the disc of radius `R`. Summed over rings around the point.
+function discLight(r, R, blur) {
+  const steps = 96;
+  const d = (5 * blur) / steps;
+  let sum = 0;
+  for (let i = 0; i < steps; i++) {
+    const p = (i + 0.5) * d;
+    const inside =
+      p + r <= R ? 1 : p >= R + r || r >= R + p ? 0 : Math.acos((p * p + r * r - R * R) / (2 * p * r)) / Math.PI;
+    sum += inside * (p / (blur * blur)) * Math.exp(-(p * p) / (2 * blur * blur)) * d;
+  }
+  return sum;
+}
+
+// Glow colours: Tailwind's teal-500, purple-600 and cyan-500.
+export const GLOW = { teal: '20,184,166', purple: '147,51,234', cyan: '6,182,212' };
+
+// Soft coloured light behind a section, as a plain radial gradient. These were blurred
+// circles (CSS filter: blur(140px)), which iPhone Safari draws very slowly and keeps in
+// memory; the gradient follows the blurred circle's falloff to within a colour level.
+// `className` places it (`style` can nudge it); `w` and `h` are the circle's size in
+// px, `blur` its old blur radius, `rgb` its colour ("r,g,b") and `alpha` its opacity.
+// The light spreads past the circle's edge, as the blur did.
+export function Glow({ className, style, w, h = w, blur = 140, rgb, alpha }) {
+  const spread = Math.round(blur * 2.5);
+  const stops = [];
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12;
+    // Along each axis of the (possibly oval) shape, averaged; nothing at the very edge.
+    const light =
+      i === 12 ? 0 : (discLight(t * (w / 2 + spread), w / 2, blur) + discLight(t * (h / 2 + spread), h / 2, blur)) / 2;
+    stops.push(`rgba(${rgb},${(alpha * light).toFixed(4)}) ${(t * 100).toFixed(1)}%`);
+  }
+  return (
+    <div aria-hidden="true" className={cn('pointer-events-none absolute', className)} style={{ width: w, height: h, ...style }}>
+      <div className="absolute" style={{ inset: -spread, backgroundImage: `radial-gradient(closest-side, ${stops.join(', ')})` }} />
+    </div>
+  );
+}
+
+// Looping animations (the marquees, the rotating rim) run only while on screen. Off
+// screen they're switched off (data-idle, see LandingStyles), so a phone doesn't keep
+// drawing them and can free their memory. They start again just before they scroll
+// back in. Call once from the page with its root element.
+export function useIdleOffscreen(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.target.toggleAttribute('data-idle', !e.isIntersecting);
+      },
+      { rootMargin: '200px 0px' },
+    );
+    root.querySelectorAll('.lp-marquee, .lp-rim').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [rootRef]);
 }

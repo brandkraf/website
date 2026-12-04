@@ -6,8 +6,9 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { PORTFOLIO_READY } from '@/data/ugcLanding.js';
 import EnquireButton from './EnquireButton.jsx';
 
-// Floating glass header for the ads landing page: logo, in-page links, language
-// switch and one action — plus a thin brand-gradient reading-progress line.
+// Floating header for the ads landing page: logo, in-page links, language switch and
+// one action — plus a thin brand-gradient reading-progress line. Near-opaque rather
+// than frosted glass: backdrop blur is slow on iPhones, over a page that keeps moving.
 export default function LandingHeader() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
@@ -39,7 +40,7 @@ export default function LandingHeader() {
         className={cn(
           'mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-500 sm:h-16 sm:pl-6',
           scrolled
-            ? 'border-white/10 bg-[#0b0b13]/75 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl'
+            ? 'border-white/10 bg-[#0b0b13]/95 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]'
             : 'border-transparent bg-transparent',
         )}
       >

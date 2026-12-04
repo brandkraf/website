@@ -15,6 +15,7 @@ import {
 } from '@/data/office.js';
 import { enquiryMessage } from '@/data/ugcLanding.js';
 import { trackEnquiry } from '@/lib/track.js';
+import { GLOW, Glow } from './primitives.jsx';
 
 // Compact footer for the ads landing page: who we are, how to reach us, legal links.
 // No site navigation on purpose. Its WhatsApp, phone and email links count as leads
@@ -28,8 +29,8 @@ export default function LandingFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.06] bg-[#05050a] pb-32 pt-16 md:pb-14">
-      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 right-0 h-80 w-80 rounded-full bg-purple-600/10 blur-3xl" />
+      <Glow className="-left-32 -top-32" w={320} blur={64} rgb={GLOW.teal} alpha={0.1} />
+      <Glow className="-bottom-32 right-0" w={320} blur={64} rgb={GLOW.purple} alpha={0.1} />
 
       <div className="container-custom relative grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>

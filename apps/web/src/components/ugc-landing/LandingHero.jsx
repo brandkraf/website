@@ -4,7 +4,7 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import { UGC_PACKAGES, perVideoPrice } from '@/data/ugcPackages.js';
 import { BRAND_STATS } from '@/data/ugcLanding.js';
-import { GRID, Grain, Serif } from './primitives.jsx';
+import { GLOW, GRID, Glow, Serif } from './primitives.jsx';
 import EnquireButton from './EnquireButton.jsx';
 import LogoStrip from './LogoStrip.jsx';
 
@@ -30,10 +30,9 @@ export default function LandingHero({ shell = false }) {
 
   return (
     <section id={shell ? undefined : 'top'} className="relative overflow-hidden pb-14 pt-24 sm:pt-32 lg:pb-20 lg:pt-40">
-      <div className="pointer-events-none absolute -left-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-teal-500/20 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-48 top-0 h-[44rem] w-[44rem] rounded-full bg-purple-600/25 blur-[140px]" />
+      <Glow className="-left-48 -top-48" w={640} blur={130} rgb={GLOW.teal} alpha={0.2} />
+      <Glow className="-right-48 top-0" w={704} rgb={GLOW.purple} alpha={0.25} />
       <div className={`${GRID} [mask-image:radial-gradient(ellipse_70%_60%_at_50%_25%,#000_25%,transparent_80%)]`} />
-      <Grain />
 
       <div className="container-custom relative flex flex-col items-center text-center">
         {/* No eyebrow above the headline: the headline is what must match the ad. */}
@@ -57,7 +56,7 @@ export default function LandingHero({ shell = false }) {
             <EnquireButton placement="hero" className="w-full sm:w-auto" />
             <a
               href="#pakej"
-              className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 text-base font-bold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/[0.09] sm:w-auto sm:text-[17px]"
+              className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-white/[0.09] sm:w-auto sm:text-[17px]"
             >
               {T('See packages', 'Tengok pakej')}
               <ArrowDown className="h-4 w-4" />

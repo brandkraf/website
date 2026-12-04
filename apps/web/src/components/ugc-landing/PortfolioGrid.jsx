@@ -59,7 +59,7 @@ function VideoTile({ video, language, label, onOpen }) {
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/10" />
       {language && (
-        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white ring-1 ring-white/15 backdrop-blur-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white ring-1 ring-white/15">
           {language}
         </span>
       )}

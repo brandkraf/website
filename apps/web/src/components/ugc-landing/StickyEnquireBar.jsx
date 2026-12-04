@@ -35,7 +35,7 @@ export default function StickyEnquireBar({ heroId, finalId }) {
   return (
     <div
       className={cn(
-        'fixed inset-x-3 bottom-3 z-40 rounded-[26px] border border-white/10 bg-[#0b0b13]/85 px-4 py-3 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-[transform,opacity,visibility] duration-300 md:hidden',
+        'fixed inset-x-3 bottom-3 z-40 rounded-[26px] border border-white/10 bg-[#0b0b13]/95 px-4 py-3 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9)] transition-[transform,opacity,visibility] duration-300 md:hidden',
         visible ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-[130%] opacity-0',
       )}
       style={{ marginBottom: 'env(safe-area-inset-bottom)' }}

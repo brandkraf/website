@@ -43,7 +43,7 @@ function Player({ video, index, total, onPrev, onNext }) {
   };
 
   const navBtn =
-    'flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40';
+    'flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40';
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -83,7 +83,7 @@ function Player({ video, index, total, onPrev, onNext }) {
             <button
               type="button"
               onClick={unmute}
-              className="absolute left-1/2 top-4 flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/75"
+              className="absolute left-1/2 top-4 flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white hover:bg-black/80"
             >
               <Volume2 className="h-4 w-4" /> {T('Tap for sound', 'Tekan untuk bunyi')}
             </button>
@@ -142,7 +142,7 @@ export function VideoLightboxProvider({ children }) {
       {children}
       <Dialog.Root open={Boolean(state)} onOpenChange={(o) => !o && setState(null)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+          <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/90 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
           <Dialog.Content
             onKeyDown={onKeyDown}
             className="fixed inset-0 z-[71] flex items-center justify-center overflow-y-auto p-3 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:p-6"

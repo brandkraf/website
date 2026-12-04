@@ -11,7 +11,7 @@ const VARIANTS = {
   primary:
     'lp-shine bg-gradient-to-r from-[hsl(175_72%_41%)] via-[hsl(220_75%_58%)] to-[hsl(280_74%_56%)] text-white shadow-[0_10px_40px_-10px_rgba(45,212,191,0.65)] hover:shadow-[0_14px_50px_-10px_rgba(168,85,247,0.7)]',
   white: 'lp-shine bg-white text-slate-950 shadow-[0_10px_40px_-12px_rgba(255,255,255,0.45)] hover:bg-white/90',
-  glass: 'border border-white/15 bg-white/[0.06] text-white backdrop-blur hover:bg-white/[0.12]',
+  glass: 'border border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]',
 };
 
 const SIZES = {

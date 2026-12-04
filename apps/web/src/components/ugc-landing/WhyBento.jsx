@@ -96,7 +96,7 @@ function FortyTiles({ count }) {
         ))}
       </div>
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="rounded-2xl border border-white/15 bg-[#0b0b13]/80 px-5 py-3 text-center backdrop-blur-xl">
+        <div className="rounded-2xl border border-white/15 bg-[#0b0b13]/90 px-5 py-3 text-center">
           <div className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             <AnimatedCounter value={count} />
           </div>

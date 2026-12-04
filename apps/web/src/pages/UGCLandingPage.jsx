@@ -17,7 +17,7 @@ import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion.jsx';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import LandingStyles, { PAGE_BG } from '@/components/ugc-landing/LandingStyles.jsx';
-import { Eyebrow, GRID, Grain, Reveal, SectionHeading, Serif } from '@/components/ugc-landing/primitives.jsx';
+import { Eyebrow, GLOW, GRID, Glow, Reveal, SectionHeading, Serif, useIdleOffscreen } from '@/components/ugc-landing/primitives.jsx';
 import LandingHeader from '@/components/ugc-landing/LandingHeader.jsx';
 import EnquireButton from '@/components/ugc-landing/EnquireButton.jsx';
 import LandingHero from '@/components/ugc-landing/LandingHero.jsx';
@@ -83,6 +83,9 @@ export default function UGCLandingPage() {
 
   // Take over from the static first screen built into the HTML (see staticShell.js).
   useLayoutEffect(() => adoptStaticShell(rootRef.current), []);
+
+  // Marquees and the rotating rim stop while off screen.
+  useIdleOffscreen(rootRef);
 
   // Honour a #section in the URL (e.g. an ad linking to /ugc-landing-page#pakej). The browser
   // can't (this lazy page renders after the document has loaded), and the site-wide
@@ -225,7 +228,7 @@ export default function UGCLandingPage() {
 
           {/* ── Video wall ───────────────────────────────────────────────────── */}
           <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
-            <div className="pointer-events-none absolute left-1/2 top-24 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-teal-500/10 blur-[140px]" />
+            <Glow className="left-1/2 top-24 -translate-x-1/2" w={960} h={480} rgb={GLOW.teal} alpha={0.1} />
             <div className="container-custom relative">
               <SectionHeading
                 eyebrow={T('Real work', 'Kerja sebenar')}
@@ -260,7 +263,7 @@ export default function UGCLandingPage() {
           {/* ── Portfolio (hidden until LANDING_PORTFOLIO has videos) ──────────── */}
           {PORTFOLIO_READY && (
             <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
-              <div className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-purple-600/15 blur-[140px]" />
+              <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
               <div className="container-custom relative">
                 <SectionHeading
                   eyebrow={T('Our portfolio', 'Portfolio kami')}
@@ -297,8 +300,8 @@ export default function UGCLandingPage() {
 
           {/* ── Team ─────────────────────────────────────────────────────────── */}
           <section className={`${hasProof ? `${SHEET} ${DARK_SHEET}` : 'relative border-t border-white/[0.06]'} overflow-hidden py-20 sm:py-28`}>
-            <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-teal-500/15 blur-[140px]" />
-            <div className="pointer-events-none absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-purple-600/15 blur-[140px]" />
+            <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.15} />
+            <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.15} />
             <div className="container-custom relative">
               <TeamShowcase />
             </div>
@@ -314,7 +317,10 @@ export default function UGCLandingPage() {
 
           {/* ── Pricing ──────────────────────────────────────────────────────── */}
           <section id="pakej" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
-            <div className="pointer-events-none absolute left-1/2 top-40 h-[36rem] w-[64rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-teal-500/15 via-cyan-500/5 to-purple-600/20 blur-[140px]" />
+            {/* Teal on the left fading through cyan to purple on the right. */}
+            <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
+            <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
+            <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: 320 }} w={460} h={576} rgb={GLOW.purple} alpha={0.096} />
             <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_20%,transparent_75%)]`} />
             <div className="container-custom relative">
               <SectionHeading
@@ -466,9 +472,11 @@ export default function UGCLandingPage() {
 
           {/* ── Closing CTA ──────────────────────────────────────────────────── */}
           <section id="final-cta" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-24 sm:py-32`}>
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-teal-500/25 via-cyan-500/10 to-purple-600/30 blur-[140px]" />
+            {/* Teal at the bottom left fading through cyan to purple at the top right. */}
+            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" w={736} rgb={GLOW.cyan} alpha={0.083} />
+            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: -148, marginTop: 148 }} w={560} rgb={GLOW.teal} alpha={0.05} />
+            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: 148, marginTop: -148 }} w={560} rgb={GLOW.purple} alpha={0.069} />
             <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_75%)]`} />
-            <Grain />
             <div className="container-custom relative grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
               <Reveal className="text-center lg:text-left">
                 <h2 className="text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.6rem]">
