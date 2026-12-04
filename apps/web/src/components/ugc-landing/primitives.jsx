@@ -69,21 +69,33 @@ export function Eyebrow({ children, light = false, className }) {
   );
 }
 
-export function SectionHeading({ eyebrow, title, intro, light = false, align = 'center', className }) {
+// `compact`: a smaller heading for a slide whose content must share a laptop screen with
+// it (the sales kit's showcase slides).
+export function SectionHeading({ eyebrow, title, intro, light = false, align = 'center', compact = false, className }) {
   const centered = align === 'center';
   return (
-    <Reveal className={cn('mb-12 flex flex-col md:mb-16', centered ? 'mx-auto max-w-3xl items-center text-center' : 'items-start', className)}>
+    <Reveal
+      className={cn(
+        'flex flex-col',
+        compact ? 'mb-8 md:mb-9' : 'mb-12 md:mb-16',
+        centered ? 'mx-auto max-w-3xl items-center text-center' : 'items-start',
+        className,
+      )}
+    >
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
       <h2
         className={cn(
-          'mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[3.6rem]',
+          'font-extrabold leading-[1.02] tracking-[-0.04em]',
+          compact ? 'mt-4 text-[1.8rem] sm:text-4xl lg:text-[2.7rem]' : 'mt-6 text-[2.15rem] sm:text-5xl lg:text-[3.6rem]',
           light ? 'text-slate-950' : 'text-white',
         )}
       >
         {title}
       </h2>
       {intro && (
-        <p className={cn('mt-5 max-w-2xl text-lg leading-relaxed', light ? 'text-slate-600' : 'text-white/60')}>{intro}</p>
+        <p className={cn('max-w-2xl leading-relaxed', compact ? 'mt-3 text-base lg:text-[17px]' : 'mt-5 text-lg', light ? 'text-slate-600' : 'text-white/60')}>
+          {intro}
+        </p>
       )}
     </Reveal>
   );

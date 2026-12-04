@@ -44,6 +44,13 @@ import SalesKitStyles from '@/components/sales-kit/SalesKitStyles.jsx';
 import Backdrop from '@/components/sales-kit/Backdrop.jsx';
 import CoverVideos from '@/components/sales-kit/CoverVideos.jsx';
 import ServicesGrid from '@/components/sales-kit/ServicesGrid.jsx';
+import PosterGallery from '@/components/sales-kit/PosterGallery.jsx';
+import PhotoVideo from '@/components/sales-kit/PhotoVideo.jsx';
+import EventsBts from '@/components/sales-kit/EventsBts.jsx';
+import LiveShowcase from '@/components/sales-kit/LiveShowcase.jsx';
+import PodcastShowcase from '@/components/sales-kit/PodcastShowcase.jsx';
+import JingleStudio from '@/components/sales-kit/JingleStudio.jsx';
+import WebShowcase from '@/components/sales-kit/WebShowcase.jsx';
 import { CaseStudyCards, ResultsBoard } from '@/components/sales-kit/AdsResults.jsx';
 import ClientSpotlights from '@/components/sales-kit/ClientSpotlights.jsx';
 import TestimonialWall from '@/components/sales-kit/TestimonialWall.jsx';
@@ -63,7 +70,7 @@ import {
 import { UGC_CUSTOM, UGC_PACKAGES } from '@/data/ugcPackages.js';
 import { BRAND_STATS, WALL_ROWS } from '@/data/ugcLanding.js';
 import { TEAM_SIZE } from '@/data/team.js';
-import { COMPANY, SLIDES, salesKitMessage } from '@/data/salesKit.js';
+import { COMPANY, PROFILE, SLIDES, salesKitMessage } from '@/data/salesKit.js';
 import { EMAIL, OFFICE, OFFICE_FULL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY, whatsappUrl } from '@/data/office.js';
 import { packageName } from '@/lib/salesKitPrep.js';
 import { trackEnquiry } from '@/lib/track.js';
@@ -186,6 +193,15 @@ function SalesKitPresentation() {
       setAgendaOpen(false);
       // After the agenda has closed (it locks page scrolling while open).
       setTimeout(() => goTo(i, { instant: Math.abs(i - index) > 2 }), 120);
+    },
+    [goTo, index],
+  );
+
+  // The services grid's chips jump to the showcase slide for that service.
+  const jumpTo = useCallback(
+    (id) => {
+      const i = SLIDE_IDS.indexOf(id);
+      if (i >= 0) goTo(i, { instant: Math.abs(i - index) > 2 });
     },
     [goTo, index],
   );
@@ -502,15 +518,161 @@ function SalesKitPresentation() {
                   </>
                 }
                 intro={T(
-                  'Take one service or combine them. Tap a card to see that work on our website.',
-                  'Ambil satu servis atau gabungkan. Tekan kad untuk tengok hasil kerja di website kami.',
+                  'Take one service or combine them. Tap a card for that work on our website, or a chip below for examples on the next slides.',
+                  'Ambil satu servis atau gabungkan. Tekan kad untuk hasil kerja di website kami, atau chip di bawah untuk contoh di slaid seterusnya.',
                 )}
               />
-              <ServicesGrid />
+              <ServicesGrid onJump={jumpTo} />
             </div>
           </Slide>
 
-          {/* ── 10. UGC packages (from the landing page) ──────────────────────── */}
+          {/* ── 10. Design: posters & social media (from the company profile) ─── */}
+          <Slide id="design" className={`${SHEET} ${DARK_SHEET} overflow-hidden pt-24 pb-16`}>
+            <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.purple} alpha={0.14} />
+            <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.teal} alpha={0.12} />
+            <div className="container-custom relative">
+              <SectionHeading
+                compact
+                eyebrow={T('Poster & social media design', 'Design poster & media sosial')}
+                title={
+                  <>
+                    {T('Designs that', 'Design yang')} <Serif gradient>{T('stop the scroll.', 'buat orang berhenti scroll.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'Poster and social media design samples by our design team. Tap one to enlarge it.',
+                  'Contoh poster dan post media sosial dari team design kami. Tekan untuk besarkan.',
+                )}
+              />
+              <PosterGallery />
+            </div>
+          </Slide>
+
+          {/* ── 11. Photography & videography (light) ─────────────────────────── */}
+          <Slide id="photo-video" className={`${SHEET} bg-[#f4f4f7] pt-24 pb-16 text-slate-950`}>
+            <div className="container-custom">
+              <SectionHeading
+                light
+                compact
+                eyebrow={T('Photography & videography', 'Fotografi & videografi')}
+                title={
+                  <>
+                    {T('From the studio to the sky,', 'Dari studio ke udara,')} <Serif gradient="onLight">{T('we shoot it all.', 'kami rakam semuanya.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'Product photos, corporate portraits, brand films, event teasers and drone footage, by our own photographers and videographers.',
+                  'Gambar produk, potret korporat, filem brand, teaser event dan rakaman dron, oleh photographer dan videographer kami sendiri.',
+                )}
+              />
+              <PhotoVideo />
+            </div>
+          </Slide>
+
+          {/* ── 12. Events & behind the scenes ────────────────────────────────── */}
+          <Slide id="events" className={`${SHEET} ${DARK_SHEET} overflow-hidden pt-24 pb-16`}>
+            <Glow className="-right-40 top-10" w={544} rgb={GLOW.purple} alpha={0.14} />
+            <Glow className="-left-40 bottom-0" w={480} rgb={GLOW.teal} alpha={0.1} />
+            <div className="container-custom relative">
+              <SectionHeading
+                compact
+                eyebrow={T('Events & behind the scenes', 'Event & di sebalik tabir')}
+                title={
+                  <>
+                    {T('Our team on location,', 'Team kami di lokasi,')} <Serif gradient>{T('from set to stage.', 'dari set sampai pentas.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'Corporate events, studio shoots and podcast sets: real footage of how we work. Tap a video to watch.',
+                  'Event korporat, shooting studio dan set podcast: rakaman sebenar cara kami bekerja. Tekan video untuk tengok.',
+                )}
+              />
+              <EventsBts />
+            </div>
+          </Slide>
+
+          {/* ── 13. TikTok Live (light) ───────────────────────────────────────── */}
+          <Slide id="live" className={`${SHEET} bg-[#f4f4f7] pt-24 pb-16 text-slate-950`}>
+            <div className="container-custom">
+              <SectionHeading
+                light
+                compact
+                eyebrow="TikTok Live"
+                title={
+                  <>
+                    {T('Live sessions', 'Sesi live')} <Serif gradient="onLight">{T('that sell.', 'yang menjual.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'From planning and script to the host, the moderator and the lighting set: a full service. You just bring the product.',
+                  'Dari perancangan dan skrip sampai host, moderator dan set lampu: servis penuh. Anda cuma sediakan produk.',
+                )}
+              />
+              <LiveShowcase />
+            </div>
+          </Slide>
+
+          {/* ── 14. Podcast ───────────────────────────────────────────────────── */}
+          <Slide id="podcast" className={`${SHEET} ${DARK_SHEET} overflow-hidden pt-24 pb-16`}>
+            <Glow className="left-1/2 top-24 -translate-x-1/2" w={900} h={480} rgb={GLOW.teal} alpha={0.09} />
+            <div className="container-custom relative">
+              <SectionHeading
+                compact
+                eyebrow={T('Podcast production', 'Produksi podcast')}
+                title={
+                  <>
+                    {T('Podcasts,', 'Podcast,')} <Serif gradient>{T('from the set to the finished episode.', 'dari set sampai episod siap.')}</Serif>
+                  </>
+                }
+                intro={T('Three episodes we produced, on YouTube. Tap one to play it right here.', 'Tiga episod yang kami terbitkan, di YouTube. Tekan untuk main terus di sini.')}
+              />
+              <PodcastShowcase />
+            </div>
+          </Slide>
+
+          {/* ── 15. Jingles & voice-over (light) ──────────────────────────────── */}
+          <Slide id="jingle" className={`${SHEET} bg-[#f4f4f7] pt-24 pb-16 text-slate-950`}>
+            <div className="container-custom">
+              <SectionHeading
+                light
+                compact
+                eyebrow={T('Jingles & voice-over', 'Jingle & voice-over')}
+                title={
+                  <>
+                    {T('Your brand in sound,', 'Bunyi brand anda,')} <Serif gradient="onLight">{T('composed to order.', 'digubah khas.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  `Jingles we composed for clients, with a ${PROFILE.jinglePreviewSeconds}-second preview of each, and voice-over by professional talent or AI voices.`,
+                  `Jingle yang kami gubah untuk client, dengan preview ${PROFILE.jinglePreviewSeconds} saat setiap satu, dan voice-over oleh talent profesional atau suara AI.`,
+                )}
+              />
+              <JingleStudio />
+            </div>
+          </Slide>
+
+          {/* ── 16. Website development (light) ───────────────────────────────── */}
+          <Slide id="web" className="border-t border-slate-900/[0.08] bg-[#f4f4f7] pt-24 pb-16 text-slate-950">
+            <div className="container-custom">
+              <SectionHeading
+                light
+                compact
+                eyebrow={T('Website development', 'Pembangunan website')}
+                title={
+                  <>
+                    {T('Websites that', 'Website yang')} <Serif gradient="onLight">{T('turn visitors into customers.', 'tukar pelawat jadi pelanggan.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'Fast, mobile-friendly and built for enquiries. Two full-page designs: hover (or scroll) to see each page from top to bottom.',
+                  'Laju, mesra telefon dan dibina untuk pertanyaan. Dua design page penuh: hover (atau scroll) untuk tengok dari atas sampai bawah.',
+                )}
+              />
+              <WebShowcase />
+            </div>
+          </Slide>
+
+          {/* ── 17. UGC packages (from the landing page) ──────────────────────── */}
           <Slide id="packages" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24`}>
             <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
             <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
@@ -558,7 +720,7 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 11. How it works (light) ──────────────────────────────────────── */}
+          {/* ── 18. How it works (light) ──────────────────────────────────────── */}
           <Slide id="process" className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-24`}>
             <div className="container-custom grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <Reveal className="lg:self-center">
@@ -578,7 +740,7 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 12. FAQ (light) ───────────────────────────────────────────────── */}
+          {/* ── 19. FAQ (light) ───────────────────────────────────────────────── */}
           <Slide id="faq" className="bg-[#f4f4f7] pb-24 text-slate-950 sm:pb-28">
             <div className="container-custom">
               <div className="grid gap-12 border-t border-slate-900/10 pt-20 sm:pt-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -616,7 +778,7 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 13. More of our work ──────────────────────────────────────────── */}
+          {/* ── 20. More of our work ──────────────────────────────────────────── */}
           <Slide id="more-work" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24`}>
             <Glow className="-right-40 top-10" w={544} rgb={GLOW.purple} alpha={0.14} />
             <div className="container-custom relative">
@@ -634,7 +796,7 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 14. Closing: let's get started ────────────────────────────────── */}
+          {/* ── 21. Closing: let's get started ────────────────────────────────── */}
           <Slide id="contact" className="overflow-hidden border-t border-white/[0.06] py-20 sm:py-24">
             <Backdrop name="closing" video="/sales-kit-media/closing-loop.mp4" className="opacity-60 lg:opacity-80" mediaClassName="object-[60%_100%]" />
             <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" w={736} rgb={GLOW.cyan} alpha={0.083} />

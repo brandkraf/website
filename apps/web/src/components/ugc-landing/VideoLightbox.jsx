@@ -7,7 +7,9 @@ import { trackEvent } from '@/lib/track.js';
 import EnquireButton from './EnquireButton.jsx';
 
 // Full-screen player for the real client videos (native <video>, Bunny MP4 — no
-// iframe player). Any section calls `open(list, index)`; prev/next walk that list.
+// iframe player). Any section calls `open(list, index)`; prev/next walk that list. The
+// frame is 9:16 (the videos are vertical); an item with `landscape: true`, or a file
+// that turns out wider than tall, gets a 16:9 frame instead.
 const LightboxContext = createContext({ open: () => {} });
 export const useVideoLightbox = () => useContext(LightboxContext);
 
@@ -19,6 +21,9 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
   // The provider's quality, or 480p for a video whose file in that quality won't load.
   const [failed, setFailed] = useState(null);
   const q = failed === video.guid ? '480p' : quality;
+  const [landscape, setLandscape] = useState(Boolean(video.landscape));
+  useEffect(() => setLandscape(Boolean(video.landscape)), [video.guid, video.landscape]);
+  const frameW = landscape ? 'min(calc(100vw - 24px), calc(74svh * 16 / 9))' : 'min(calc(100vw - 24px), calc(74svh * 9 / 16))';
 
   // Try to play with sound (the click that opened us usually allows it); if the
   // browser refuses, play muted and offer a tap-to-unmute button.
@@ -50,7 +55,7 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="mb-3 flex w-full max-w-[min(calc(100vw-24px),calc(74svh*9/16))] items-center justify-between gap-3 text-white">
+      <div className="mb-3 flex w-full items-center justify-between gap-3 text-white" style={{ maxWidth: frameW }}>
         <div className="min-w-0">
           <Dialog.Title className="truncate text-base font-bold">{video.client}</Dialog.Title>
           <Dialog.Description className="text-xs text-white/55">
@@ -70,13 +75,14 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
 
         <div
           className="relative overflow-hidden rounded-[1.6rem] bg-black shadow-[0_40px_120px_-30px_rgba(45,212,191,0.35)] ring-1 ring-white/10"
-          style={{ width: 'min(calc(100vw - 24px), calc(74svh * 9 / 16))', aspectRatio: '9 / 16' }}
+          style={{ width: frameW, aspectRatio: landscape ? '16 / 9' : '9 / 16' }}
         >
           <video
             key={`${video.guid}-${q}`}
             ref={ref}
             src={mp4Url(video.guid, q)}
             onError={() => q !== '480p' && setFailed(video.guid)}
+            onLoadedMetadata={(e) => setLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)}
             poster={posterUrl(video.guid)}
             playsInline
             controls
@@ -99,7 +105,7 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
         </button>
       </div>
 
-      <div className="mt-4 flex w-full max-w-[min(calc(100vw-24px),calc(74svh*9/16))] items-center justify-between gap-3">
+      <div className="mt-4 flex w-full items-center justify-between gap-3" style={{ maxWidth: frameW }}>
         <button type="button" onClick={onPrev} className={`${navBtn} md:hidden`} aria-label={T('Previous video', 'Video sebelum')}>
           <ChevronLeft className="h-6 w-6" />
         </button>

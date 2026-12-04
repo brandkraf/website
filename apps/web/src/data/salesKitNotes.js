@@ -208,6 +208,140 @@ export const SALES_NOTES = {
       en: "A 'when' question has them picturing the project already under way.",
     },
   },
+  design: {
+    say: {
+      ms: [
+        'Ini contoh design dari team kami: poster, post media sosial dan kreatif iklan. Tekan mana-mana untuk besarkan.',
+        'Design ni bukan sekadar cantik: setiap satu ada satu mesej dan satu tindakan, sebab ia dibuat untuk ads dan media sosial.',
+      ],
+      en: [
+        'These are design samples from our team: posters, social media posts and ad creatives. Tap any of them to enlarge it.',
+        'They are not just pretty: each one carries one message and one action, because they are built for ads and social media.',
+      ],
+    },
+    ask: {
+      ms: ['Siapa yang buat design post dan poster anda sekarang?', 'Berapa post seminggu yang anda perlukan?'],
+      en: ['Who designs your posts and posters today?', 'How many posts a week do you need?'],
+    },
+    tip: {
+      ms: 'Besarkan satu poster yang paling dekat dengan industri client, dan cakap pasal mesej dan tindakan dalam design tu.',
+      en: "Enlarge the one poster closest to the client's industry and talk about its message and call to action.",
+    },
+  },
+  'photo-video': {
+    say: {
+      ms: [
+        'Fotografi dan videografi dibuat oleh team in-house kami: gambar produk, potret korporat, filem brand, liputan event dan rakaman dron.',
+        'Ini teaser event yang kami hasilkan. Main sekejap, tengok kualiti rakaman dan editing.',
+      ],
+      en: [
+        'Photography and videography are done by our in-house team: product photos, corporate portraits, brand films, event coverage and drone footage.',
+        'This is an event teaser we produced. Play a few seconds and look at the shooting and editing quality.',
+      ],
+    },
+    ask: {
+      ms: ['Ada event atau pelancaran produk dalam 6 bulan ni yang perlukan rakaman?', 'Gambar produk anda sekarang dari mana?'],
+      en: ['Any events or product launches in the next 6 months that need filming?', 'Where do your product photos come from today?'],
+    },
+    tip: {
+      ms: 'Main teaser tu dengan bunyi. Dron dan video korporat selalunya jadi projek tambahan di luar pakej UGC.',
+      en: 'Play the teaser with sound. Drone and corporate videos are usually an add-on project outside the UGC packages.',
+    },
+  },
+  events: {
+    say: {
+      ms: [
+        'Ini team kami di lokasi: event korporat, shooting studio dan set podcast. Setiap video ni rakaman sebenar di sebalik tabir.',
+        'Client suka tengok ni sebab mereka nampak macam mana kami bekerja: peralatan, crew dan cara kami urus hari shooting.',
+      ],
+      en: [
+        'This is our team on location: corporate events, studio shoots and podcast sets. Each of these videos is real behind-the-scenes footage.',
+        'Clients like this because they see how we work: the equipment, the crew and how we run a shooting day.',
+      ],
+    },
+    ask: {
+      ms: ['Event anda yang seterusnya bila? Kami boleh rakam dan potong jadi content untuk media sosial.'],
+      en: ['When is your next event? We can cover it and cut it into social media content.'],
+    },
+    tip: {
+      ms: 'Satu video dah cukup. Guna slaid ni untuk jawab keraguan "team ni betul-betul profesional ke?".',
+      en: 'One video is enough. Use this slide to answer the doubt "is this team really professional?".',
+    },
+  },
+  live: {
+    say: {
+      ms: [
+        'TikTok Live kami servis penuh: perancangan, skrip, host, moderator dan set lampu. Client cuma sediakan produk.',
+        'Gambar ni dari sesi live sebenar: showroom kereta dan live fesyen di studio kami.',
+      ],
+      en: [
+        'Our TikTok Live is a full service: planning, script, host, moderator and the lighting set. The client only brings the product.',
+        'These photos are from real live sessions: a car showroom and a fashion live in our studio.',
+      ],
+    },
+    ask: {
+      ms: ['Pernah cuba TikTok Live? Apa yang susah masa tu: host, trafik, atau peralatan?'],
+      en: ['Have you tried TikTok Live? What was hard: the host, the traffic, or the setup?'],
+    },
+    tip: {
+      ms: 'Kalau client jual produk fizikal, live ialah cara paling cepat tukar penonton jadi pembeli. Cadangkan satu sesi percubaan.',
+      en: 'If the client sells physical products, live is the fastest way to turn viewers into buyers. Suggest one trial session.',
+    },
+  },
+  podcast: {
+    say: {
+      ms: ['Kami terbitkan podcast dari set dan rakaman sampai episod siap. Ini tiga episod yang kami hasilkan, boleh main terus di sini.'],
+      en: ['We produce podcasts from the set and recording to the finished episode. These are three episodes we made, and they play right here.'],
+    },
+    ask: {
+      ms: ['Ada sesiapa dalam syarikat yang sesuai jadi muka brand dalam podcast?'],
+      en: ['Is there someone in the company who could be the face of the brand on a podcast?'],
+    },
+    tip: {
+      ms: 'Main 20 saat sahaja, cukup untuk tunjuk kualiti gambar dan bunyi. Jangan biar episod main sampai habis.',
+      en: 'Play 20 seconds only, enough to show the picture and sound quality. Do not let an episode run on.',
+    },
+  },
+  jingle: {
+    say: {
+      ms: [
+        'Jingle ni kami gubah khas untuk client: setiap satu ada preview 60 saat. Pilih satu yang paling dekat dengan industri client dan main.',
+        'Voice-over pula ada dua pilihan: talent profesional, atau suara AI yang lebih cepat dan jimat.',
+      ],
+      en: [
+        "We composed these jingles for clients: each has a 60-second preview. Pick the one closest to the client's industry and play it.",
+        'For voice-over there are two options: professional talent, or AI voices that are faster and cheaper.',
+      ],
+    },
+    ask: {
+      ms: ['Kalau brand anda ada lagu sendiri, di mana anda akan gunakannya: iklan, live, kedai?'],
+      en: ['If your brand had its own song, where would you use it: ads, lives, in store?'],
+    },
+    tip: {
+      ms: 'Main jingle dengan bunyi kuat sikit. Lagu melekat di kepala, dan client akan ingat presentation ni.',
+      en: 'Play a jingle a little louder. Songs stick, and the client will remember this presentation.',
+    },
+  },
+  web: {
+    say: {
+      ms: [
+        'Website kami bina laju, mesra telefon dan untuk pertanyaan. Hover atas design ni untuk scroll satu page penuh.',
+        'Dua contoh design: studio kreatif dan homestay.',
+      ],
+      en: [
+        'We build websites that are fast, mobile-friendly and made for enquiries. Hover over a design to scroll the whole page.',
+        'Two design examples: a creative studio and a homestay.',
+      ],
+    },
+    ask: {
+      ms: ['Website anda sekarang bawa pertanyaan tak? Bila kali terakhir ia dikemas kini?'],
+      en: ['Does your current website bring in enquiries? When was it last updated?'],
+    },
+    tip: {
+      ms: 'Buka website client di telefon anda sebelum meeting. Kalau ia lambat atau tak mesra telefon, itu pembuka bicara anda.',
+      en: "Open the client's website on your phone before the meeting. If it is slow or not mobile-friendly, that is your opener.",
+    },
+  },
   faq: {
     say: {
       ms: ['Soalan yang selalu ditanya. Yang penting: harga dikira sebulan; kos produk dan transport tak termasuk; revision 1 hingga 2 kali; hak guna termasuk, boleh untuk ads.'],

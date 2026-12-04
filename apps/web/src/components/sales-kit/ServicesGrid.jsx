@@ -4,6 +4,7 @@ import {
   AudioLines,
   Bot,
   Camera,
+  Film,
   Globe,
   Image as ImageIcon,
   Mic,
@@ -19,7 +20,7 @@ import {
   Video,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { MORE_SERVICES, SERVICES } from '@/data/salesKit.js';
+import { SERVICES, SHOWCASES, SLIDES } from '@/data/salesKit.js';
 import { Reveal } from '@/components/ugc-landing/primitives.jsx';
 
 const ICONS = {
@@ -39,15 +40,17 @@ const ICONS = {
   voice: AudioLines,
   image: ImageIcon,
   tag: Tag,
+  film: Film,
 };
 
 // The icon for a key in src/data/salesKit.js.
 export const kitIcon = (key) => ICONS[key] || Sparkles;
 
 // Every service, on a light slide: a card each with its 3D icon, linking to its page on
-// the website (new tab, so the presentation stays put), then the profile's other
-// services as chips.
-export default function ServicesGrid() {
+// the website (new tab, so the presentation stays put). Then one chip per showcase
+// slide that follows (design, photo and video, events, live, podcast, jingles,
+// websites): `onJump(slideId)` takes the presentation there.
+export default function ServicesGrid({ onJump }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
 
@@ -86,17 +89,24 @@ export default function ServicesGrid() {
         })}
       </div>
 
-      <Reveal className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="mr-1 text-sm font-semibold text-slate-500">{T('We also do', 'Kami juga buat')}</span>
-        {MORE_SERVICES.map((s) => {
-          const Icon = kitIcon(s.icon);
-          return (
-            <span key={s.id} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-900/[0.08]">
-              <Icon className="h-4 w-4 text-teal-600" />
-              {s.title[lang]}
-            </span>
-          );
-        })}
+      <Reveal className="mt-8">
+        <p className="text-center text-sm font-semibold text-slate-500">{T('Examples of each on the next slides', 'Contoh setiap satu di slaid seterusnya')}</p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+          {SHOWCASES.map((s) => {
+            const slide = SLIDES.find((x) => x.id === s.id);
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => onJump && onJump(s.id)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-900/[0.08] transition hover:-translate-y-0.5 hover:ring-teal-500/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/30"
+              >
+                <img src={`/sales-kit-media/icons/${s.icon}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" draggable="false" className="h-8 w-8 select-none" />
+                {slide ? T(slide.en, slide.ms) : s.id}
+              </button>
+            );
+          })}
+        </div>
       </Reveal>
     </>
   );

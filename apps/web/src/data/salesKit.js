@@ -131,12 +131,16 @@ export const SERVICES = [
   },
 ];
 
-// Also in the company profile, without a page on the website.
-export const MORE_SERVICES = [
-  { id: 'photo-video', icon: 'camera', title: { en: 'Photography & videography', ms: 'Fotografi & videografi' } },
-  { id: 'podcast', icon: 'mic', title: { en: 'Podcast production', ms: 'Produksi podcast' } },
-  { id: 'jingle', icon: 'music', title: { en: 'Custom jingles', ms: 'Jingle khas brand' } },
-  { id: 'voice-over', icon: 'voice', title: { en: 'Voice-over: talent & AI', ms: 'Voice-over: talent & AI' } },
+// The showcase slides that follow the services grid (their titles are in SLIDES), as
+// chips on it that jump there. `icon` is a 3D icon in public/sales-kit-media/icons/.
+export const SHOWCASES = [
+  { id: 'design', icon: 'design' },
+  { id: 'photo-video', icon: 'camera' },
+  { id: 'events', icon: 'events' },
+  { id: 'live', icon: 'tiktok-live' },
+  { id: 'podcast', icon: 'podcast' },
+  { id: 'jingle', icon: 'jingle' },
+  { id: 'web', icon: 'website' },
 ];
 
 // The four Meta Ads case studies (src/data/adsCaseStudies.js), told for the presentation:
@@ -340,8 +344,132 @@ export const PORTFOLIO_LINKS = [
   },
 ];
 
-// WhatsApp message from the sales kit's general buttons and its QR code: the client
-// writing to us after the presentation.
+// The company profile's other services, with the examples it shows (PDF pages 7 to 33),
+// for the showcase slides. Images were taken from the profile's pages into
+// public/sales-kit-media/profile/ (pdfimages, then WebP). Videos are the profile's
+// Google Drive links, uploaded to Bunny Stream (collection "Sales Kit - Company
+// Profile"), with a poster frame of each in profile/video-posters/. Jingles are the
+// first 60 seconds of each song. Captions say only what the profile shows.
+const MEDIA = '/sales-kit-media/profile';
+export const profilePoster = (guid) => `${MEDIA}/video-posters/${guid}.webp`;
+
+const posterSet = (key, n, caption) =>
+  Array.from({ length: n }, (_, i) => ({ id: `${key}-${i + 1}`, n: i + 1, src: `${MEDIA}/posters/${key}-${i + 1}.webp`, caption }));
+
+export const PROFILE = {
+  // Poster design (pp. 8 to 11): four sets of three sample designs.
+  posters: [
+    ...posterSet('health', 3, { en: 'Café & health food promo', ms: 'Promo kafe & makanan sihat' }),
+    ...posterSet('adopt', 3, { en: 'Pet adoption campaign', ms: 'Kempen adopsi haiwan' }),
+    ...posterSet('gym', 3, { en: 'Gym & fitness promo', ms: 'Promo gim & kecergasan' }),
+    ...posterSet('clean', 3, { en: 'Cleaning service promo', ms: 'Promo servis pembersihan' }),
+  ],
+  // Photography (p. 26): studio portraits from a hijab fashion shoot.
+  photos: [1, 2, 3].map((i) => ({
+    id: `portrait-${i}`,
+    src: `${MEDIA}/photo/portrait-${i}.webp`,
+    alt: { en: `Studio portrait ${i}: hijab fashion shoot`, ms: `Potret studio ${i}: shooting fesyen hijab` },
+  })),
+  // Videography (p. 27): an event teaser (Bunny) and a drone still.
+  videography: {
+    teaser: { guid: '975cadc4-5628-49b2-a7c4-b312ec89d584', client: 'Nexus Global', title: { en: 'Event teaser', ms: 'Teaser event' } },
+    drone: {
+      src: `${MEDIA}/video/drone.webp`,
+      caption: { en: 'Drone & aerial footage', ms: 'Rakaman dron & udara' },
+      alt: { en: 'Aerial drone shot of a mosque and a township', ms: 'Rakaman dron sebuah masjid dan kawasan perumahan' },
+    },
+  },
+  // TikTok Live (p. 28): photos from live sessions.
+  live: [
+    {
+      id: 'showroom',
+      src: `${MEDIA}/live/showroom.webp`,
+      caption: { en: 'Live from a car showroom', ms: 'Live dari showroom kereta' },
+      alt: { en: 'A host presenting a car on TikTok Live, camera on a tripod', ms: 'Host memperkenalkan kereta di TikTok Live, kamera di tripod' },
+    },
+    {
+      id: 'studio-1',
+      src: `${MEDIA}/live/studio-1.webp`,
+      caption: { en: 'Fashion live in our studio', ms: 'Live fesyen di studio kami' },
+      alt: { en: 'Studio lights and a laptop running a fashion live', ms: 'Lampu studio dan laptop menjalankan live fesyen' },
+    },
+    {
+      id: 'studio-2',
+      src: `${MEDIA}/live/studio-2.webp`,
+      caption: { en: 'Our live set: lights, camera, monitor', ms: 'Set live kami: lampu, kamera, monitor' },
+      alt: { en: 'The live set from another angle', ms: 'Set live dari sudut lain' },
+    },
+  ],
+  // Behind the scenes and events (pp. 12 and 24): four clips of the team on location
+  // (Bunny) and photos from shoots and events.
+  bts: {
+    videos: [
+      { guid: 'b9f7ea31-4f11-4b9d-aa4a-cba4995ae0ff', label: { en: 'Event coverage', ms: 'Liputan event' } },
+      { guid: '4b5c1ac6-9c3d-44a6-a217-4e0e56357d6f', label: { en: 'On location: Perdana Leadership Foundation', ms: 'Di lokasi: Perdana Leadership Foundation' } },
+      { guid: 'fa0a5175-6dcf-4f7f-b4b8-1c8831767abe', label: { en: 'Studio set', ms: 'Set studio' } },
+      { guid: '24410798-8034-4a30-91f0-4d8605686b6d', label: { en: 'Behind the scenes', ms: 'Di sebalik tabir' } },
+    ],
+    photos: ['set-1', 'set-2', 'set-3', 'frame-1', 'frame-2', 'frame-3', 'frame-4'].map((n) => ({
+      src: `${MEDIA}/bts/${n}.webp`,
+      alt: { en: 'Behind the scenes at a BrandKraf shoot', ms: 'Di sebalik tabir shooting BrandKraf' },
+    })),
+  },
+  // Podcast (p. 25): episodes on YouTube, each with a local thumbnail.
+  podcasts: [
+    { id: '8HVhT4329J4', title: '100 Years of Tun Dr Mahathir', sub: 'Lessons from a living legend', channel: "Ladies, Let's Glow up!" },
+    { id: 'JikMmRxW1KM', title: 'CineBorak Podcast, Ep. 1', sub: 'Keluang Man', channel: 'CineBorak Podcast' },
+    { id: 'lmouMMTbW4k', title: 'Nailyish: Kuku on Point', sub: 'Episode 1', channel: 'The Rojak Tape' },
+  ].map((p) => ({ ...p, thumb: `${MEDIA}/podcast/${p.id}.webp` })),
+  // Custom jingles (p. 31): six songs (a preview each) and one jingle's music video (Bunny).
+  jinglePreviewSeconds: 60,
+  jingles: [
+    { id: 'zumba-taman-temusu', client: 'Zumba Taman Temusu' },
+    { id: 'siennar-whitening', client: 'Siennar Whitening' },
+    { id: 'sentuhan-muslimah-empire', client: 'Sentuhan Muslimah Empire' },
+    { id: 'nzp-enterprise', client: 'NZP Enterprise' },
+    { id: 'kedai-roket', client: 'Kedai Roket' },
+    { id: 'dr-cool-tint', client: 'DR Cool Tint' },
+  ].map((j) => ({ ...j, src: `${MEDIA}/jingles/${j.id}.mp3` })),
+  jingleVideo: { guid: '11086dd3-3aa4-48be-bc18-8028b5a11f0c', client: "Z' Lan Satay", label: { en: 'Jingle music video', ms: 'Video muzik jingle' } },
+  // Voice-over (pp. 32 and 33).
+  voiceOver: [
+    {
+      id: 'talent',
+      icon: 'mic',
+      title: { en: 'Talent voice-over', ms: 'Voice-over talent' },
+      desc: { en: 'Script refinement, tone direction, professional recording and editing.', ms: 'Skrip dikemas, arahan nada, rakaman dan editing profesional.' },
+    },
+    {
+      id: 'ai',
+      icon: 'sparkles',
+      title: { en: 'AI voice-over', ms: 'Voice-over AI' },
+      desc: {
+        en: 'The right AI voice, natural narration, tuned tone and pacing, ready for every platform.',
+        ms: 'Suara AI yang sesuai, narasi semula jadi, nada dan rentak ditala, sedia untuk setiap platform.',
+      },
+    },
+  ],
+  // Website development (pp. 29 and 30): two full-page designs.
+  websites: [
+    {
+      id: 'suga',
+      name: 'SUGA Creative Studio',
+      kind: { en: 'Website for a creative studio', ms: 'Website untuk studio kreatif' },
+      src: `${MEDIA}/web/suga.webp`,
+      height: 2800,
+      alt: { en: 'Full-page design of the SUGA creative studio website', ms: 'Design page penuh website studio kreatif SUGA' },
+    },
+    {
+      id: 'orchard',
+      name: 'Orchard Homestay',
+      kind: { en: 'Website for a homestay', ms: 'Website untuk homestay' },
+      src: `${MEDIA}/web/orchard.webp`,
+      height: 2928,
+      alt: { en: 'Full-page design of the Orchard homestay website', ms: 'Design page penuh website homestay Orchard' },
+    },
+  ],
+};
+
 // The WhatsApp message behind the closing slide's button and QR code. For a
 // presentation prepared for a client (src/lib/salesKitPrep.js) it names their brand,
 // the presenter and the recommended package, so the lead arrives already tagged. Kept
@@ -369,7 +497,8 @@ export function salesKitMessage(lang, { client, rep, pkgName } = {}) {
 // src/pages/SalesKitPage.jsx, and src/data/salesKitNotes.js holds the presenter's
 // script for it. The order is the sales arc: who we are, the work (videos first: that
 // is what we sell), the client's problem, proof (numbers, case studies, content,
-// clients' words), then the full menu, the offer, how it works, objections, the ask.
+// clients' words), then the full menu with an example slide per service from the
+// company profile (PROFILE above), the offer, how it works, objections, the ask.
 export const SLIDES = [
   { id: 'cover', en: 'Welcome', ms: 'Selamat datang' },
   { id: 'about', en: 'About BrandKraf', ms: 'Tentang BrandKraf' },
@@ -380,6 +509,13 @@ export const SLIDES = [
   { id: 'clients', en: 'Case studies: content', ms: 'Kajian kes: content' },
   { id: 'testimonials', en: 'Client testimonials', ms: 'Testimoni client' },
   { id: 'services', en: 'Our services', ms: 'Servis kami' },
+  { id: 'design', en: 'Poster & social media design', ms: 'Design poster & media sosial' },
+  { id: 'photo-video', en: 'Photography & videography', ms: 'Fotografi & videografi' },
+  { id: 'events', en: 'Events & behind the scenes', ms: 'Event & di sebalik tabir' },
+  { id: 'live', en: 'TikTok Live', ms: 'TikTok Live' },
+  { id: 'podcast', en: 'Podcast production', ms: 'Produksi podcast' },
+  { id: 'jingle', en: 'Jingles & voice-over', ms: 'Jingle & voice-over' },
+  { id: 'web', en: 'Website development', ms: 'Pembangunan website' },
   { id: 'packages', en: 'UGC packages', ms: 'Pakej UGC' },
   { id: 'process', en: 'How it works', ms: 'Cara ia berfungsi' },
   { id: 'faq', en: 'FAQ', ms: 'Soalan lazim' },
