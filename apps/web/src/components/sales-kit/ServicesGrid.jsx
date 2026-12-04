@@ -90,7 +90,7 @@ export default function ServicesGrid({ onJump }) {
       </div>
 
       <Reveal className="mt-8">
-        <p className="text-center text-sm font-semibold text-slate-500">{T('Examples of each on the next slides', 'Contoh setiap satu di slaid seterusnya')}</p>
+        <p className="mx-auto text-center text-sm font-semibold text-slate-500">{T('Examples of each on the next slides', 'Contoh setiap satu di slaid seterusnya')}</p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
           {SHOWCASES.map((s) => {
             const slide = SLIDES.find((x) => x.id === s.id);

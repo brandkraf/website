@@ -49,7 +49,7 @@ export default function EventsBts() {
       </ul>
 
       <Reveal className="mt-5">
-        <p className="mb-2.5 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">{T('From our shoots and events', 'Dari shooting dan event kami')}</p>
+        <p className="mx-auto mb-2.5 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">{T('From our shoots and events', 'Dari shooting dan event kami')}</p>
         <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:justify-center" aria-label={T('Behind-the-scenes photos', 'Gambar di sebalik tabir')}>
           {photos.map((p) => (
             <li key={p.src} className="shrink-0">

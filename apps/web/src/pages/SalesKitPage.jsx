@@ -308,7 +308,7 @@ function SalesKitPresentation() {
                     {T('Agenda', 'Agenda')}
                   </button>
                 </div>
-                <p className="mt-4 hidden text-sm text-white/40 [@media(hover:hover)_and_(pointer:fine)]:block">
+                <p className="mx-auto mt-4 hidden text-sm text-white/40 [@media(hover:hover)_and_(pointer:fine)]:block">
                   {T('Tip: → and ← (or a presentation clicker) move between slides. F for full screen.', 'Tip: → dan ← (atau clicker presentation) untuk tukar slaid. F untuk skrin penuh.')}
                 </p>
               </div>
@@ -709,7 +709,7 @@ function SalesKitPresentation() {
               </Reveal>
               <OfferAssurances />
               <PriceExclusions />
-              <p className="mt-6 text-center">
+              <p className="mx-auto mt-6 text-center">
                 <a
                   href="/pricing"
                   target="_blank"

@@ -106,7 +106,7 @@ export function ResultsBoard() {
         </Reveal>
       </div>
 
-      <p className="mt-5 text-center text-xs leading-relaxed text-white/40">
+      <p className="mx-auto mt-5 text-center text-xs leading-relaxed text-white/40">
         {T(
           "Source: the clients' Meta Ads Manager reports. Campaign goal: messaging conversations with customers.",
           'Sumber: laporan Meta Ads Manager client. Matlamat kempen: perbualan mesej dengan pelanggan.',

@@ -71,7 +71,7 @@ export default function PortfolioLinks() {
           );
         })}
       </Reveal>
-      <p className="mt-4 text-center text-xs text-white/35">{T('Links open in a new tab.', 'Pautan dibuka di tab baru.')}</p>
+      <p className="mx-auto mt-4 text-center text-xs text-white/35">{T('Links open in a new tab.', 'Pautan dibuka di tab baru.')}</p>
     </>
   );
 }

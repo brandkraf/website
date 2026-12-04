@@ -40,7 +40,7 @@ export default function ClientSpotlights() {
 
       <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
         <div className="text-center lg:text-left">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300/90">
+          <p className="mx-auto text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300/90 lg:mx-0">
             {spot.industry ? `${spot.industry[lang]} · ` : ''}
             {spot.kind[lang]}
           </p>
