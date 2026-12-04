@@ -16,6 +16,7 @@ import {
 import { enquiryMessage } from '@/data/ugcLanding.js';
 import { trackEnquiry } from '@/lib/track.js';
 import { GLOW, Glow } from './primitives.jsx';
+import { priorityNote, usePriority } from './priority.jsx';
 
 // Compact footer for the ads landing page: who we are, how to reach us, legal links.
 // No site navigation on purpose. Its WhatsApp, phone and email links count as leads
@@ -23,6 +24,7 @@ import { GLOW, Glow } from './primitives.jsx';
 export default function LandingFooter() {
   const { lang, t, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
+  const priority = usePriority();
   const socials = SOCIAL_LINKS.map((s) => ({ ...s, Icon: SOCIAL_ICONS[s.id] })).filter((s) => s.Icon);
   const row = 'flex items-start gap-3 text-sm text-white/60';
   const icon = 'mt-0.5 h-4 w-4 shrink-0 text-teal-300/80';
@@ -69,7 +71,7 @@ export default function LandingFooter() {
             <li className={row}>
               <WhatsAppIcon className={icon} />
               <a
-                href={whatsappUrl(enquiryMessage(lang))}
+                href={whatsappUrl(enquiryMessage(lang) + priorityNote(lang, priority))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEnquiry({ placement: 'footer', lang })}

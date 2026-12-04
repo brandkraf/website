@@ -4,7 +4,6 @@ import {
   BadgeCheck,
   Clapperboard,
   FileText,
-  Gift,
   Info,
   PackageCheck,
   Quote,
@@ -33,16 +32,9 @@ import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
 import LandingFooter from '@/components/ugc-landing/LandingFooter.jsx';
+import { PriorityBanner, PriorityLine, PriorityProvider } from '@/components/ugc-landing/priority.jsx';
 import { UGC_CUSTOM, UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
-import {
-  LANDING_OFFER,
-  PORTFOLIO_READY,
-  RESHOOT_GUARANTEE,
-  UGC_TESTIMONIALS,
-  WALL_ROWS,
-  offerDaysLeft,
-  offerEndLabel,
-} from '@/data/ugcLanding.js';
+import { PORTFOLIO_READY, UGC_TESTIMONIALS, WALL_ROWS } from '@/data/ugcLanding.js';
 import { loadAdPixels } from '@/lib/adPixels.js';
 
 // Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
@@ -133,15 +125,10 @@ export default function UGCLandingPage() {
     },
   ];
 
-  const guaranteeDays = RESHOOT_GUARANTEE.days;
-  const offerDays = offerDaysLeft();
-  const offerEnd = offerEndLabel(lang);
-  const offerLeft = offerDays > 1 ? T(`${offerDays} days left`, `Tinggal ${offerDays} hari`) : T('Last day', 'Hari terakhir');
-
   const assurances = [
     { icon: BadgeCheck, text: T('Usage rights included', 'Hak guna termasuk') },
     { icon: RefreshCw, text: T(`${STARTER.revisions}-${GROWTH.revisions} revision rounds`, `${STARTER.revisions}-${GROWTH.revisions} kali revision`) },
-    { icon: UserCheck, text: T('You approve the creator', 'Anda approve creator') },
+    { icon: FileText, text: T('Scripts written for you', 'Skrip kami tuliskan') },
   ];
 
   const faqs = [
@@ -160,10 +147,10 @@ export default function UGCLandingPage() {
       ),
     },
     {
-      q: T('Can I choose the creator?', 'Boleh pilih creator?'),
+      q: T('Can I choose the talent?', 'Boleh pilih talent?'),
       a: T(
-        "Yes. We send you a roster of vetted creators that match your brand's audience, and you approve before filming starts.",
-        'Boleh. Kami bagi senarai creator yang dah disaring dan sesuai dengan audience brand anda, dan anda approve dulu sebelum shooting.',
+        "Yes. We send you a roster of vetted talents that match your brand's identity, audience and personality, and you approve before filming starts. Not the right fit? We'll propose other talents at no extra cost.",
+        'Boleh. Kami bagi senarai talent yang dah disaring dan kena dengan identiti, audience dan personaliti brand anda, dan anda approve dulu sebelum shooting. Rasa tak sesuai? Kami cadangkan talent lain tanpa caj tambahan.',
       ),
     },
     {
@@ -187,8 +174,8 @@ export default function UGCLandingPage() {
     {
       q: T("What if I'm not happy with a video?", 'Kalau tak puas hati dengan video?'),
       a: T(
-        `We reshoot it once at no extra charge: just tell us within ${guaranteeDays} days of delivery. For editing changes, Starter includes ${STARTER.revisions} round of revisions, Growth ${GROWTH.revisions}, and Custom unlimited.`,
-        `Kami shoot semula sekali tanpa caj tambahan, cuma beritahu kami dalam masa ${guaranteeDays} hari selepas video dihantar. Untuk perubahan editing, Starter termasuk ${STARTER.revisions} kali revision, Growth ${GROWTH.revisions} kali, dan Custom tanpa had.`,
+        `Every package includes editing revisions: ${STARTER.revisions} round on Starter, ${GROWTH.revisions} on Growth and unlimited on Custom. And since you approve the talent before we film, you know who will be in your videos before we start.`,
+        `Setiap pakej ada revision untuk editing: ${STARTER.revisions} kali untuk Starter, ${GROWTH.revisions} kali untuk Growth dan tanpa had untuk Custom. Talent pula anda yang approve sebelum shooting, jadi anda dah tahu siapa yang akan muncul dalam video anda.`,
       ),
     },
     {
@@ -213,317 +200,308 @@ export default function UGCLandingPage() {
   );
 
   return (
-    <VideoLightboxProvider>
-      <div ref={rootRef} className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
-        <Helmet defer={false}>
-          <title>{T('UGC Video Packages: 40 Videos a Month | BrandKraf', 'Pakej Video UGC: 40 Video Sebulan | BrandKraf')}</title>
-          <meta name="description" content={T('40 UGC videos a month from RM2,999. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', '40 video UGC sebulan dari RM2,999. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
-          <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
-        </Helmet>
-        <LandingStyles />
-        <LandingHeader />
+    <PriorityProvider>
+      <VideoLightboxProvider>
+        <div ref={rootRef} className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
+          <Helmet defer={false}>
+            <title>{T('UGC Video Packages: 40 Videos a Month | BrandKraf', 'Pakej Video UGC: 40 Video Sebulan | BrandKraf')}</title>
+            <meta name="description" content={T('40 UGC videos a month from RM2,999. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', '40 video UGC sebulan dari RM2,999. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
+            <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+          </Helmet>
+          <LandingStyles />
+          <LandingHeader />
 
-        <main>
-          <LandingHero />
+          <main>
+            <LandingHero />
 
-          {/* ── Video wall ───────────────────────────────────────────────────── */}
-          <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
-            <Glow className="left-1/2 top-24 -translate-x-1/2" w={960} h={480} rgb={GLOW.teal} alpha={0.1} />
-            <div className="container-custom relative">
-              <SectionHeading
-                eyebrow={T('Real work', 'Kerja sebenar')}
-                title={
-                  <>
-                    {T("This isn't stock footage.", 'Ini bukan stock footage.')}{' '}
-                    <Serif gradient>{T('Every clip is real client work.', 'Semua video client sebenar.')}</Serif>
-                  </>
-                }
-              />
-            </div>
-            <VideoWall rows={WALL_ROWS} />
-          </section>
-
-          {/* ── Why ──────────────────────────────────────────────────────────── */}
-          <section className="relative py-20 sm:py-28">
-            <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_20%,transparent_75%)]`} />
-            <div className="container-custom relative">
-              <SectionHeading
-                eyebrow={T('Why BrandKraf', 'Kenapa BrandKraf')}
-                title={
-                  <>
-                    {T('Struggling to post content every week?', 'Susah nak keluarkan content setiap minggu?')}{' '}
-                    <Serif gradient>{T('Let us make it.', 'Biar kami yang buat.')}</Serif>
-                  </>
-                }
-              />
-              <WhyBento />
-            </div>
-          </section>
-
-          {/* ── Portfolio (hidden until LANDING_PORTFOLIO has videos) ──────────── */}
-          {PORTFOLIO_READY && (
-            <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
-              <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
+            {/* ── Video wall ───────────────────────────────────────────────────── */}
+            <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
+              <Glow className="left-1/2 top-24 -translate-x-1/2" w={960} h={480} rgb={GLOW.teal} alpha={0.1} />
               <div className="container-custom relative">
                 <SectionHeading
-                  eyebrow={T('Our portfolio', 'Portfolio kami')}
+                  eyebrow={T('Real work', 'Kerja sebenar')}
                   title={
                     <>
-                      {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
+                      {T("This isn't stock footage.", 'Ini bukan stock footage.')}{' '}
+                      <Serif gradient>{T('Every clip is real client work.', 'Semua video client sebenar.')}</Serif>
                     </>
                   }
-                  intro={T('Pick a category and tap a video to watch.', 'Pilih kategori, tekan video untuk tengok.')}
                 />
-                <PortfolioGrid />
               </div>
+              <VideoWall rows={WALL_ROWS} />
             </section>
-          )}
 
-          {/* ── Proof (light; hidden until UGC_TESTIMONIALS has entries) ────────── */}
-          {hasProof && (
-            <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
-              <div className="container-custom">
+            {/* ── Why ──────────────────────────────────────────────────────────── */}
+            <section className="relative py-20 sm:py-28">
+              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_20%,transparent_75%)]`} />
+              <div className="container-custom relative">
                 <SectionHeading
-                  light
-                  eyebrow={T('Real results', 'Bukti sebenar')}
+                  eyebrow={T('Why BrandKraf', 'Kenapa BrandKraf')}
                   title={
                     <>
-                      {T('Messages from our clients,', 'Mesej daripada client kami,')}{' '}
-                      <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
+                      {T('Struggling to post content every week?', 'Susah nak keluarkan content setiap minggu?')}{' '}
+                      <Serif gradient>{T('Let us make it.', 'Biar kami yang buat.')}</Serif>
                     </>
                   }
                 />
-                <ClientProof />
+                <WhyBento />
               </div>
             </section>
-          )}
 
-          {/* ── Team ─────────────────────────────────────────────────────────── */}
-          <section className={`${hasProof ? `${SHEET} ${DARK_SHEET}` : 'relative border-t border-white/[0.06]'} overflow-hidden py-20 sm:py-28`}>
-            <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.15} />
-            <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.15} />
-            <div className="container-custom relative">
-              <TeamShowcase />
-            </div>
-          </section>
-
-          <WordBand
-            words={
-              lang === 'ms'
-                ? ['Skrip', 'Creator', 'Shooting', 'Editing', 'Caption', 'Hak guna']
-                : ['Scripts', 'Creators', 'Filming', 'Editing', 'Captions', 'Usage rights']
-            }
-          />
-
-          {/* ── Pricing ──────────────────────────────────────────────────────── */}
-          <section id="pakej" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
-            {/* Teal on the left fading through cyan to purple on the right. */}
-            <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
-            <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
-            <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: 320 }} w={460} h={576} rgb={GLOW.purple} alpha={0.096} />
-            <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_20%,transparent_75%)]`} />
-            <div className="container-custom relative">
-              <SectionHeading
-                eyebrow={T('UGC packages', 'Pakej UGC')}
-                title={
-                  <>
-                    {T('Pick a package.', 'Pilih pakej.')} <Serif gradient>{T('We start filming.', 'Kami terus shoot.')}</Serif>
-                  </>
-                }
-                intro={T(
-                  'Clear monthly pricing. The more videos, the less each one costs.',
-                  'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.',
-                )}
-              />
-              {offerDays > 0 && (
-                <Reveal className="mx-auto mb-8 max-w-3xl">
-                  <div className="flex flex-col items-center gap-3 rounded-[24px] border border-purple-300/25 bg-gradient-to-r from-teal-400/[0.08] via-purple-500/[0.10] to-purple-500/[0.06] px-5 py-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:text-left">
-                    <Gift className="h-6 w-6 shrink-0 text-purple-200" />
-                    <p className="text-[15px] leading-snug text-white/80">
-                      <strong className="font-bold text-white">{T('Year-end offer:', 'Promo hujung tahun:')}</strong>{' '}
-                      {T(
-                        `confirm a package by ${offerEnd} and get bonus videos in your first month: +${LANDING_OFFER.bonus.starter} on Starter, +${LANDING_OFFER.bonus.growth} on Growth.`,
-                        `confirm pakej sebelum ${offerEnd}, dapat bonus video untuk bulan pertama: +${LANDING_OFFER.bonus.starter} video untuk Starter, +${LANDING_OFFER.bonus.growth} untuk Growth.`,
-                      )}
-                    </p>
-                    <span className="shrink-0 rounded-full bg-gradient-to-r from-[hsl(175_72%_41%)] to-[hsl(280_74%_56%)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
-                      {offerLeft}
-                    </span>
-                  </div>
-                </Reveal>
-              )}
-              <div className="mx-auto grid max-w-6xl items-stretch gap-5 pt-2 md:grid-cols-3 lg:gap-6">
-                <Reveal className="h-full"><PackageCard pkg={STARTER} /></Reveal>
-                <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} /></Reveal>
-                <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} /></Reveal>
-              </div>
-              {/* The guarantee, in its own moment: what it is, how long, how to ask. */}
-              <Reveal className="mx-auto mt-10 max-w-4xl">
-                <div className="flex flex-col items-center gap-5 rounded-[28px] border border-teal-300/25 bg-gradient-to-br from-teal-400/[0.10] via-white/[0.03] to-purple-500/[0.10] p-6 text-center shadow-[0_30px_80px_-40px_rgba(45,212,191,0.55)] sm:flex-row sm:items-start sm:gap-6 sm:p-8 sm:text-left">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-300/15 ring-1 ring-teal-300/30">
-                    <ShieldCheck className="h-7 w-7 text-teal-300" />
-                  </span>
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300/90">{T('Reshoot guarantee', 'Jaminan shoot semula')}</p>
-                    <p className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                      {T('Not happy with a video? We reshoot it.', 'Tak puas hati dengan video? Kami shoot semula.')}
-                    </p>
-                    <p className="mt-2 text-base leading-relaxed text-white/65">
-                      {T(
-                        `If you're not happy with any video, we film it again once at no extra charge. Just tell us within ${guaranteeDays} days of delivery.`,
-                        `Kalau anda tak puas hati dengan mana-mana video, kami shoot semula sekali tanpa caj tambahan. Cuma beritahu kami dalam masa ${guaranteeDays} hari selepas video dihantar.`,
-                      )}
-                    </p>
-                  </div>
+            {/* ── Portfolio (hidden until LANDING_PORTFOLIO has videos) ──────────── */}
+            {PORTFOLIO_READY && (
+              <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
+                <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
+                <div className="container-custom relative">
+                  <SectionHeading
+                    eyebrow={T('Our portfolio', 'Portfolio kami')}
+                    title={
+                      <>
+                        {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
+                      </>
+                    }
+                    intro={T('Pick a category and tap a video to watch.', 'Pilih kategori, tekan video untuk tengok.')}
+                  />
+                  <PortfolioGrid />
                 </div>
-              </Reveal>
-              <Reveal className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5">
-                {assurances.map(({ icon: Icon, text }) => (
-                  <span key={text} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/75">
-                    <Icon className="h-4 w-4 text-teal-300" />
-                    {text}
-                  </span>
-                ))}
-              </Reveal>
-              <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 text-center text-sm leading-relaxed text-white/45">
-                <Info className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  {T(
-                    "Product cost, product shipping and transport charges aren't included.",
-                    'Kos produk, penghantaran produk & caj transport tidak termasuk.',
-                  )}
-                </span>
-              </p>
-            </div>
-          </section>
+              </section>
+            )}
 
-          {/* ── How it works (light) ─────────────────────────────────────────── */}
-          <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
-            <div className="container-custom grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-              <Reveal className="lg:sticky lg:top-32 lg:self-start">
-                <Eyebrow light>{T('How it works', 'Cara ia berfungsi')}</Eyebrow>
-                <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
-                  {T('From WhatsApp to finished videos,', 'Dari WhatsApp ke video siap,')}{' '}
-                  <Serif gradient="onLight">{T('in 4 steps.', 'dalam 4 langkah.')}</Serif>
-                </h2>
-                <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
-                  {T(
-                    'No briefs to write, no forms. Message us, approve the creator, send your product. We do the rest.',
-                    'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk. Selebihnya kami buat.',
-                  )}
-                </p>
-                <EnquireButton placement="process" className="mt-8" />
-              </Reveal>
-              <ProcessTimeline steps={steps} />
-            </div>
-          </section>
-
-          {/* ── FAQ (light) ──────────────────────────────────────────────────── */}
-          <section id="faq" className="relative scroll-mt-24 bg-[#f4f4f7] pb-24 text-slate-950 sm:pb-32">
-            <div className="container-custom">
-              <div className="grid gap-12 border-t border-slate-900/10 pt-20 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-                <Reveal className="lg:sticky lg:top-32 lg:self-start">
-                  <Eyebrow light>FAQ</Eyebrow>
-                  <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
-                    {T('Questions,', 'Soalan')} <Serif gradient="onLight">{T('answered.', 'lazim.')}</Serif>
-                  </h2>
-                  <div className="mt-8 rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
-                    <p className="text-lg font-bold text-slate-950">{T('Still have a question?', 'Masih ada soalan?')}</p>
-                    <p className="mt-2 leading-relaxed text-slate-600">
-                      {T('Chat with the BrandKraf team on WhatsApp. No forms.', 'Chat terus dengan team BrandKraf di WhatsApp. Takde borang.')}
-                    </p>
-                    <EnquireButton placement="faq" size="md" className="mt-6" />
-                  </div>
-                </Reveal>
-
-                <Reveal>
-                  <Accordion type="single" collapsible className="space-y-3">
-                    {faqs.map((f, i) => (
-                      <AccordionItem
-                        key={f.q}
-                        value={`faq-${i}`}
-                        className="overflow-hidden rounded-2xl border-0 bg-white px-6 shadow-[0_14px_40px_-30px_rgba(15,23,42,0.5)] ring-1 ring-slate-900/[0.06] transition data-[state=open]:ring-teal-500/30"
-                      >
-                        <AccordionTrigger className="py-5 text-left text-base font-bold tracking-normal text-slate-950 hover:no-underline sm:text-[17px]">
-                          {f.q}
-                        </AccordionTrigger>
-                        <AccordionContent className="pb-5 text-base leading-relaxed text-slate-600">{f.a}</AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </Reveal>
-              </div>
-
-              {/* A word from the founder before the last ask (adapted from the founder's
-                  foreword on the About page). */}
-              <Reveal className="mx-auto mt-20 max-w-3xl text-center sm:mt-28">
-                <Quote className="mx-auto h-9 w-9 text-teal-600/35" />
-                <blockquote className="mt-6 text-[1.3rem] font-semibold leading-snug tracking-[-0.01em] text-slate-900 sm:text-[1.7rem]">
-                  {T(
-                    "“When we started BrandKraf, we didn't want to be just another agency. A video that only looks good isn't enough: it has to make people buy. That's why our own team writes, films and edits every video, and if you're not happy with one, we reshoot it. Message us, and my team and I will take it from there.”",
-                    '“Bila kami mulakan BrandKraf, kami tak nak jadi sekadar satu lagi agensi. Video yang cantik je tak cukup, ia kena buat orang beli. Sebab tu team kami sendiri yang tulis skrip, shoot dan edit setiap video, dan kalau anda tak puas hati, kami shoot semula. Mesej kami, saya dan team sedia bantu brand anda.”',
-                  )}
-                </blockquote>
-                <p className="mx-auto mt-7 font-bold text-slate-950">Muhammad Marzuk</p>
-                <p className="mx-auto text-sm text-slate-500">{T('Founder & CEO, BrandKraf', 'Pengasas & CEO, BrandKraf')}</p>
-              </Reveal>
-            </div>
-          </section>
-
-          {/* ── Closing CTA ──────────────────────────────────────────────────── */}
-          <section id="final-cta" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-24 sm:py-32`}>
-            {/* Teal at the bottom left fading through cyan to purple at the top right. */}
-            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" w={736} rgb={GLOW.cyan} alpha={0.083} />
-            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: -148, marginTop: 148 }} w={560} rgb={GLOW.teal} alpha={0.05} />
-            <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: 148, marginTop: -148 }} w={560} rgb={GLOW.purple} alpha={0.069} />
-            <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_75%)]`} />
-            <div className="container-custom relative grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
-              <Reveal className="text-center lg:text-left">
-                <h2 className="text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.6rem]">
-                  {T("Let's make videos", 'Jom buat video')}
-                  <Serif gradient className="block text-[1.06em]">{T('that make people buy.', 'yang buat orang beli.')}</Serif>
-                </h2>
-                <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/65 lg:mx-0">
-                  {T(
-                    "Chat with our team on WhatsApp and we'll suggest the right package for your brand.",
-                    'Chat dengan team kami di WhatsApp, kami cadangkan pakej yang sesuai untuk brand anda.',
-                  )}
-                </p>
-                <div className="mt-9 flex flex-col items-center gap-4 lg:items-start">
-                  <EnquireButton placement="final" />
-                  <p className="flex items-center gap-2 text-sm font-semibold text-white/80">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-teal-300" />
-                    {T('Not happy with a video? We reshoot it.', 'Tak puas hati dengan video? Kami shoot semula.')}
-                  </p>
-                  {offerDays > 0 && (
-                    <p className="flex items-center gap-2 text-sm font-semibold text-purple-200">
-                      <Gift className="h-4 w-4 shrink-0" />
-                      {T(`Bonus videos if you confirm by ${offerEnd}`, `Bonus video kalau confirm sebelum ${offerEnd}`)}
-                    </p>
-                  )}
-                  <p className="text-sm text-white/45">{hours}</p>
+            {/* ── Proof (light; hidden until UGC_TESTIMONIALS has entries) ────────── */}
+            {hasProof && (
+              <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
+                <div className="container-custom">
+                  <SectionHeading
+                    light
+                    eyebrow={T('Real results', 'Bukti sebenar')}
+                    title={
+                      <>
+                        {T('Messages from our clients,', 'Mesej daripada client kami,')}{' '}
+                        <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
+                      </>
+                    }
+                  />
+                  <ClientProof />
                 </div>
-              </Reveal>
+              </section>
+            )}
 
-              <Reveal delay={0.1} className="relative flex justify-center">
-                <ChatPreview />
-                <img
-                  src="/krafina-camera.webp"
-                  alt=""
-                  width="355"
-                  height="560"
-                  loading="lazy"
-                  decoding="async"
-                  className="lp-float pointer-events-none absolute -right-2 -top-20 hidden h-56 w-auto drop-shadow-[0_25px_45px_rgba(0,0,0,0.6)] xl:block"
+            {/* ── Team ─────────────────────────────────────────────────────────── */}
+            <section className={`${hasProof ? `${SHEET} ${DARK_SHEET}` : 'relative border-t border-white/[0.06]'} overflow-hidden py-20 sm:py-28`}>
+              <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.15} />
+              <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.15} />
+              <div className="container-custom relative">
+                <TeamShowcase />
+              </div>
+            </section>
+
+            <WordBand
+              words={
+                lang === 'ms'
+                  ? ['Skrip', 'Creator', 'Shooting', 'Editing', 'Caption', 'Hak guna']
+                  : ['Scripts', 'Creators', 'Filming', 'Editing', 'Captions', 'Usage rights']
+              }
+            />
+
+            {/* ── Pricing ──────────────────────────────────────────────────────── */}
+            <section id="pakej" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
+              {/* Teal on the left fading through cyan to purple on the right. */}
+              <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
+              <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
+              <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: 320 }} w={460} h={576} rgb={GLOW.purple} alpha={0.096} />
+              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_20%,transparent_75%)]`} />
+              <div className="container-custom relative">
+                <SectionHeading
+                  eyebrow={T('UGC packages', 'Pakej UGC')}
+                  title={
+                    <>
+                      {T('Pick a package.', 'Pilih pakej.')} <Serif gradient>{T('We start filming.', 'Kami terus shoot.')}</Serif>
+                    </>
+                  }
+                  intro={T(
+                    'Clear monthly pricing. The more videos, the less each one costs.',
+                    'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.',
+                  )}
                 />
-              </Reveal>
-            </div>
-          </section>
-        </main>
+                {/* The visitor's own 3-day priority window (hidden once it has run out). */}
+                <Reveal className="mx-auto mb-8 max-w-3xl empty:hidden">
+                  <PriorityBanner />
+                </Reveal>
+                <div className="mx-auto grid max-w-6xl items-stretch gap-5 pt-2 md:grid-cols-3 lg:gap-6">
+                  <Reveal className="h-full"><PackageCard pkg={STARTER} /></Reveal>
+                  <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} /></Reveal>
+                  <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} /></Reveal>
+                </div>
+                {/* The guarantee, in its own moment: the talent is the client's call before
+                    anything is filmed. */}
+                <Reveal className="mx-auto mt-10 max-w-4xl">
+                  <div className="flex flex-col items-center gap-5 rounded-[28px] border border-teal-300/25 bg-gradient-to-br from-teal-400/[0.10] via-white/[0.03] to-purple-500/[0.10] p-6 text-center shadow-[0_30px_80px_-40px_rgba(45,212,191,0.55)] sm:flex-row sm:items-start sm:gap-6 sm:p-8 sm:text-left">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-300/15 ring-1 ring-teal-300/30">
+                      <ShieldCheck className="h-7 w-7 text-teal-300" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300/90">{T('Talent match guarantee', 'Jaminan talent sesuai')}</p>
+                      <p className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                        {T('Your brand. Your choice of talent.', 'Brand anda. Talent pilihan anda.')}
+                      </p>
+                      <p className="mt-2 text-base leading-relaxed text-white/65">
+                        {T(
+                          "We handpick talents that match your brand's identity, audience and personality. Not the right fit? We'll propose alternative talents at no extra cost before your shoot.",
+                          'Kami pilih sendiri talent yang kena dengan identiti, audience dan personaliti brand anda. Rasa tak sesuai? Kami cadangkan talent lain tanpa caj tambahan, sebelum shooting.',
+                        )}
+                      </p>
+                      <div className="mt-4 border-t border-white/10 pt-4">
+                        <p className="mx-auto flex w-fit items-start gap-2 text-left text-sm font-semibold text-white/80 sm:mx-0">
+                          <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                          {T('No filming begins without your talent approval.', 'Kami takkan mula shoot selagi anda tak approve talent.')}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+                <Reveal className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5">
+                  {assurances.map(({ icon: Icon, text }) => (
+                    <span key={text} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/75">
+                      <Icon className="h-4 w-4 text-teal-300" />
+                      {text}
+                    </span>
+                  ))}
+                </Reveal>
+                <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 text-center text-sm leading-relaxed text-white/45">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    {T(
+                      "Product cost, product shipping and transport charges aren't included.",
+                      'Kos produk, penghantaran produk & caj transport tidak termasuk.',
+                    )}
+                  </span>
+                </p>
+              </div>
+            </section>
 
-        <LandingFooter />
-        <StickyEnquireBar heroId="hero-cta" finalId="final-cta" />
-      </div>
-    </VideoLightboxProvider>
+            {/* ── How it works (light) ─────────────────────────────────────────── */}
+            <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
+              <div className="container-custom grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                <Reveal className="lg:sticky lg:top-32 lg:self-start">
+                  <Eyebrow light>{T('How it works', 'Cara ia berfungsi')}</Eyebrow>
+                  <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
+                    {T('From WhatsApp to finished videos,', 'Dari WhatsApp ke video siap,')}{' '}
+                    <Serif gradient="onLight">{T('in 4 steps.', 'dalam 4 langkah.')}</Serif>
+                  </h2>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
+                    {T(
+                      'No briefs to write, no forms. Message us, approve the creator, send your product. We do the rest.',
+                      'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk. Selebihnya kami buat.',
+                    )}
+                  </p>
+                  <EnquireButton placement="process" className="mt-8" />
+                </Reveal>
+                <ProcessTimeline steps={steps} />
+              </div>
+            </section>
+
+            {/* ── FAQ (light) ──────────────────────────────────────────────────── */}
+            <section id="faq" className="relative scroll-mt-24 bg-[#f4f4f7] pb-24 text-slate-950 sm:pb-32">
+              <div className="container-custom">
+                <div className="grid gap-12 border-t border-slate-900/10 pt-20 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                  <Reveal className="lg:sticky lg:top-32 lg:self-start">
+                    <Eyebrow light>FAQ</Eyebrow>
+                    <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
+                      {T('Questions,', 'Soalan')} <Serif gradient="onLight">{T('answered.', 'lazim.')}</Serif>
+                    </h2>
+                    <div className="mt-8 rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
+                      <p className="text-lg font-bold text-slate-950">{T('Still have a question?', 'Masih ada soalan?')}</p>
+                      <p className="mt-2 leading-relaxed text-slate-600">
+                        {T('Chat with the BrandKraf team on WhatsApp. No forms.', 'Chat terus dengan team BrandKraf di WhatsApp. Takde borang.')}
+                      </p>
+                      <EnquireButton placement="faq" size="md" className="mt-6" />
+                    </div>
+                  </Reveal>
+
+                  <Reveal>
+                    <Accordion type="single" collapsible className="space-y-3">
+                      {faqs.map((f, i) => (
+                        <AccordionItem
+                          key={f.q}
+                          value={`faq-${i}`}
+                          className="overflow-hidden rounded-2xl border-0 bg-white px-6 shadow-[0_14px_40px_-30px_rgba(15,23,42,0.5)] ring-1 ring-slate-900/[0.06] transition data-[state=open]:ring-teal-500/30"
+                        >
+                          <AccordionTrigger className="py-5 text-left text-base font-bold tracking-normal text-slate-950 hover:no-underline sm:text-[17px]">
+                            {f.q}
+                          </AccordionTrigger>
+                          <AccordionContent className="pb-5 text-base leading-relaxed text-slate-600">{f.a}</AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </Reveal>
+                </div>
+
+                {/* A word from the founder before the last ask (adapted from the founder's
+                    foreword on the About page). */}
+                <Reveal className="mx-auto mt-20 max-w-3xl text-center sm:mt-28">
+                  <Quote className="mx-auto h-9 w-9 text-teal-600/35" />
+                  <blockquote className="mt-6 text-[1.3rem] font-semibold leading-snug tracking-[-0.01em] text-slate-900 sm:text-[1.7rem]">
+                    {T(
+                      "“When we started BrandKraf, we didn't want to be just another agency. A video that only looks good isn't enough: it has to make people buy. That's why our own team writes, films and edits every video, with talent you approve first. Message us, and my team and I will take it from there.”",
+                      '“Bila kami mulakan BrandKraf, kami tak nak jadi sekadar satu lagi agensi. Video yang cantik je tak cukup, ia kena buat orang beli. Sebab tu team kami sendiri yang tulis skrip, shoot dan edit setiap video, dengan talent yang anda approve dulu. Mesej kami, saya dan team sedia bantu brand anda.”',
+                    )}
+                  </blockquote>
+                  <p className="mx-auto mt-7 font-bold text-slate-950">Muhammad Marzuk</p>
+                  <p className="mx-auto text-sm text-slate-500">{T('Founder & CEO, BrandKraf', 'Pengasas & CEO, BrandKraf')}</p>
+                </Reveal>
+              </div>
+            </section>
+
+            {/* ── Closing CTA ──────────────────────────────────────────────────── */}
+            <section id="final-cta" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-24 sm:py-32`}>
+              {/* Teal at the bottom left fading through cyan to purple at the top right. */}
+              <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" w={736} rgb={GLOW.cyan} alpha={0.083} />
+              <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: -148, marginTop: 148 }} w={560} rgb={GLOW.teal} alpha={0.05} />
+              <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ marginLeft: 148, marginTop: -148 }} w={560} rgb={GLOW.purple} alpha={0.069} />
+              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_75%)]`} />
+              <div className="container-custom relative grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+                <Reveal className="text-center lg:text-left">
+                  <h2 className="text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.6rem]">
+                    {T("Let's make videos", 'Jom buat video')}
+                    <Serif gradient className="block text-[1.06em]">{T('that make people buy.', 'yang buat orang beli.')}</Serif>
+                  </h2>
+                  <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/65 lg:mx-0">
+                    {T(
+                      "Chat with our team on WhatsApp and we'll suggest the right package for your brand.",
+                      'Chat dengan team kami di WhatsApp, kami cadangkan pakej yang sesuai untuk brand anda.',
+                    )}
+                  </p>
+                  <div className="mt-9 flex flex-col items-center gap-4 lg:items-start">
+                    <EnquireButton placement="final" />
+                    <p className="text-sm font-semibold text-white/80">
+                      <ShieldCheck className="mr-2 inline-block h-4 w-4 align-[-3px] text-teal-300" />
+                      {T("Not the right talent? We'll propose others, free.", 'Talent tak sesuai? Kami cadangkan lain, percuma.')}
+                    </p>
+                    <PriorityLine />
+                    <p className="text-sm text-white/45">{hours}</p>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={0.1} className="relative flex justify-center">
+                  <ChatPreview />
+                  <img
+                    src="/krafina-camera.webp"
+                    alt=""
+                    width="355"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                    className="lp-float pointer-events-none absolute -right-2 -top-20 hidden h-56 w-auto drop-shadow-[0_25px_45px_rgba(0,0,0,0.6)] xl:block"
+                  />
+                </Reveal>
+              </div>
+            </section>
+          </main>
+
+          <LandingFooter />
+          <StickyEnquireBar heroId="hero-cta" finalId="final-cta" />
+        </div>
+      </VideoLightboxProvider>
+    </PriorityProvider>
   );
 }

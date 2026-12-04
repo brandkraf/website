@@ -5,6 +5,7 @@ import { whatsappUrl } from '@/data/office.js';
 import { enquiryMessage } from '@/data/ugcLanding.js';
 import { trackEnquiry } from '@/lib/track.js';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
+import { priorityNote, usePriority } from './priority.jsx';
 
 const VARIANTS = {
   // Brand gradient pill with a soft glow and a light sweep.
@@ -24,7 +25,8 @@ const SIZES = {
 // what the lead wants) and records the click for ads measurement. A plain link, so it
 // works even before JavaScript has loaded. `message` replaces the package message
 // (the portfolio names the videos the lead was watching); `category` goes with the
-// tracked click.
+// tracked click. While the visitor's priority window is open, the message also asks
+// for the priority slot (see priority.jsx).
 export default function EnquireButton({
   pkg,
   placement,
@@ -37,9 +39,10 @@ export default function EnquireButton({
   tabIndex,
 }) {
   const { lang } = useLanguage();
+  const priority = usePriority();
   return (
     <a
-      href={whatsappUrl(message || enquiryMessage(lang, pkg))}
+      href={whatsappUrl((message || enquiryMessage(lang, pkg)) + priorityNote(lang, priority))}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={tabIndex}
