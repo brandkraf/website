@@ -356,8 +356,10 @@ export function PresenterBar({ index, count, next, prev, onAgenda }) {
   );
 }
 
-// Every slide, to jump straight to the one the client asks about.
-export function AgendaDialog({ open, onOpenChange, slides, index, onSelect }) {
+// Every slide, to jump straight to the one the client asks about. `tools`: the
+// presenter's own controls (notes window, preparing the deck for a client), shown
+// under the list.
+export function AgendaDialog({ open, onOpenChange, slides, index, onSelect, tools }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   return (
@@ -365,10 +367,11 @@ export function AgendaDialog({ open, onOpenChange, slides, index, onSelect }) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/80 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
-          className="fixed inset-0 z-[61] flex items-start justify-center overflow-y-auto p-3 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[61] flex items-start justify-center overflow-y-auto p-3 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:p-6"
           onClick={(e) => e.target === e.currentTarget && onOpenChange(false)}
         >
-          <div className="w-full max-w-3xl rounded-[28px] border border-white/10 bg-[#0b0b13] p-5 text-white shadow-[0_40px_120px_-30px_rgba(45,212,191,0.3)] sm:p-8">
+          {/* Centred while it fits the screen, scrolling from the top once it doesn't. */}
+          <div className="my-auto w-full max-w-3xl rounded-[28px] border border-white/10 bg-[#0b0b13] p-5 text-white shadow-[0_40px_120px_-30px_rgba(45,212,191,0.3)] sm:p-8">
             <div className="flex items-center justify-between gap-4">
               <Dialog.Title className="text-2xl font-extrabold tracking-tight">Agenda</Dialog.Title>
               <Dialog.Close className={cn(iconBtn, 'w-10')} aria-label={T('Close', 'Tutup')}>
@@ -396,6 +399,7 @@ export function AgendaDialog({ open, onOpenChange, slides, index, onSelect }) {
                 </li>
               ))}
             </ol>
+            {tools && <div className="mt-6 border-t border-white/10 pt-6">{tools}</div>}
             <p className="mt-6 hidden text-sm leading-relaxed text-white/45 [@media(hover:hover)]:block">
               {T(
                 'Next: → or Page Down (presentation clickers work too). Back: ← or Page Up. Full screen: F.',

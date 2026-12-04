@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronDown, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
@@ -81,14 +81,23 @@ function VideoTile({ video, language, label, onOpen }) {
 // The portfolio by category: one tab per category that has videos (src/data/ugcLanding.js,
 // LANDING_PORTFOLIO). The first four videos show, the rest behind "See more"; the
 // player steps through the whole category. An Enquire button closes the section, its
-// WhatsApp message naming the category on screen.
-export default function PortfolioGrid() {
+// WhatsApp message naming the category on screen. `initialCategory`: the category to
+// open on (the sales kit, prepared for a client in that line of business).
+export default function PortfolioGrid({ initialCategory }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const { open } = useVideoLightbox();
   const categories = LANDING_PORTFOLIO.filter((c) => c.videos.length > 0);
-  const [active, setActive] = useState(categories[0] && categories[0].id);
+  const has = (id) => categories.some((c) => c.id === id);
+  const [active, setActive] = useState(has(initialCategory) ? initialCategory : categories[0] && categories[0].id);
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (has(initialCategory)) {
+      setActive(initialCategory);
+      setExpanded(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `has` reads constant data
+  }, [initialCategory]);
   const current = categories.find((c) => c.id === active) || categories[0];
   if (!current) return null;
 

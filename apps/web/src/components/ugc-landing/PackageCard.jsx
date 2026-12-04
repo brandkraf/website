@@ -11,13 +11,17 @@ import { SpotlightCard } from './primitives.jsx';
 const MAX_PACKAGE_VIDEOS = Math.max(...UGC_PACKAGES.map((p) => p.videos));
 
 // A UGC package (from src/data/ugcPackages.js). Pass `pkg` for Starter/Growth, or
-// `custom` for the quote-based package.
-export default function PackageCard({ pkg, custom }) {
+// `custom` for the quote-based package. The popular package is drawn as the one to
+// pick; a page that recommends a package to its reader (the sales kit, prepared for a
+// client) passes `featured` to every card and `badge` for the recommended one.
+export default function PackageCard({ pkg, custom, featured, badge }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const isCustom = Boolean(custom);
   const item = pkg || custom;
   const popular = Boolean(pkg && pkg.popular);
+  const lead = featured === undefined ? popular : Boolean(featured);
+  const badgeText = badge || (popular ? T('Most popular', 'Paling popular') : null);
   const promo = !isCustom && isPromoActive();
   const features = isCustom ? custom.features[lang] || custom.features.en : packageFeatures(pkg, lang);
 
@@ -25,15 +29,20 @@ export default function PackageCard({ pkg, custom }) {
     <SpotlightCard
       className={cn(
         'flex h-full flex-col rounded-[28px] p-7 sm:p-8',
-        popular ? 'bg-[#0e0e18]' : 'border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015]',
+        lead ? 'bg-[#0e0e18]' : 'border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015]',
       )}
     >
       <div className="relative z-[1] flex h-full flex-col">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <h3 className="text-xl font-bold tracking-tight text-white">{item.name[lang] || item.name.en}</h3>
-          {popular && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-400 to-purple-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-              <Sparkles className="h-3 w-3" /> {T('Most popular', 'Paling popular')}
+          {badgeText && (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white',
+                lead ? 'bg-gradient-to-r from-teal-400 to-purple-500' : 'border border-white/15 bg-white/[0.06] text-white/80',
+              )}
+            >
+              <Sparkles className="h-3 w-3" /> {badgeText}
             </span>
           )}
         </div>
@@ -90,14 +99,14 @@ export default function PackageCard({ pkg, custom }) {
           pkg={item.id}
           placement="pricing"
           size="md"
-          variant={popular ? 'primary' : isCustom ? 'white' : 'glass'}
+          variant={lead ? 'primary' : isCustom ? 'white' : 'glass'}
           className="mt-8 w-full"
         />
       </div>
     </SpotlightCard>
   );
 
-  if (popular) {
+  if (lead) {
     return (
       <div className="lp-rim relative h-full rounded-[30px] p-[1.5px] shadow-[0_40px_100px_-40px_rgba(168,85,247,0.7)] lg:-translate-y-5">
         {body}

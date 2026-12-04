@@ -14,6 +14,7 @@ import {
   Presentation,
   ShieldCheck,
   Users,
+  Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
@@ -47,6 +48,9 @@ import { CaseStudyCards, ResultsBoard } from '@/components/sales-kit/AdsResults.
 import ClientSpotlights from '@/components/sales-kit/ClientSpotlights.jsx';
 import TestimonialWall from '@/components/sales-kit/TestimonialWall.jsx';
 import PortfolioLinks from '@/components/sales-kit/PortfolioLinks.jsx';
+import QrCode from '@/components/sales-kit/QrCode.jsx';
+import { PresenterTools, usePrep } from '@/components/sales-kit/prepare.jsx';
+import { NotesView, isNotesView, usePresenterSync } from '@/components/sales-kit/notes.jsx';
 import {
   AgendaDialog,
   PresenterBar,
@@ -59,8 +63,9 @@ import {
 import { UGC_CUSTOM, UGC_PACKAGES } from '@/data/ugcPackages.js';
 import { BRAND_STATS, WALL_ROWS } from '@/data/ugcLanding.js';
 import { TEAM_SIZE } from '@/data/team.js';
-import { COMPANY, QR_CODES, salesKitMessage } from '@/data/salesKit.js';
-import { EMAIL, OFFICE, OFFICE_FULL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY } from '@/data/office.js';
+import { COMPANY, SLIDES, salesKitMessage } from '@/data/salesKit.js';
+import { EMAIL, OFFICE, OFFICE_FULL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY, whatsappUrl } from '@/data/office.js';
+import { packageName } from '@/lib/salesKitPrep.js';
 import { trackEnquiry } from '@/lib/track.js';
 
 // The sales kit: www.brandkraf.com/sales-kit (BM) and /en/sales-kit, the presentation the
@@ -73,23 +78,6 @@ import { trackEnquiry } from '@/lib/track.js';
 
 const [STARTER, GROWTH] = UGC_PACKAGES;
 
-// The slides, in page order (each is a <section> with this id).
-const SLIDES = [
-  { id: 'cover', en: 'Welcome', ms: 'Selamat datang' },
-  { id: 'about', en: 'About BrandKraf', ms: 'Tentang BrandKraf' },
-  { id: 'services', en: 'Our services', ms: 'Servis kami' },
-  { id: 'why', en: 'Why BrandKraf', ms: 'Kenapa BrandKraf' },
-  { id: 'portfolio', en: 'Video portfolio', ms: 'Portfolio video' },
-  { id: 'results', en: 'Performance results', ms: 'Hasil prestasi' },
-  { id: 'case-studies', en: 'Case studies: ads', ms: 'Kajian kes: iklan' },
-  { id: 'clients', en: 'Case studies: content', ms: 'Kajian kes: content' },
-  { id: 'testimonials', en: 'Client testimonials', ms: 'Testimoni client' },
-  { id: 'packages', en: 'UGC packages', ms: 'Pakej UGC' },
-  { id: 'process', en: 'How it works', ms: 'Cara ia berfungsi' },
-  { id: 'faq', en: 'FAQ', ms: 'Soalan lazim' },
-  { id: 'more-work', en: 'More of our work', ms: 'Lagi hasil kerja kami' },
-  { id: 'contact', en: "Let's get started", ms: 'Jom mulakan' },
-];
 const SLIDE_IDS = SLIDES.map((s) => s.id);
 
 // Light and dark sections meet like sheets, as on the landing page.
@@ -109,7 +97,14 @@ function Slide({ id, className, children }) {
 const pillBtn =
   'inline-flex h-14 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-2.5 rounded-full px-8 text-base font-bold transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40 sm:text-[17px]';
 
+// The address decides what shows: the presentation, or (?notes=1, in its own window)
+// the presenter's notes for it.
 export default function SalesKitPage() {
+  const { search } = useLocation();
+  return isNotesView(search) ? <NotesView /> : <SalesKitPresentation />;
+}
+
+function SalesKitPresentation() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const rootRef = useRef(null);
@@ -121,6 +116,14 @@ export default function SalesKitPage() {
   const idle = useIdle();
   const [agendaOpen, setAgendaOpen] = useState(false);
   usePresenterKeys({ next, prev, toggleFullscreen: fullscreen.supported ? fullscreen.toggle : null });
+  usePresenterSync({ index, count, next, prev, goTo });
+
+  // Prepared for one client (Agenda > Prepare for a client; src/lib/salesKitPrep.js):
+  // their name on the cover, their videos first, one recommended package, and a
+  // WhatsApp message that names them and the presenter.
+  const prep = usePrep();
+  const recommended = prep.pkg;
+  const cardProps = (id) => (recommended ? { featured: recommended === id, badge: recommended === id ? T('Our pick', 'Cadangan kami') : undefined } : {});
 
   // Sharper videos on laptops and TVs; phones keep the lighter file.
   const [quality] = useState(() => (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches ? '720p' : '480p'));
@@ -187,7 +190,7 @@ export default function SalesKitPage() {
     [goTo, index],
   );
 
-  const message = salesKitMessage(lang);
+  const message = salesKitMessage(lang, { client: prep.client, rep: prep.rep, pkgName: packageName(prep.pkg, lang) });
 
   const faqs = [
     {
@@ -251,7 +254,9 @@ export default function SalesKitPage() {
               <div className="text-center lg:text-left">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white/60 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-                  {T('Digital marketing agency · Kuala Lumpur', 'Agensi pemasaran digital · Kuala Lumpur')}
+                  {prep.client
+                    ? T(`Prepared for ${prep.client}`, `Disediakan untuk ${prep.client}`)
+                    : T('Digital marketing agency · Kuala Lumpur', 'Agensi pemasaran digital · Kuala Lumpur')}
                 </p>
                 <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[0.97] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.3rem] xl:text-[5rem]">
                   {T('We build brands people', 'Kami bina brand yang orang')}
@@ -373,24 +378,21 @@ export default function SalesKitPage() {
             </div>
           </Slide>
 
-          {/* ── 3. Services (light) ───────────────────────────────────────────── */}
-          <Slide id="services" className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-24`}>
-            <div className="container-custom">
+          {/* ── 3. Portfolio ──────────────────────────────────────────────────── */}
+          <Slide id="portfolio" className="overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-24">
+            <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
+            <div className="container-custom relative">
               <SectionHeading
-                light
                 className="md:mb-12"
-                eyebrow={T('What we do', 'Apa kami buat')}
+                eyebrow={T('Our portfolio', 'Portfolio kami')}
                 title={
                   <>
-                    {T('One team for content,', 'Satu team untuk content,')} <Serif gradient="onLight">{T('ads, web and brand.', 'iklan, web & brand.')}</Serif>
+                    {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
                   </>
                 }
-                intro={T(
-                  'Take one service or combine them. Tap a card to see that work on our website.',
-                  'Ambil satu servis atau gabungkan. Tekan kad untuk tengok hasil kerja di website kami.',
-                )}
+                intro={T('Pick a category and tap a video to watch it with sound.', 'Pilih kategori, tekan video untuk tengok dengan bunyi.')}
               />
-              <ServicesGrid />
+              <PortfolioGrid initialCategory={prep.cat || undefined} />
             </div>
           </Slide>
 
@@ -412,25 +414,7 @@ export default function SalesKitPage() {
             </div>
           </Slide>
 
-          {/* ── 5. Portfolio ──────────────────────────────────────────────────── */}
-          <Slide id="portfolio" className="overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-24">
-            <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
-            <div className="container-custom relative">
-              <SectionHeading
-                className="md:mb-12"
-                eyebrow={T('Our portfolio', 'Portfolio kami')}
-                title={
-                  <>
-                    {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
-                  </>
-                }
-                intro={T('Pick a category and tap a video to watch it with sound.', 'Pilih kategori, tekan video untuk tengok dengan bunyi.')}
-              />
-              <PortfolioGrid />
-            </div>
-          </Slide>
-
-          {/* ── 6. Performance results ────────────────────────────────────────── */}
+          {/* ── 5. Performance results ────────────────────────────────────────── */}
           <Slide id="results" className="overflow-hidden border-t border-white/[0.06] py-20 sm:py-24">
             <Glow className="left-1/2 top-24 -translate-x-1/2" w={900} h={480} rgb={GLOW.teal} alpha={0.09} />
             <div className="container-custom relative">
@@ -451,7 +435,7 @@ export default function SalesKitPage() {
             </div>
           </Slide>
 
-          {/* ── 7. Case studies: ads (light) ──────────────────────────────────── */}
+          {/* ── 6. Case studies: ads (light) ──────────────────────────────────── */}
           <Slide id="case-studies" className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-24`}>
             <div className="container-custom">
               <SectionHeading
@@ -468,7 +452,7 @@ export default function SalesKitPage() {
             </div>
           </Slide>
 
-          {/* ── 8. Case studies: content ──────────────────────────────────────── */}
+          {/* ── 7. Case studies: content ──────────────────────────────────────── */}
           <Slide id="clients" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24`}>
             <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.14} />
             <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.14} />
@@ -487,7 +471,7 @@ export default function SalesKitPage() {
             </div>
           </Slide>
 
-          {/* ── 9. Testimonials (light) ───────────────────────────────────────── */}
+          {/* ── 8. Testimonials (light) ───────────────────────────────────────── */}
           <Slide id="testimonials" className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-24`}>
             <div className="container-custom">
               <SectionHeading
@@ -502,6 +486,27 @@ export default function SalesKitPage() {
                 }
               />
               <TestimonialWall />
+            </div>
+          </Slide>
+
+          {/* ── 9. Services (light) ───────────────────────────────────────────── */}
+          <Slide id="services" className="border-t border-slate-900/[0.08] bg-[#f4f4f7] py-20 text-slate-950 sm:py-24">
+            <div className="container-custom">
+              <SectionHeading
+                light
+                className="md:mb-12"
+                eyebrow={T('What we do', 'Apa kami buat')}
+                title={
+                  <>
+                    {T('One team for content,', 'Satu team untuk content,')} <Serif gradient="onLight">{T('ads, web and brand.', 'iklan, web & brand.')}</Serif>
+                  </>
+                }
+                intro={T(
+                  'Take one service or combine them. Tap a card to see that work on our website.',
+                  'Ambil satu servis atau gabungkan. Tekan kad untuk tengok hasil kerja di website kami.',
+                )}
+              />
+              <ServicesGrid />
             </div>
           </Slide>
 
@@ -520,12 +525,19 @@ export default function SalesKitPage() {
                     {T('Pick a package.', 'Pilih pakej.')} <Serif gradient>{T('We start filming.', 'Kami terus shoot.')}</Serif>
                   </>
                 }
-                intro={T('Clear monthly pricing. The more videos, the less each one costs.', 'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.')}
+                intro={
+                  recommended
+                    ? T(
+                        `${prep.client ? `For ${prep.client}, we` : 'We'} recommend the ${packageName(recommended, 'en')}. Clear monthly pricing: the more videos, the less each one costs.`,
+                        `${prep.client ? `Untuk ${prep.client}, kami` : 'Kami'} cadangkan ${packageName(recommended, 'ms')}. Harga bulanan yang jelas: lagi banyak video, lagi murah sevideo.`,
+                      )
+                    : T('Clear monthly pricing. The more videos, the less each one costs.', 'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.')
+                }
               />
               <div className="mx-auto grid max-w-xl items-stretch gap-5 pt-2 lg:max-w-6xl lg:grid-cols-3 lg:gap-6">
-                <Reveal className="h-full"><PackageCard pkg={STARTER} /></Reveal>
-                <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} /></Reveal>
-                <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} /></Reveal>
+                <Reveal className="h-full"><PackageCard pkg={STARTER} {...cardProps(STARTER.id)} /></Reveal>
+                <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} {...cardProps(GROWTH.id)} /></Reveal>
+                <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} {...cardProps(UGC_CUSTOM.id)} /></Reveal>
               </div>
               <Reveal className="mx-auto mt-10 max-w-4xl">
                 <TalentGuaranteeCard />
@@ -654,12 +666,25 @@ export default function SalesKitPage() {
                     <ShieldCheck className="mr-2 inline-block h-4 w-4 align-[-3px] text-teal-300" />
                     {T('No forms. You talk straight to our team.', 'Takde borang. Terus bercakap dengan team kami.')}
                   </p>
+                  {/* The same priority slot the landing page offers (ugc-landing/priority.jsx): a
+                      promise BrandKraf keeps in its filming schedule. */}
+                  <p className="text-sm font-semibold text-white/75">
+                    <Zap className="mr-2 inline-block h-4 w-4 align-[-3px] text-teal-300" />
+                    {T(
+                      'Confirm within 3 days of this presentation and your brand gets a priority slot in our filming schedule.',
+                      'Sahkan dalam 3 hari dari presentation ini, dan brand anda dapat slot keutamaan dalam jadual shooting kami.',
+                    )}
+                  </p>
                 </div>
               </Reveal>
 
               <Reveal delay={0.1} className="flex flex-col gap-4">
                 <div className="flex items-center gap-5 rounded-[28px] bg-white p-5 text-slate-950 shadow-[0_30px_80px_-30px_rgba(45,212,191,0.45)] sm:p-6">
-                  <img src={QR_CODES[lang] || QR_CODES.ms} alt={T('QR code: chat with BrandKraf on WhatsApp', 'Kod QR: chat dengan BrandKraf di WhatsApp')} width="53" height="53" className="h-32 w-32 shrink-0 [image-rendering:pixelated] sm:h-36 sm:w-36" />
+                  <QrCode
+                    value={whatsappUrl(message)}
+                    title={T('QR code: chat with BrandKraf on WhatsApp', 'Kod QR: chat dengan BrandKraf di WhatsApp')}
+                    className="h-36 w-36 shrink-0 sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+                  />
                   <div>
                     <p className="flex items-center gap-2 font-extrabold tracking-tight">
                       <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
@@ -715,7 +740,14 @@ export default function SalesKitPage() {
         </footer>
 
         <PresenterBar index={index} count={count} next={next} prev={prev} onAgenda={() => setAgendaOpen(true)} />
-        <AgendaDialog open={agendaOpen} onOpenChange={setAgendaOpen} slides={slides} index={index} onSelect={jump} />
+        <AgendaDialog
+          open={agendaOpen}
+          onOpenChange={setAgendaOpen}
+          slides={slides}
+          index={index}
+          onSelect={jump}
+          tools={<PresenterTools onDone={() => setAgendaOpen(false)} />}
+        />
       </div>
     </VideoLightboxProvider>
   );

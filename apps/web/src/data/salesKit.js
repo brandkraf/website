@@ -342,12 +342,47 @@ export const PORTFOLIO_LINKS = [
 
 // WhatsApp message from the sales kit's general buttons and its QR code: the client
 // writing to us after the presentation.
-export function salesKitMessage(lang) {
-  return lang === 'ms'
-    ? 'Hi BrandKraf! Saya dah tengok presentation BrandKraf, nak bincang pasal brand saya.'
-    : "Hi BrandKraf! I've seen your presentation and I'd like to talk about my brand.";
+// The WhatsApp message behind the closing slide's button and QR code. For a
+// presentation prepared for a client (src/lib/salesKitPrep.js) it names their brand,
+// the presenter and the recommended package, so the lead arrives already tagged. Kept
+// short: every character makes the QR code denser.
+export function salesKitMessage(lang, { client, rep, pkgName } = {}) {
+  if (lang === 'ms') {
+    return [
+      'Hi BrandKraf!',
+      client ? `Saya dari ${client}.` : '',
+      `Dah tengok presentation BrandKraf${rep ? ` dengan ${rep}` : ''}, nak bincang pasal ${pkgName || 'brand saya'}.`,
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+  return [
+    'Hi BrandKraf!',
+    client ? `I'm from ${client}.` : '',
+    `I've seen the BrandKraf presentation${rep ? ` with ${rep}` : ''} and I'd like to talk about ${pkgName ? `the ${pkgName}` : 'my brand'}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
-// The QR codes on the closing slide (public/sales-kit-media/), made from salesKitMessage() by
-// tools/sales-kit-qr.py. Re-run it if the message or the WhatsApp number changes.
-export const QR_CODES = { ms: '/sales-kit-media/whatsapp-qr-ms.svg', en: '/sales-kit-media/whatsapp-qr-en.svg' };
+// The slides, in presentation order: each is a <section> with this id in
+// src/pages/SalesKitPage.jsx, and src/data/salesKitNotes.js holds the presenter's
+// script for it. The order is the sales arc: who we are, the work (videos first: that
+// is what we sell), the client's problem, proof (numbers, case studies, content,
+// clients' words), then the full menu, the offer, how it works, objections, the ask.
+export const SLIDES = [
+  { id: 'cover', en: 'Welcome', ms: 'Selamat datang' },
+  { id: 'about', en: 'About BrandKraf', ms: 'Tentang BrandKraf' },
+  { id: 'portfolio', en: 'Video portfolio', ms: 'Portfolio video' },
+  { id: 'why', en: 'Why BrandKraf', ms: 'Kenapa BrandKraf' },
+  { id: 'results', en: 'Performance results', ms: 'Hasil prestasi' },
+  { id: 'case-studies', en: 'Case studies: ads', ms: 'Kajian kes: iklan' },
+  { id: 'clients', en: 'Case studies: content', ms: 'Kajian kes: content' },
+  { id: 'testimonials', en: 'Client testimonials', ms: 'Testimoni client' },
+  { id: 'services', en: 'Our services', ms: 'Servis kami' },
+  { id: 'packages', en: 'UGC packages', ms: 'Pakej UGC' },
+  { id: 'process', en: 'How it works', ms: 'Cara ia berfungsi' },
+  { id: 'faq', en: 'FAQ', ms: 'Soalan lazim' },
+  { id: 'more-work', en: 'More of our work', ms: 'Lagi hasil kerja kami' },
+  { id: 'contact', en: "Let's get started", ms: 'Jom mulakan' },
+];
