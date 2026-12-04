@@ -46,6 +46,7 @@ export const LANDING_POSTERS = new Set([
   '6c4053d2-7068-4a13-9303-a05683ba3227',
   'c3b3597d-75b7-4035-af8a-f6c130e5b4c3',
   'e328b2ad-9729-4916-a460-630a87f7ab5b',
+  '5fc3073c-7acb-4bf2-aa10-1d5f36671172',
   '99b53305-a0e5-417b-9d72-88d77d82ce7b',
   'ffb5fc1c-dca3-4ba1-a6bf-1fc99adf1d02',
   '5c46d6c1-2921-4284-985d-d20aead3739e',
