@@ -11,11 +11,14 @@ import EnquireButton from './EnquireButton.jsx';
 const LightboxContext = createContext({ open: () => {} });
 export const useVideoLightbox = () => useContext(LightboxContext);
 
-function Player({ video, index, total, onPrev, onNext }) {
+function Player({ video, index, total, onPrev, onNext, quality }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const ref = useRef(null);
   const [muted, setMuted] = useState(false);
+  // The provider's quality, or 480p for a video whose file in that quality won't load.
+  const [failed, setFailed] = useState(null);
+  const q = failed === video.guid ? '480p' : quality;
 
   // Try to play with sound (the click that opened us usually allows it); if the
   // browser refuses, play muted and offer a tap-to-unmute button.
@@ -32,7 +35,7 @@ function Player({ video, index, total, onPrev, onNext }) {
         v.play().catch(() => {});
       });
     }
-  }, [video.guid]);
+  }, [video.guid, q]);
 
   const unmute = () => {
     const v = ref.current;
@@ -70,9 +73,10 @@ function Player({ video, index, total, onPrev, onNext }) {
           style={{ width: 'min(calc(100vw - 24px), calc(74svh * 9 / 16))', aspectRatio: '9 / 16' }}
         >
           <video
-            key={video.guid}
+            key={`${video.guid}-${q}`}
             ref={ref}
-            src={mp4Url(video.guid, '480p')}
+            src={mp4Url(video.guid, q)}
+            onError={() => q !== '480p' && setFailed(video.guid)}
             poster={posterUrl(video.guid)}
             playsInline
             controls
@@ -115,7 +119,9 @@ function Player({ video, index, total, onPrev, onNext }) {
   );
 }
 
-export function VideoLightboxProvider({ children }) {
+// `quality`: the MP4 the player loads (Bunny encodes 480p, 720p and 1080p). The ads page
+// keeps 480p for phones on mobile data; the sales kit asks for 720p on big screens.
+export function VideoLightboxProvider({ children, quality = '480p' }) {
   const [state, setState] = useState(null); // { list, index }
 
   const open = useCallback((list, index, source) => {
@@ -154,6 +160,7 @@ export function VideoLightboxProvider({ children }) {
                 total={state.list.length}
                 onPrev={() => step(-1)}
                 onNext={() => step(1)}
+                quality={quality}
               />
             )}
           </Dialog.Content>

@@ -53,9 +53,10 @@ export default function PackageCard({ pkg, custom }) {
           ) : (
             <>
               {promo && <p className="text-sm font-semibold text-white/40 line-through">{formatRM(pkg.originalPrice)}</p>}
-              <p className="flex items-baseline gap-1.5">
+              {/* Sized to fit three cards across a small laptop; "/month" wraps under rather than spill out. */}
+              <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
                 <span className="text-sm font-bold text-white/60">RM</span>
-                <span className="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-6xl">
+                <span className="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-6xl lg:text-[3.4rem] xl:text-6xl">
                   {formatNumber(pkg.price)}
                 </span>
                 <span className="font-semibold text-white/50">{T('/month', '/bulan')}</span>

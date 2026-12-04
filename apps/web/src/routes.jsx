@@ -31,6 +31,7 @@ const UGCPortfolioPage = lazy(() => import('./pages/UGCPortfolioPage.jsx'));
 const UGCContentCreationPage = lazy(() => import('./pages/UGCContentCreationPage.jsx'));
 // Standalone ads landing page, BM-first (see src/data/adLandingPages.js).
 const UGCLandingPage = lazy(() => import('./pages/UGCLandingPage.jsx'));
+const SalesKitPage = lazy(() => import('./pages/SalesKitPage.jsx'));
 const FoodBeverageUGCPage = lazy(() => import('./pages/ugc-industries/FoodBeverageUGCPage.jsx'));
 const AgricultureUGCPage = lazy(() => import('./pages/ugc-industries/AgricultureUGCPage.jsx'));
 const ManufacturingUGCPage = lazy(() => import('./pages/ugc-industries/ManufacturingUGCPage.jsx'));
@@ -88,6 +89,8 @@ export const publicRoutes = [
   { path: '/about-us', element: <AboutUsPage /> },
   { path: '/ugc-landing-page', element: <UGCLandingPage /> },
   { path: '/en/ugc-landing-page', element: <UGCLandingPage /> },
+  { path: '/sales-kit', element: <SalesKitPage /> },
+  { path: '/en/sales-kit', element: <SalesKitPage /> },
   { path: '/portfolio', element: <PortfolioPage /> },
   { path: '/portfolio/tiktok-campaigns', element: <TikTokPortfolioPage /> },
   { path: '/portfolio/branding-creative-portfolio', element: <BrandingPortfolioPage /> },

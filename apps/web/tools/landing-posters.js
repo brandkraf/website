@@ -58,6 +58,9 @@ async function main() {
   const add = (v) => v && v.guid && !guids.includes(v.guid) && guids.push(v.guid);
   data.WALL_ROWS.flat().forEach(add);
   for (const c of data.LANDING_PORTFOLIO_PICKS) c.videos.forEach(add);
+  // The sales kit's client spotlights (src/data/salesKit.js).
+  const kit = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'salesKit.js')).href);
+  for (const s of kit.CLIENT_SPOTLIGHTS) s.videos.forEach((guid) => add({ guid }));
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'landing-posters-'));

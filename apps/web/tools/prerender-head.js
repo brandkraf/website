@@ -103,7 +103,7 @@ function extractMeta(file, lang = 'en') {
   return { title, desc };
 }
 
-function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang = 'en', headHtml, shellHtml }) {
+function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang = 'en', headHtml, shellHtml, image }) {
   let html = template;
   // BM-first pages: the static HTML must say so too (crawlers, link previews).
   if (lang === 'ms') {
@@ -124,6 +124,16 @@ function buildHtml(template, { title, desc, url, bodyHtml, schema, robots, lang 
     html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escAttr(desc)}" />`);
     html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escAttr(desc)}" />`);
     html = html.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escAttr(desc)}" />`);
+  }
+  // A page's own link preview (src/data/adLandingPages.js `ogImage`).
+  if (image) {
+    const src = SITE + image.src;
+    html = html.replace(
+      /<meta property="og:image" content="[^"]*"\s*\/>/,
+      `<meta property="og:image" content="${escAttr(src)}" />\n\t\t<meta property="og:image:width" content="1200" />\n\t\t<meta property="og:image:height" content="630" />`,
+    );
+    html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escAttr(image.alt)}" />`);
+    html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escAttr(src)}" />`);
   }
   // Per-route og:url + canonical
   html = html.replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escAttr(url)}" />`);
@@ -388,7 +398,9 @@ async function main() {
   const adRoutes = [...appSrc.matchAll(ROUTE_RE)].filter(([, p]) => isPublicStatic(p) && matchAdLanding(p));
   let shells = new Map();
   try {
-    shells = await landingShells(cwd, [...new Set(adRoutes.map(([, p]) => p))]);
+    // Only pages flagged `shell` (src/data/adLandingPages.js): the static screen is the
+    // UGC page's own header and hero.
+    shells = await landingShells(cwd, [...new Set(adRoutes.map(([, p]) => p).filter((p) => matchAdLanding(p).page.shell))]);
     console.log(`[prerender] ads landing first screens: ${shells.size}`);
   } catch (err) {
     console.warn('[prerender] ads landing first screens skipped:', err && err.message);
@@ -431,7 +443,8 @@ async function main() {
     const robots = ad ? 'noindex,follow' : null;
     const headHtml = ad ? [preloads.get(component), LANDING_FONTS, landingFaces].filter(Boolean).join('\n') : null;
     const shellHtml = ad ? shells.get(routePath) : null;
-    const html = buildHtml(template, { title, desc, url, robots, lang: pageLang, headHtml, shellHtml });
+    const image = ad && ad.page.ogImage ? ad.page.ogImage[pageLang] : null;
+    const html = buildHtml(template, { title, desc, url, robots, lang: pageLang, headHtml, shellHtml, image });
 
     // Flat files (`contact.html`), NOT directories (`contact/index.html`): a real
     // directory makes the server 301 to a trailing-slash URL, contradicting our

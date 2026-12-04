@@ -1,4 +1,5 @@
 import { trackAdLead } from './adPixels.js';
+import { matchAdLanding } from '../data/adLandingPages.js';
 
 // Conversion tracking for contact clicks ("Enquire Now" and the footer's WhatsApp,
 // phone and email links), so ads can be measured and optimised on them. GA4 (gtag) is
@@ -16,8 +17,12 @@ export function trackEnquiry({ placement, pkg, lang, method = 'whatsapp', catego
       page_path: window.location.pathname,
     };
     if (category) params.video_category = category;
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', params);
-    trackAdLead({ placement: params.placement, pkg: params.package, method });
+    // A page can record its contact clicks as another event (the sales kit, whose
+    // clicks happen in client meetings): they are then not ad leads either.
+    const page = matchAdLanding(window.location.pathname);
+    const event = (page && page.page.leadEvent) || 'generate_lead';
+    if (typeof window.gtag === 'function') window.gtag('event', event, params);
+    if (event === 'generate_lead') trackAdLead({ placement: params.placement, pkg: params.package, method });
   } catch {
     // ignore — analytics must not get in the way of the enquiry
   }

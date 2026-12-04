@@ -1,4 +1,5 @@
-// Standalone ads landing pages: no site navigation, built for paid traffic.
+// Standalone pages without site navigation: the ads landing page, built for paid
+// traffic, and the sales kit.
 //  - BM-first: the plain address is the Bahasa Melayu page (the one ads link to) and
 //    the English version lives under /en — the reverse of the rest of the site, where
 //    English is the default and BM sits under /ms. LanguageContext, LanguageToggle and
@@ -8,7 +9,31 @@
 //    in search;
 //  - the global floating WhatsApp button is hidden on them (App.jsx), because they
 //    carry their own "Enquire Now" bar.
-export const AD_LANDING_PAGES = [{ ms: '/ugc-landing-page', en: '/en/ugc-landing-page' }];
+//
+// `shell`: the page's first screen is also built into its HTML at build time
+// (src/ssr/landingShell.jsx renders the UGC page's header and hero), so phones paint
+// it before any JavaScript. Only the UGC ads page has one.
+//
+// /sales-kit is the sales team's presentation (src/pages/SalesKitPage.jsx): opened
+// from a link in client meetings, so it gets the same treatment (noindex, no sitemap,
+// no floating WhatsApp button) without being an ads page. Its contact clicks are
+// often the sales team's own, in the meeting: `leadEvent` records them under their
+// own GA4 event instead of as ad leads (src/lib/track.js).
+//
+// `ogImage`: the page's own link preview (WhatsApp, Facebook, LinkedIn), per language,
+// written into its HTML by tools/prerender-head.js. 1200×630.
+export const AD_LANDING_PAGES = [
+  { ms: '/ugc-landing-page', en: '/en/ugc-landing-page', shell: true },
+  {
+    ms: '/sales-kit',
+    en: '/en/sales-kit',
+    leadEvent: 'sales_kit_contact',
+    ogImage: {
+      ms: { src: '/sales-kit-media/og-ms.jpg', alt: 'BrandKraf: presentation syarikat' },
+      en: { src: '/sales-kit-media/og-en.jpg', alt: 'BrandKraf: company presentation' },
+    },
+  },
+];
 
 // Every route path the ads pages are served on (BM and EN).
 export const AD_LANDING_PATHS = AD_LANDING_PAGES.flatMap((p) => [p.ms, p.en]);
