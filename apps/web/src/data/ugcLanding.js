@@ -127,6 +127,8 @@ export const LANDING_PORTFOLIO_PICKS = [
   { id: 'languages', en: 'All Languages', ms: 'Semua Bahasa', videos: [
     { guid: '40734a57-b947-4f48-9e40-9b3749d76f58', lang: 'tamil' }, // Ambika 4 (Tamil).mp4
     { guid: '32923d92-c791-49cd-ab02-73170055fdb4', lang: 'chinese' }, // C4 POLIKLINIK QAUSAR.mp4
+    { guid: '6cfbcebc-b669-4493-bfa2-0b28461130e6', lang: 'chinese' }, // ES LASER MELODY MANDARIN - V1.mp4
+    { guid: '9c29833d-f405-4082-84c5-736ee548655d', lang: 'chinese' }, // 34. REELS MANDARIN - V1.mp4
   ] },
 ].map((c) => ({ ...c, videos: c.videos.filter((v) => v && v.guid) }));
 
