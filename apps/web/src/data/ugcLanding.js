@@ -86,6 +86,7 @@ export const LANDING_PORTFOLIO_PICKS = [
     { guid: '6c4053d2-7068-4a13-9303-a05683ba3227' }, // JML Magic Cues (22) (1).mp4
     { guid: 'c3b3597d-75b7-4035-af8a-f6c130e5b4c3' }, // TOK DAGANG EMAS 6.mp4
     { guid: 'e328b2ad-9729-4916-a460-630a87f7ab5b' }, // TOK DAGANG EMAS NO BGM 13.mp4
+    { guid: '5fc3073c-7acb-4bf2-aa10-1d5f36671172' }, // ES LASER MURAD ENZYME TREATMENT + BLUECORE LASER - V2.mp4
   ] },
   { id: 'personal-branding', en: 'Personal Branding', ms: 'Personal Branding', videos: [
     { guid: '99b53305-a0e5-417b-9d72-88d77d82ce7b' }, // 1. Dah Cukup Tidur, Tapi Kenapa Masih Penat - V1.mp4
