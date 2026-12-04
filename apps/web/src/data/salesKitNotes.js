@@ -149,8 +149,8 @@ export const SALES_NOTES = {
   },
   testimonials: {
     say: {
-      ms: ['Kata-kata client, terus dari WhatsApp, tak diedit.'],
-      en: ["Clients' words, straight from WhatsApp, unedited."],
+      ms: ['Kata-kata client sebenar: chat WhatsApp, ulasan Google dan feedback client. Tak diedit.'],
+      en: ["Real clients' words: WhatsApp chats, Google reviews and client feedback. Unedited."],
     },
     ask: { ms: [], en: [] },
     tip: {

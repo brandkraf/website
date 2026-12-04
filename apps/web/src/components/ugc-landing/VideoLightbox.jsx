@@ -9,7 +9,8 @@ import EnquireButton from './EnquireButton.jsx';
 // Full-screen player for the real client videos (native <video>, Bunny MP4 — no
 // iframe player). Any section calls `open(list, index)`; prev/next walk that list. The
 // frame is 9:16 (the videos are vertical); an item with `landscape: true`, or a file
-// that turns out wider than tall, gets a 16:9 frame instead.
+// that turns out wider than tall, gets a 16:9 frame instead. An item's own `poster`
+// replaces the default still.
 const LightboxContext = createContext({ open: () => {} });
 export const useVideoLightbox = () => useContext(LightboxContext);
 
@@ -83,7 +84,7 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
             src={mp4Url(video.guid, q)}
             onError={() => q !== '480p' && setFailed(video.guid)}
             onLoadedMetadata={(e) => setLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)}
-            poster={posterUrl(video.guid)}
+            poster={video.poster || posterUrl(video.guid)}
             playsInline
             controls
             preload="auto"

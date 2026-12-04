@@ -34,7 +34,7 @@ export default function PhotoVideo() {
   const { teaser, drone } = videography;
 
   // The teaser is a 16:9 film (the lightbox's other videos are vertical).
-  const playTeaser = () => open([{ guid: teaser.guid, client: teaser.client, categoryLabel: teaser.title[lang], landscape: true }], 0, 'sales-kit-videography');
+  const playTeaser = () => open([{ guid: teaser.guid, client: teaser.client, categoryLabel: teaser.title[lang], landscape: true, poster: profilePoster(teaser.guid) }], 0, 'sales-kit-videography');
 
   // Short enough to sit on one line in the narrower card.
   const photoKinds = [T('Products', 'Produk'), T('Corporate portraits', 'Potret korporat'), T('Lifestyle', 'Lifestyle'), T('Events', 'Event')];

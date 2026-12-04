@@ -253,9 +253,14 @@ export const CLIENT_SPOTLIGHTS = [
 // Client feedback from the company profile, as typed (one entry per message). `en` is
 // our translation, shown on the English page. Client codes in the source are left out.
 // The four ads clients' messages come from CASE_NOTES / adsCaseStudies.js.
+// `source`: 'whatsapp' (a chat screenshot in the profile, shown as a chat), 'google' (a
+// Google review, shown with its stars) or 'feedback' (the profile's client feedback page,
+// five stars, platform not stated). Google reviews are shown without the listing's name,
+// rating or review count; `excerpt` marks a review the profile shows cut short.
 export const PROFILE_TESTIMONIALS = [
   {
     name: 'En Razi Bakar',
+    source: 'whatsapp',
     about: { en: 'Video shoot', ms: 'Shooting video' },
     ms: [
       'Semua berjalan lancar tadi. Staff awak semua bagi kerja sama yang baik. Sangat mudah bekerja dengan staff awak.',
@@ -274,24 +279,50 @@ export const PROFILE_TESTIMONIALS = [
   },
   {
     name: 'Datin Chiew',
+    source: 'whatsapp',
     about: { en: 'Video production', ms: 'Produksi video' },
     ms: ['Video cantik. You punya staff sangat laju ah buat kerja.', 'Wow. really like it'],
     en: ['Beautiful video. Your staff work really fast.', 'Wow. really like it'],
   },
   {
+    name: 'Norliana Ali',
+    source: 'google',
+    stars: 5,
+    excerpt: true,
+    ms: [
+      'Trusted servis studio.. 1st skli harga murah, layanan bagus, ingat payah nk buat lagu bisnes.. sbb bz, mmng xsempat nk provide bahan2 utk lirik... owner studio mintak lokasi,jenis bisnes.. n kita bgla skit trademark tntang bisnes utk add',
+    ],
+    en: [
+      "A studio you can trust. First, the price is affordable and the service is good. I thought making a song for my business would be hard, since I'm busy and really had no time to provide material for the lyrics... the studio owner asked for our location and type of business, and we gave a few trademark details about the business to add",
+    ],
+  },
+  {
+    name: 'Roket Haus',
+    source: 'google',
+    stars: 5,
+    ms: ['Terbaekk servis pon paduu!!!'],
+    en: ['The best! And the service is solid too!!!'],
+  },
+  {
     name: 'Pn. Adiba',
+    source: 'feedback',
+    stars: 5,
     about: null,
     ms: ['Alhamdulillah saya sangat berpuas hati. Harap dapat bekerjasama lagi.'],
     en: ['Alhamdulillah, I am very satisfied. I hope we can work together again.'],
   },
   {
     name: 'En. Daud',
+    source: 'feedback',
+    stars: 5,
     about: { en: 'Custom jingle', ms: 'Jingle khas' },
     ms: ['Lagu yang bagi kali ni tersangat sedap. 100 bintang saya bagi.'],
     en: ['The song you made this time is really great. I give it 100 stars.'],
   },
   {
     name: 'En. Salam',
+    source: 'feedback',
+    stars: 5,
     about: { en: 'Custom jingle', ms: 'Jingle khas' },
     ms: ['Alhamdulillah saya sangat berpuas hati dengan hasil lagu tuan. Cepat dan padu. Terima kasih banyak ye.'],
     en: ['Alhamdulillah, I am very satisfied with your song. Fast and solid. Thank you so much.'],
@@ -404,10 +435,10 @@ export const PROFILE = {
   // (Bunny) and photos from shoots and events.
   bts: {
     videos: [
-      { guid: 'b9f7ea31-4f11-4b9d-aa4a-cba4995ae0ff', label: { en: 'Event coverage', ms: 'Liputan event' } },
-      { guid: '4b5c1ac6-9c3d-44a6-a217-4e0e56357d6f', label: { en: 'On location: Perdana Leadership Foundation', ms: 'Di lokasi: Perdana Leadership Foundation' } },
+      { guid: '8dc52344-5dae-4fc4-a252-d98755c76291', label: { en: 'Event coverage', ms: 'Liputan event' } },
+      { guid: 'f3a78307-3a75-4544-ae20-12d8da9417ea', label: { en: 'On location: Perdana Leadership Foundation', ms: 'Di lokasi: Perdana Leadership Foundation' } },
       { guid: 'fa0a5175-6dcf-4f7f-b4b8-1c8831767abe', label: { en: 'Studio set', ms: 'Set studio' } },
-      { guid: '24410798-8034-4a30-91f0-4d8605686b6d', label: { en: 'Behind the scenes', ms: 'Di sebalik tabir' } },
+      { guid: '6492f0dd-8823-45b4-b401-7304e1fe6700', label: { en: 'Behind the scenes', ms: 'Di sebalik tabir' } },
     ],
     photos: ['set-1', 'set-2', 'set-3', 'frame-1', 'frame-2', 'frame-3', 'frame-4'].map((n) => ({
       src: `${MEDIA}/bts/${n}.webp`,

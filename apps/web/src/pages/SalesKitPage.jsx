@@ -496,8 +496,15 @@ function SalesKitPresentation() {
                 eyebrow={T('Client testimonials', 'Testimoni client')}
                 title={
                   <>
-                    {T('In their own words,', 'Dengan kata-kata mereka sendiri,')}{' '}
-                    <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
+                    {T('Real clients,', 'Client sebenar,')}{' '}
+                    <Serif gradient="onLight">
+                      {T(
+                        'in their own words.',
+                        <>
+                          <span className="whitespace-nowrap">kata-kata</span> mereka sendiri.
+                        </>,
+                      )}
+                    </Serif>
                   </>
                 }
               />

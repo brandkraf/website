@@ -13,7 +13,7 @@ export default function EventsBts() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const { open } = useVideoLightbox();
   const { videos, photos } = PROFILE.bts;
-  const list = videos.map((v) => ({ guid: v.guid, client: 'BrandKraf', categoryLabel: v.label[lang] }));
+  const list = videos.map((v) => ({ guid: v.guid, client: 'BrandKraf', categoryLabel: v.label[lang], poster: profilePoster(v.guid) }));
 
   return (
     <>

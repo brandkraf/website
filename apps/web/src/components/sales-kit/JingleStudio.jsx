@@ -110,7 +110,7 @@ export default function JingleStudio() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const { open } = useVideoLightbox();
   const { jingleVideo, voiceOver } = PROFILE;
-  const playVideo = () => open([{ guid: jingleVideo.guid, client: jingleVideo.client, categoryLabel: jingleVideo.label[lang] }], 0, 'sales-kit-jingle');
+  const playVideo = () => open([{ guid: jingleVideo.guid, client: jingleVideo.client, categoryLabel: jingleVideo.label[lang], poster: profilePoster(jingleVideo.guid) }], 0, 'sales-kit-jingle');
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
