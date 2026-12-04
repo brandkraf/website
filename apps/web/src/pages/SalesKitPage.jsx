@@ -25,7 +25,6 @@ import LandingStyles, { PAGE_BG } from '@/components/ugc-landing/LandingStyles.j
 import { Eyebrow, GLOW, GRID, Glow, Reveal, SectionHeading, Serif, useIdleOffscreen } from '@/components/ugc-landing/primitives.jsx';
 import EnquireButton from '@/components/ugc-landing/EnquireButton.jsx';
 import LogoStrip from '@/components/ugc-landing/LogoStrip.jsx';
-import VideoWall from '@/components/ugc-landing/VideoWall.jsx';
 import { VideoLightboxProvider } from '@/components/ugc-landing/VideoLightbox.jsx';
 import WhyBento from '@/components/ugc-landing/WhyBento.jsx';
 import PortfolioGrid from '@/components/ugc-landing/PortfolioGrid.jsx';
@@ -42,7 +41,6 @@ import {
 } from '@/components/ugc-landing/ugcOffer.jsx';
 import SalesKitStyles from '@/components/sales-kit/SalesKitStyles.jsx';
 import Backdrop from '@/components/sales-kit/Backdrop.jsx';
-import CoverVideos from '@/components/sales-kit/CoverVideos.jsx';
 import ServicesGrid from '@/components/sales-kit/ServicesGrid.jsx';
 import PosterGallery from '@/components/sales-kit/PosterGallery.jsx';
 import PhotoVideo from '@/components/sales-kit/PhotoVideo.jsx';
@@ -68,7 +66,7 @@ import {
   usePresenterKeys,
 } from '@/components/sales-kit/presenter.jsx';
 import { UGC_CUSTOM, UGC_PACKAGES } from '@/data/ugcPackages.js';
-import { BRAND_STATS, WALL_ROWS } from '@/data/ugcLanding.js';
+import { BRAND_STATS } from '@/data/ugcLanding.js';
 import { TEAM_SIZE } from '@/data/team.js';
 import { COMPANY, PROFILE, SLIDES, salesKitMessage } from '@/data/salesKit.js';
 import { EMAIL, OFFICE, OFFICE_FULL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY, whatsappUrl } from '@/data/office.js';
@@ -255,7 +253,7 @@ function SalesKitPresentation() {
 
         <main>
           {/* ── 1. Cover ──────────────────────────────────────────────────────── */}
-          <Slide id="cover" className="overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36 lg:py-24">
+          <Slide id="cover" className="flex min-h-[100svh] flex-col justify-center overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36 lg:py-24">
             <Backdrop
               name="cover"
               video="/sales-kit-media/cover-loop.mp4"
@@ -265,9 +263,11 @@ function SalesKitPresentation() {
             />
             <Glow className="-left-48 -top-48" w={640} rgb={GLOW.teal} alpha={0.2} />
             <Glow className="-right-48 top-0" w={704} rgb={GLOW.purple} alpha={0.25} />
-            <div className={`${GRID} [mask-image:radial-gradient(ellipse_70%_60%_at_40%_35%,#000_25%,transparent_80%)]`} />
-            <div className="container-custom relative grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
-              <div className="text-center lg:text-left">
+            <div className={`${GRID} [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_25%,transparent_80%)]`} />
+            {/* A calmer centre behind the headline, so it reads well over the background loop. */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(6,6,11,0.6),transparent_75%)]" />
+            <div className="container-custom relative">
+              <div className="mx-auto max-w-4xl text-center">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white/60 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
                   {prep.client
@@ -280,13 +280,13 @@ function SalesKitPresentation() {
                     {T('notice, trust and buy from.', 'nampak, percaya & beli.')}
                   </Serif>
                 </h1>
-                <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl lg:mx-0">
+                <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/65 sm:text-xl">
                   {T(
                     'Content, ads, websites and branding under one roof. Our in-house team in Kuala Lumpur takes your brand from strategy to results.',
                     'Content, iklan, website dan branding di bawah satu bumbung. Team in-house kami di Kuala Lumpur bawa brand anda dari strategi sampai hasil.',
                   )}
                 </p>
-                <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+                <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                   <button
                     type="button"
                     onClick={start}
@@ -312,10 +312,6 @@ function SalesKitPresentation() {
                   {T('Tip: → and ← (or a presentation clicker) move between slides. F for full screen.', 'Tip: → dan ← (atau clicker presentation) untuk tukar slaid. F untuk skrin penuh.')}
                 </p>
               </div>
-              <CoverVideos columns={[WALL_ROWS[0], WALL_ROWS[1]]} className="hidden h-[min(78svh,760px)] lg:grid" />
-            </div>
-            <div className="relative mt-14 lg:hidden">
-              <VideoWall rows={[WALL_ROWS[0]]} />
             </div>
           </Slide>
 
