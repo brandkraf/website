@@ -22,7 +22,8 @@ const SIZES = {
 };
 
 // "Enquire Now" — opens WhatsApp with a message naming the package (so sales knows
-// what the lead wants) and records the click for ads measurement. A plain link, so it
+// what the visitor wants) and records the tap for ads measurement (not as a lead; on
+// the ads page the message also gets its enquiry reference, see adTracking.js). A plain link, so it
 // works even before JavaScript has loaded. `message` replaces the package message
 // (the portfolio names the videos the lead was watching); `category` goes with the
 // tracked click. While the visitor's priority window is open, the message also asks
@@ -46,7 +47,7 @@ export default function EnquireButton({
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={tabIndex}
-      onClick={() => trackEnquiry({ placement, pkg, lang, category })}
+      onClick={(event) => trackEnquiry({ placement, pkg, lang, category, event })}
       aria-label={`${label}, WhatsApp`}
       className={cn(
         'inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center whitespace-nowrap rounded-full font-bold transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40',

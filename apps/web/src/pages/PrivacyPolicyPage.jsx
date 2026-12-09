@@ -193,7 +193,15 @@ export default function PrivacyPolicyPage() {
 
                 <section id="cookies" className="scroll-mt-32">
                   <h2 className="text-2xl font-bold text-foreground mb-4">8. Cookies and Tracking Technologies</h2>
-                  <p>Our website uses cookies to enhance user experience, analyze traffic, and personalize content. We also use analytics and advertising tools from Google, Meta and TikTok, which set cookies to measure our website traffic and how our ads perform. You can set your browser to refuse all or some browser cookies, but this may affect the functionality of our website.</p>
+                  <p>Our website uses cookies to enhance user experience, analyze traffic, and personalize content. We also use analytics and advertising tools that set cookies and similar identifiers to measure our website traffic and how our ads perform:</p>
+                  <ul className="list-disc pl-6 space-y-2 mt-4">
+                    <li><strong>Google Analytics (Google):</strong> which pages are visited, how visitors arrived (including the campaign tags in our ad links) and which buttons are used.</li>
+                    <li><strong>Meta Pixel and Conversions API (Meta):</strong> on our advertising landing pages, we tell Meta when a page is viewed, when our packages are viewed and when a WhatsApp button is tapped. This is sent from your browser and from our server, with technical data such as your IP address, browser details, Meta&apos;s cookie identifiers and a random identifier for your browser. If you then contact us and become a confirmed enquiry or a customer, we tell Meta that too (with the amount paid), including your phone number only in hashed (scrambled, irreversible) form, so Meta can measure and improve our ads. Meta&apos;s own Privacy Policy applies to what it receives.</li>
+                    <li><strong>TikTok Pixel and Google Ads:</strong> the same kind of measurement for our ads on those platforms, when we advertise there.</li>
+                    <li><strong>Microsoft Clarity (Microsoft):</strong> on our advertising landing pages, records how visitors scroll, move and tap (heatmaps and session recordings) so we can improve the page. Microsoft&apos;s Privacy Statement applies.</li>
+                    <li><strong>Enquiry reference:</strong> when you tap a WhatsApp button on one of our advertising landing pages, the message is pre-filled with a short reference (for example &quot;Ref: 7KQ2XM&quot;), which tells us which advertisement brought you to us. You may delete it before sending.</li>
+                  </ul>
+                  <p className="mt-4">We keep these technical details only for as long as we need them to measure our advertising. You can set your browser to refuse all or some browser cookies, but this may affect the functionality of our website. You can also control the ads you see in your Facebook and Instagram ad preferences and at adssettings.google.com, opt out of Google Analytics with Google&apos;s opt-out browser add-on, or contact us to ask about the data we hold about you.</p>
                 </section>
 
                 <section id="marketing" className="scroll-mt-32">

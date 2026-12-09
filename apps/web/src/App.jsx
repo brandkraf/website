@@ -17,6 +17,7 @@ const AdminLayout = lazy(() => import('./components/AdminLayout.jsx'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 const AdminLeadsPage = lazy(() => import('./pages/AdminLeadsPage.jsx'));
+const AdminAdEnquiriesPage = lazy(() => import('./pages/AdminAdEnquiriesPage.jsx'));
 
 // Lightweight branded fallback shown while a route chunk loads.
 function RouteFallback() {
@@ -29,10 +30,10 @@ function RouteFallback() {
 
 // Global floating WhatsApp button — persists across route changes. Hidden on the ads
 // landing pages, which carry their own "Enquire Now" bar (a second floating button
-// would sit on top of it).
+// would sit on top of it), and in the admin, where it would cover the tables' buttons.
 function GlobalWhatsAppButton() {
   const { pathname } = useLocation();
-  if (isAdLandingPath(pathname)) return null;
+  if (isAdLandingPath(pathname) || /^\/admin(-login)?(\/|$)/.test(pathname)) return null;
   return (
     <div className="fixed bottom-6 right-6 z-[50] animate-in fade-in slide-in-from-bottom-4 duration-500">
       <WhatsAppButton
@@ -72,6 +73,7 @@ function App() {
                 <Route element={<AdminLayout />}>
                   <Route path="/admin" element={<AdminPage />} />
                   <Route path="/admin/leads" element={<AdminLeadsPage />} />
+                  <Route path="/admin/ad-enquiries" element={<AdminAdEnquiriesPage />} />
                 </Route>
               </Route>
 

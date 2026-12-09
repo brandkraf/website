@@ -19,8 +19,8 @@ import { GLOW, Glow } from './primitives.jsx';
 import { priorityNote, usePriority } from './priority.jsx';
 
 // Compact footer for the ads landing page: who we are, how to reach us, legal links.
-// No site navigation on purpose. Its WhatsApp, phone and email links count as leads
-// too (trackEnquiry, placement "footer").
+// No site navigation on purpose. Its WhatsApp, phone and email taps are tracked too
+// (trackEnquiry, placement "footer"), as taps, not leads.
 export default function LandingFooter() {
   const { lang, t, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
@@ -74,7 +74,7 @@ export default function LandingFooter() {
                 href={whatsappUrl(enquiryMessage(lang) + priorityNote(lang, priority))}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEnquiry({ placement: 'footer', lang })}
+                onClick={(event) => trackEnquiry({ placement: 'footer', lang, event })}
                 className="transition-colors hover:text-white"
               >
                 {WHATSAPP_DISPLAY}
@@ -113,7 +113,17 @@ export default function LandingFooter() {
         </div>
       </div>
 
-      <div className="container-custom relative mt-14 flex flex-col gap-3 border-t border-white/[0.06] pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+      <p className="container-custom relative mt-14 text-xs leading-relaxed text-white/35">
+        {T(
+          'We use cookies and ad measurement tools from Google, Meta and Microsoft Clarity to measure our ads and improve this page. ',
+          'Kami guna cookies dan alat pengukuran iklan dari Google, Meta dan Microsoft Clarity untuk ukur iklan kami dan baiki laman ini. ',
+        )}
+        <Link to={`${lp('/privacy-policy')}#cookies`} className="underline underline-offset-2 transition-colors hover:text-white">
+          {T('Details', 'Butiran')}
+        </Link>
+      </p>
+
+      <div className="container-custom relative mt-5 flex flex-col gap-3 border-t border-white/[0.06] pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} BrandKraf. {t('footer.rights')}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link to={lp('/privacy-policy')} className="transition-colors hover:text-white">{t('footer.privacy')}</Link>

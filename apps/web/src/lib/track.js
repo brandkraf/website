@@ -1,12 +1,18 @@
-import { trackAdLead } from './adPixels.js';
+import { trackWhatsAppClick } from './adTracking.js';
 import { matchAdLanding } from '../data/adLandingPages.js';
 
-// Conversion tracking for contact clicks ("Enquire Now" and the footer's WhatsApp,
-// phone and email links), so ads can be measured and optimised on them. GA4 (gtag) is
-// loaded site-wide in index.html — mark `generate_lead` as a key event in GA4. The
-// Meta, TikTok and Google Ads tags (src/lib/adPixels.js) get it too once their IDs
-// are set. Tracking must never block or break the click itself.
-export function trackEnquiry({ placement, pkg, lang, method = 'whatsapp', category } = {}) {
+// Contact clicks ("Enquire Now" and the footer's WhatsApp, phone and email links). A
+// click is not a lead: the visitor may open WhatsApp and never send the message, so
+// none of these is recorded as one. Leads are counted only once a real enquiry is
+// confirmed (the admin's Ad enquiries page, or a submitted form).
+//   - the ads landing page: WhatsApp taps go to src/lib/adTracking.js (Meta
+//     WhatsAppClick, GA4 whatsapp_click, the enquiry log and its reference);
+//   - the sales kit: its own GA4 event (`leadEvent`), as its clicks often happen in
+//     client meetings;
+//   - anywhere else: GA4 whatsapp_click, or contact_click for phone and email.
+// Pass the click `event` so the WhatsApp message can carry the enquiry reference.
+// Tracking must never block or break the click itself.
+export function trackEnquiry({ placement, pkg, lang, method = 'whatsapp', category, event } = {}) {
   try {
     if (typeof window === 'undefined') return;
     const params = {
@@ -17,12 +23,17 @@ export function trackEnquiry({ placement, pkg, lang, method = 'whatsapp', catego
       page_path: window.location.pathname,
     };
     if (category) params.video_category = category;
-    // A page can record its contact clicks as another event (the sales kit, whose
-    // clicks happen in client meetings): they are then not ad leads either.
     const page = matchAdLanding(window.location.pathname);
-    const event = (page && page.page.leadEvent) || 'generate_lead';
-    if (typeof window.gtag === 'function') window.gtag('event', event, params);
-    if (event === 'generate_lead') trackAdLead({ placement: params.placement, pkg: params.package, method });
+    const gtag = typeof window.gtag === 'function' ? window.gtag : null;
+    if (page && page.page.leadEvent) {
+      if (gtag) gtag('event', page.page.leadEvent, params);
+      return;
+    }
+    if (method === 'whatsapp' && page && page.page.ads) {
+      trackWhatsAppClick({ placement: params.placement, pkg: params.package, lang: params.language, category, anchor: event && event.currentTarget });
+      return;
+    }
+    if (gtag) gtag('event', method === 'whatsapp' ? 'whatsapp_click' : 'contact_click', params);
   } catch {
     // ignore — analytics must not get in the way of the enquiry
   }

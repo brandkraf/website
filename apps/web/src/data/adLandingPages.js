@@ -20,10 +20,13 @@
 // often the sales team's own, in the meeting: `leadEvent` records them under their
 // own GA4 event instead of as ad leads (src/lib/track.js).
 //
+// `ads`: the page ads send traffic to: it loads the ad tags and Microsoft Clarity and
+// logs WhatsApp taps with their ad source (src/lib/adTracking.js).
+//
 // `ogImage`: the page's own link preview (WhatsApp, Facebook, LinkedIn), per language,
 // written into its HTML by tools/prerender-head.js. 1200×630.
 export const AD_LANDING_PAGES = [
-  { ms: '/ugc-landing-page', en: '/en/ugc-landing-page', shell: true },
+  { ms: '/ugc-landing-page', en: '/en/ugc-landing-page', shell: true, ads: true },
   {
     ms: '/sales-kit',
     en: '/en/sales-kit',

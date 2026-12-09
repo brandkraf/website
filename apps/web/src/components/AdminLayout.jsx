@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext.jsx';
-import { LayoutDashboard, Users, LogOut, Menu } from 'lucide-react';
+import { LayoutDashboard, Users, LogOut, Menu, Megaphone } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet.jsx';
 
@@ -18,6 +18,7 @@ function AdminLayout() {
   const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
     { name: 'Leads', href: '/admin/leads', icon: Users },
+    { name: 'Ad enquiries', href: '/admin/ad-enquiries', icon: Megaphone },
   ];
 
   const NavLinks = () => (

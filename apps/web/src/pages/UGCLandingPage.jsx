@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { ShieldCheck, Sparkle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion.jsx';
@@ -24,7 +25,7 @@ import { PriorityBanner, PriorityLine, PriorityProvider } from '@/components/ugc
 import { FounderNote, PriceExclusions, TalentPromise, useBusinessHours, useUgcFaqs, useUgcSteps } from '@/components/ugc-landing/ugcOffer.jsx';
 import { UGC_PACKAGES } from '@/data/ugcPackages.js';
 import { PORTFOLIO_READY } from '@/data/ugcLanding.js';
-import { loadAdPixels } from '@/lib/adPixels.js';
+import { observeViewContent, startLandingTracking, trackLandingPageView } from '@/lib/adTracking.js';
 
 // Standalone ads landing page for the video content packages:
 // www.brandkraf.com/ugc-landing-page is the BM page ads link to, /en/ugc-landing-page the
@@ -83,8 +84,13 @@ export default function UGCLandingPage() {
     if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' }));
   }, []);
 
-  // Meta / TikTok / Google Ads tags, once the page has loaded (only those with an ID).
-  useEffect(() => loadAdPixels(), []);
+  // Ads measurement (src/lib/adTracking.js): the ad source and the tags once the page has
+  // loaded, a PageView for each view (BM <-> EN switches included), and ViewContent once
+  // the packages or "what's included" section comes into view.
+  const { pathname } = useLocation();
+  useEffect(() => startLandingTracking(), []);
+  useEffect(() => trackLandingPageView(), [pathname]);
+  useEffect(() => observeViewContent(rootRef.current), [pathname]);
 
   // Dark page: match the body, so iOS overscroll doesn't flash white.
   useEffect(() => {
@@ -144,7 +150,7 @@ export default function UGCLandingPage() {
             />
 
             {/* ── Pricing ──────────────────────────────────────────────────────── */}
-            <section id="pakej" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
+            <section id="pakej" data-view-content="packages" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
               {/* Teal on the left fading through cyan to purple on the right. */}
               <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
               <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
@@ -182,7 +188,7 @@ export default function UGCLandingPage() {
             </section>
 
             {/* ── What's included (light) ──────────────────────────────────────── */}
-            <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
+            <section data-view-content="whats_included" className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
               <div className="container-custom">
                 <SectionHeading
                   light
