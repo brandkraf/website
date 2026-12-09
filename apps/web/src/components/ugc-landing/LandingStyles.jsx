@@ -15,7 +15,6 @@ export const SERIF = { fontFamily: "'Instrument Serif', ui-serif, Georgia, serif
 // Glows are radial gradients (Glow in primitives.jsx); motion is transform/opacity.
 const CSS = `
 @keyframes lp-marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
-@keyframes lp-marquee-rev { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
 @keyframes lp-shine { 0% { transform: translateX(-160%) skewX(-20deg); } 55%, 100% { transform: translateX(320%) skewX(-20deg); } }
 @keyframes lp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
@@ -29,7 +28,6 @@ const CSS = `
 .lp-root h1, .lp-root h2, .lp-root h3 { text-wrap: balance; }
 
 .lp-marquee-track { animation: lp-marquee var(--lp-dur, 40s) linear infinite; }
-.lp-marquee-track.lp-rev { animation-name: lp-marquee-rev; }
 .lp-marquee:hover .lp-marquee-track, .lp-marquee:focus-within .lp-marquee-track { animation-play-state: paused; }
 /* Off screen (useIdleOffscreen): stopped, so the phone can drop the moving layers. */
 .lp-marquee[data-idle] .lp-marquee-track, .lp-rim[data-idle]::before { animation: none; }

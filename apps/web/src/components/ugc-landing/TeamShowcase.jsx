@@ -11,9 +11,9 @@ export default function TeamShowcase() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
 
   const stats = [
-    { node: BRAND_STATS.videos, label: T('videos produced', 'video dihasilkan') },
-    { node: BRAND_STATS.brands, label: T('brands', 'brand') },
-    { node: <AnimatedCounter value={TEAM_SIZE} />, label: T('team members', 'ahli team') },
+    { node: BRAND_STATS.videos, label: T('Videos produced', 'Video dihasilkan') },
+    { node: BRAND_STATS.brands, label: T('Brands served', 'Brand kami bantu') },
+    { node: <AnimatedCounter value={TEAM_SIZE} />, label: T('Team members', 'Ahli team') },
   ];
 
   return (

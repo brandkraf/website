@@ -3,7 +3,7 @@ import { BadgeCheck, Clapperboard, FileText, Info, PackageCheck, Quote, RefreshC
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { PACKAGE_RANGE, UGC_PACKAGES, formatRM, joinList, shortName } from '@/data/ugcPackages.js';
-import { Reveal } from './primitives.jsx';
+import { Eyebrow, GLOW, Glow, Reveal, Serif } from './primitives.jsx';
 
 // The content offer as both the ads landing page (src/pages/UGCLandingPage.jsx) and the
 // sales kit (src/pages/SalesKitPage.jsx) present it: the steps, the FAQ, the talent
@@ -156,6 +156,58 @@ export function TalentGuaranteeCard() {
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+// The talent approval promise as a section of its own (the ads landing page): the same
+// promise as TalentGuaranteeCard, with the three steps it takes. On a dark background.
+// The 3D visual is decorative (made with Higgsfield).
+export function TalentPromise() {
+  const T = useT();
+  const steps = [
+    T('We propose talents that suit your brand.', 'Kami cadangkan talent yang sesuai dengan brand anda.'),
+    T('Not the right fit? We propose others, at no extra cost.', 'Rasa tak sesuai? Kami cadangkan talent lain, tanpa caj tambahan.'),
+    T('We only start filming once you approve.', 'Kami mula shoot hanya selepas anda approve.'),
+  ];
+  return (
+    <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal className="relative mx-auto">
+        <Glow className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" w={420} rgb={GLOW.teal} alpha={0.22} />
+        <img
+          src="/ugc-landing/icons/promise.webp"
+          alt=""
+          width="512"
+          height="512"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          className="relative h-40 w-40 select-none sm:h-52 sm:w-52 lg:h-64 lg:w-64"
+        />
+      </Reveal>
+      <Reveal delay={0.06} className="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <Eyebrow>{T('Talent approval promise', 'Janji approve talent')}</Eyebrow>
+        <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.4rem]">
+          {T('You approve the talent.', 'Anda approve talent dulu.')}{' '}
+          <Serif gradient className="block">{T('Then we film.', 'Baru kami shoot.')}</Serif>
+        </h2>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/65">
+          {T(
+            "We handpick talents that match your brand's identity, audience and personality. You see who will be in your videos before anything is filmed.",
+            'Kami pilih sendiri talent yang kena dengan identiti, audience dan personaliti brand anda. Anda tahu siapa yang akan muncul dalam video anda sebelum shooting bermula.',
+          )}
+        </p>
+        <ol className="mt-7 w-full max-w-xl space-y-3 text-left">
+          {steps.map((s, i) => (
+            <li key={s} className="flex items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-[15px] font-semibold leading-snug text-white/85 sm:text-base">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-purple-500 text-xs font-extrabold text-white">
+                {i + 1}
+              </span>
+              <span className="pt-0.5">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </div>
   );
 }

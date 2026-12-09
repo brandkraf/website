@@ -6,7 +6,7 @@
  * (1080×1920, some 2160×3840: 70 to 230 KB each) and this pull zone can't resize,
  * while the landing page shows them 120 to 200 px wide. On phones they were most of
  * the page weight. This tool downloads the thumbnails of the videos the page
- * shows (the drifting thumbnail rows and the portfolio categories), saves
+ * shows (the portfolio categories, and the sales kit's client spotlights), saves
  * them as 360 px wide WebP in public/ugc-landing/posters/, and lists them in
  * src/data/landingPosters.js. posterUrl() in src/data/ugcLanding.js uses that
  * list and falls back to the Bunny thumbnail for every other video.
@@ -56,7 +56,6 @@ async function main() {
 
   const guids = [];
   const add = (v) => v && v.guid && !guids.includes(v.guid) && guids.push(v.guid);
-  data.WALL_ROWS.flat().forEach(add);
   for (const c of data.LANDING_PORTFOLIO_PICKS) c.videos.forEach(add);
   // The sales kit's client spotlights (src/data/salesKit.js).
   const kit = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'salesKit.js')).href);

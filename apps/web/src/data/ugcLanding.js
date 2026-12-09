@@ -1,7 +1,8 @@
 // Content for the /ugc-landing-page ads page (src/pages/UGCLandingPage.jsx) that isn't
-// copy: the headline numbers, which real client videos it shows, and the pre-filled
-// WhatsApp messages. Offer facts live in ugcPackages.js.
-import { BUNNY_CDN, BUNNY_LIBRARY_ID, portfolioClients } from './portfolioVideos.js';
+// copy: the headline numbers, which videos its portfolio shows, and the pre-filled
+// WhatsApp messages. Offer facts live in ugcPackages.js; client reviews in
+// clientReviews.js.
+import { BUNNY_CDN, BUNNY_LIBRARY_ID } from './portfolioVideos.js';
 import { UGC_PACKAGES, UGC_CUSTOM } from './ugcPackages.js';
 import { LANDING_POSTERS } from './landingPosters.js';
 
@@ -24,33 +25,6 @@ export const mp4Url = (guid, quality = '360p') => `https://${BUNNY_CDN}/${guid}/
 // Headline numbers, as BrandKraf states them (2026-12-03): more than 1,000 videos
 // produced, for 200+ brands.
 export const BRAND_STATS = { videos: '1,000+', brands: '200+' };
-
-const clients = portfolioClients.filter((c) => c.videos && c.videos.length > 0);
-const bySlug = Object.fromEntries(clients.map((c) => [c.slug, c]));
-
-// One video as the page needs it. Returns null if the portfolio data changed and the
-// pick no longer exists, so a stale pick drops out instead of crashing the page.
-function pick(slug, index) {
-  const c = bySlug[slug];
-  const v = c && c.videos[index];
-  if (!v) return null;
-  return { guid: v.guid, title: v.title, client: c.client, slug };
-}
-
-// The two drifting rows of thumbnails ("Ini bukan stock footage"): real client videos,
-// mixed niches. Pictures only, nothing plays.
-const WALL = [
-  ['izzah-medispa', 0], ['brightness-apparel', 0], ['goren-goren', 0], ['healora-skincare', 2],
-  ['jml-magic-cues', 2], ['klinik-suzana-jb', 0], ['velora-design', 3], ['aluna-group-spa', 2],
-  ['tok-dagang-emas', 2], ['express-beauty-bar', 1], ['leqlu-cafe', 0], ['the-dentist-hub', 1],
-  ['ghania-skincare', 1], ['iq-lighting', 2], ['matt-senam', 2], ['rpg-properties', 2],
-  ['initial-blue-diving-equipment', 0], ['shining-ray-dental', 1], ['mobhaus-cookies', 2], ['es-laser-aesthetic', 3],
-  ['taqwa-takaful', 1], ['future-heritage-developer', 0], ['marina-island', 2], ['allspark-stevia', 1],
-];
-export const WALL_ROWS = [
-  WALL.slice(0, 12).map(([s, i]) => pick(s, i)).filter(Boolean),
-  WALL.slice(12).map(([s, i]) => pick(s, i)).filter(Boolean),
-];
 
 // The portfolio section, by category, with the videos BrandKraf chose (one Google
 // Drive folder per category, uploaded to the Bunny collections "Landing - <category>").
@@ -179,12 +153,6 @@ export const PORTFOLIO_READY = LANDING_PORTFOLIO.some((c) => c.videos.length > 0
 // turn it off. Don't reset visitors' windows to make the timer look fresh again: a
 // countdown that restarts is false urgency (src/components/ugc-landing/priority.jsx).
 export const PRIORITY_WINDOW = { hours: 72 };
-
-// Client testimonials. Add them here when you have them: the landing page shows
-// them as WhatsApp messages in its "Bukti sebenar" section, which is hidden while
-// this list is empty:
-//   { name: 'Aisyah', company: 'Brand Sdn Bhd', quote: { ms: '...', en: '...' } },
-export const UGC_TESTIMONIALS = [];
 
 // Pre-filled WhatsApp message for an "Enquire Now" button, in the page's language, so
 // the sales team sees which package the lead is asking about.

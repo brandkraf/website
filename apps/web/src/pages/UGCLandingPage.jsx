@@ -9,29 +9,21 @@ import LandingHeader from '@/components/ugc-landing/LandingHeader.jsx';
 import EnquireButton from '@/components/ugc-landing/EnquireButton.jsx';
 import LandingHero from '@/components/ugc-landing/LandingHero.jsx';
 import { adoptStaticShell } from '@/components/ugc-landing/staticShell.js';
-import VideoWall from '@/components/ugc-landing/VideoWall.jsx';
 import { VideoLightboxProvider } from '@/components/ugc-landing/VideoLightbox.jsx';
 import WhyBento from '@/components/ugc-landing/WhyBento.jsx';
 import PortfolioGrid from '@/components/ugc-landing/PortfolioGrid.jsx';
-import ClientProof from '@/components/ugc-landing/ClientProof.jsx';
+import ClientReviews from '@/components/ugc-landing/ClientReviews.jsx';
 import TeamShowcase from '@/components/ugc-landing/TeamShowcase.jsx';
 import PackageCard, { CustomPackageStrip } from '@/components/ugc-landing/PackageCard.jsx';
+import WhatsIncluded from '@/components/ugc-landing/WhatsIncluded.jsx';
 import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
 import LandingFooter from '@/components/ugc-landing/LandingFooter.jsx';
 import { PriorityBanner, PriorityLine, PriorityProvider } from '@/components/ugc-landing/priority.jsx';
-import {
-  FounderNote,
-  OfferAssurances,
-  PriceExclusions,
-  TalentGuaranteeCard,
-  useBusinessHours,
-  useUgcFaqs,
-  useUgcSteps,
-} from '@/components/ugc-landing/ugcOffer.jsx';
+import { FounderNote, PriceExclusions, TalentPromise, useBusinessHours, useUgcFaqs, useUgcSteps } from '@/components/ugc-landing/ugcOffer.jsx';
 import { UGC_PACKAGES } from '@/data/ugcPackages.js';
-import { PORTFOLIO_READY, UGC_TESTIMONIALS, WALL_ROWS } from '@/data/ugcLanding.js';
+import { PORTFOLIO_READY } from '@/data/ugcLanding.js';
 import { loadAdPixels } from '@/lib/adPixels.js';
 
 // Standalone ads landing page for the video content packages:
@@ -43,6 +35,11 @@ import { loadAdPixels } from '@/lib/adPixels.js';
 // repeat RM1,799 / 15 videos as literal text because the prerenderer reads them from
 // source).
 
+// Section order (from the feedback of 2026-12-09, for Malaysian SME owners): hero with
+// the offer and one action; client logos and numbers; the video portfolio; the
+// packages; what's included; why BrandKraf; client reviews; how it works; the talent
+// approval promise; FAQ; the closing WhatsApp ask.
+//
 // Where the page switches between dark and light, the next section slides over the
 // previous one like a sheet: rounded top corners, pulled up into its padding.
 const SHEET = 'relative z-10 -mt-8 rounded-t-[2rem] sm:-mt-10 sm:rounded-t-[2.75rem]';
@@ -68,7 +65,6 @@ export default function UGCLandingPage() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const rootRef = useRef(null);
-  const hasProof = UGC_TESTIMONIALS.length > 0;
 
   // Take over from the static first screen built into the HTML (see staticShell.js).
   useLayoutEffect(() => adoptStaticShell(rootRef.current), []);
@@ -118,50 +114,18 @@ export default function UGCLandingPage() {
           <main>
             <LandingHero />
 
-            {/* ── Video wall ───────────────────────────────────────────────────── */}
-            <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
-              <Glow className="left-1/2 top-24 -translate-x-1/2" w={960} h={480} rgb={GLOW.teal} alpha={0.1} />
-              <div className="container-custom relative">
-                <SectionHeading
-                  eyebrow={T('Real work', 'Kerja sebenar')}
-                  title={
-                    <>
-                      {T("This isn't stock footage.", 'Ini bukan stock footage.')}{' '}
-                      <Serif gradient>{T('Every clip is real client work.', 'Semua video client sebenar.')}</Serif>
-                    </>
-                  }
-                />
-              </div>
-              <VideoWall rows={WALL_ROWS} />
-            </section>
-
-            {/* ── Why ──────────────────────────────────────────────────────────── */}
-            <section className="relative py-20 sm:py-28">
-              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_20%,transparent_75%)]`} />
-              <div className="container-custom relative">
-                <SectionHeading
-                  eyebrow={T('Why BrandKraf', 'Kenapa BrandKraf')}
-                  title={
-                    <>
-                      {T('Struggling to post content every week?', 'Susah nak keluarkan content setiap minggu?')}{' '}
-                      <Serif gradient>{T('Let us make it.', 'Biar kami yang buat.')}</Serif>
-                    </>
-                  }
-                />
-                <WhyBento />
-              </div>
-            </section>
-
-            {/* ── Portfolio (hidden until LANDING_PORTFOLIO has videos) ──────────── */}
+            {/* ── Video portfolio (hidden until LANDING_PORTFOLIO has videos) ───── */}
             {PORTFOLIO_READY && (
               <section id="portfolio" className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0a0a11] py-20 sm:py-28">
                 <Glow className="-right-40 top-20" w={544} rgb={GLOW.purple} alpha={0.15} />
+                <Glow className="-left-40 bottom-10" w={480} rgb={GLOW.teal} alpha={0.1} />
                 <div className="container-custom relative">
                   <SectionHeading
                     eyebrow={T('Our portfolio', 'Portfolio kami')}
                     title={
                       <>
-                        {T('Our work,', 'Hasil kerja kami,')} <Serif gradient>{T('by category.', 'ikut kategori.')}</Serif>
+                        {T("This isn't stock footage.", 'Ini bukan stock footage.')}{' '}
+                        <Serif gradient>{T("It's all our own work.", 'Semua hasil kerja kami sendiri.')}</Serif>
                       </>
                     }
                     intro={T('Pick a category and tap a video to watch.', 'Pilih kategori, tekan video untuk tengok.')}
@@ -170,34 +134,6 @@ export default function UGCLandingPage() {
                 </div>
               </section>
             )}
-
-            {/* ── Proof (light; hidden until UGC_TESTIMONIALS has entries) ────────── */}
-            {hasProof && (
-              <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
-                <div className="container-custom">
-                  <SectionHeading
-                    light
-                    eyebrow={T('Real results', 'Bukti sebenar')}
-                    title={
-                      <>
-                        {T('Messages from our clients,', 'Mesej daripada client kami,')}{' '}
-                        <Serif gradient="onLight">{T('straight from WhatsApp.', 'terus dari WhatsApp.')}</Serif>
-                      </>
-                    }
-                  />
-                  <ClientProof />
-                </div>
-              </section>
-            )}
-
-            {/* ── Team ─────────────────────────────────────────────────────────── */}
-            <section className={`${hasProof ? `${SHEET} ${DARK_SHEET}` : 'relative border-t border-white/[0.06]'} overflow-hidden py-20 sm:py-28`}>
-              <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.15} />
-              <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.15} />
-              <div className="container-custom relative">
-                <TeamShowcase />
-              </div>
-            </section>
 
             <WordBand
               words={
@@ -241,39 +177,108 @@ export default function UGCLandingPage() {
                 <Reveal className="mx-auto mt-5 max-w-xl lg:mt-6 lg:max-w-6xl">
                   <CustomPackageStrip />
                 </Reveal>
-                <Reveal className="mx-auto mt-10 max-w-4xl">
-                  <TalentGuaranteeCard />
-                </Reveal>
-                <OfferAssurances />
                 <PriceExclusions />
               </div>
             </section>
 
-            {/* ── How it works (light) ─────────────────────────────────────────── */}
+            {/* ── What's included (light) ──────────────────────────────────────── */}
             <section className={`${SHEET} bg-[#f4f4f7] py-20 text-slate-950 sm:py-28`}>
-              <div className="container-custom grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-                <Reveal className="lg:sticky lg:top-32 lg:self-start">
-                  <Eyebrow light>{T('How it works', 'Cara ia berfungsi')}</Eyebrow>
-                  <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
-                    {T('From WhatsApp to finished videos,', 'Dari WhatsApp ke video siap,')}{' '}
-                    <Serif gradient="onLight">{T('in 4 steps.', 'dalam 4 langkah.')}</Serif>
-                  </h2>
-                  <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
-                    {T(
-                      'No briefs to write, no forms. Message us, approve the creator, send your product. We do the rest.',
-                      'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk. Selebihnya kami buat.',
-                    )}
-                  </p>
-                  <EnquireButton placement="process" className="mt-8" />
-                </Reveal>
-                <ProcessTimeline steps={steps} />
+              <div className="container-custom">
+                <SectionHeading
+                  light
+                  eyebrow={T("What's included", 'Apa yang termasuk')}
+                  title={
+                    <>
+                      {T('Everything you need,', 'Semua yang anda perlu,')}{' '}
+                      <Serif gradient="onLight" className="sm:block">{T('in every package.', 'dalam setiap pakej.')}</Serif>
+                    </>
+                  }
+                  intro={T(
+                    'The whole production, from the first script to the final edit.',
+                    'Keseluruhan produksi, dari skrip pertama sampai edit terakhir.',
+                  )}
+                />
+                <WhatsIncluded />
+              </div>
+            </section>
+
+            {/* ── Why BrandKraf ────────────────────────────────────────────────── */}
+            <section className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-28`}>
+              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_20%,transparent_75%)]`} />
+              <Glow className="-left-40 bottom-40" w={544} rgb={GLOW.teal} alpha={0.15} />
+              <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.15} />
+              <div className="container-custom relative">
+                <SectionHeading
+                  eyebrow={T('Why BrandKraf', 'Kenapa BrandKraf')}
+                  title={
+                    <>
+                      {T('Struggling to post content every week?', 'Susah nak keluarkan content setiap minggu?')}{' '}
+                      <Serif gradient>{T('Let us make it.', 'Biar kami yang buat.')}</Serif>
+                    </>
+                  }
+                />
+                <WhyBento />
+                <div className="mt-20 border-t border-white/[0.06] pt-20 sm:mt-28 sm:pt-28">
+                  <TeamShowcase />
+                </div>
+              </div>
+            </section>
+
+            {/* ── Client reviews (light) ───────────────────────────────────────── */}
+            <section className={`${SHEET} bg-[#f4f4f7] pb-16 pt-20 text-slate-950 sm:pb-20 sm:pt-28`}>
+              <div className="container-custom">
+                <SectionHeading
+                  light
+                  eyebrow={T('Client reviews', 'Ulasan client')}
+                  title={
+                    <>
+                      {T('What our', 'Apa kata')} <Serif gradient="onLight">{T('clients say.', 'client kami.')}</Serif>
+                    </>
+                  }
+                  intro={T('Real messages and reviews from BrandKraf clients.', 'Mesej dan ulasan sebenar daripada client BrandKraf.')}
+                />
+                {/* Real reviews only (src/data/clientReviews.js): those about video work, and
+                    the general ones. */}
+                <ClientReviews names={['En Razi Bakar', 'Datin Chiew', 'Roket Haus', 'Pn. Adiba']} className="mx-auto max-w-5xl" />
+              </div>
+            </section>
+
+            {/* ── How it works (light, under the reviews) ──────────────────────── */}
+            <section className="relative bg-[#f4f4f7] pb-24 text-slate-950 sm:pb-32">
+              <div className="container-custom">
+                <div className="grid gap-14 border-t border-slate-900/10 pt-20 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                  <Reveal className="lg:sticky lg:top-32 lg:self-start">
+                    <Eyebrow light>{T('How it works', 'Cara ia berfungsi')}</Eyebrow>
+                    <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
+                      {T('From WhatsApp to finished videos,', 'Dari WhatsApp ke video siap,')}{' '}
+                      <Serif gradient="onLight">{T('in 4 steps.', 'dalam 4 langkah.')}</Serif>
+                    </h2>
+                    <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
+                      {T(
+                        'No briefs to write, no forms. Message us, approve the creator, send your product. We do the rest.',
+                        'Takde brief panjang, takde borang. Mesej kami, approve creator, hantar produk. Selebihnya kami buat.',
+                      )}
+                    </p>
+                    <EnquireButton placement="process" className="mt-8" />
+                  </Reveal>
+                  <ProcessTimeline steps={steps} />
+                </div>
+              </div>
+            </section>
+
+            {/* ── Talent approval promise ──────────────────────────────────────── */}
+            <section className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-28`}>
+              <Glow className="-right-40 top-10" w={544} rgb={GLOW.purple} alpha={0.14} />
+              <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_60%_at_30%_50%,#000_20%,transparent_75%)]`} />
+              <div className="container-custom relative mx-auto max-w-6xl">
+                <TalentPromise />
               </div>
             </section>
 
             {/* ── FAQ (light) ──────────────────────────────────────────────────── */}
-            <section id="faq" className="relative scroll-mt-24 bg-[#f4f4f7] pb-24 text-slate-950 sm:pb-32">
+            <section id="faq" className={`${SHEET} scroll-mt-24 bg-[#f4f4f7] pb-24 pt-20 text-slate-950 sm:pb-32 sm:pt-28`}>
               <div className="container-custom">
-                <div className="grid gap-12 border-t border-slate-900/10 pt-20 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
                   <Reveal className="lg:sticky lg:top-32 lg:self-start">
                     <Eyebrow light>FAQ</Eyebrow>
                     <h2 className="mt-6 text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.4rem]">
