@@ -39,11 +39,10 @@ export const GOOGLE_ADS_ID = '';
 export const GOOGLE_ADS_WHATSAPP_LABEL = '';
 // GA4 itself loads site-wide from index.html.
 export const GA4_ID = 'G-PYXG7BHCNC';
-// The bk-signal Supabase Edge Function (supabase/functions/bk-signal/index.ts). Leave ''
-// until it is deployed: until then no server events go out and WhatsApp messages carry
-// no reference. Once deployed:
-//   'https://xweoognqlpvafyxhzvgz.supabase.co/functions/v1/bk-signal'
-export const SIGNAL_URL = '';
+// The bk-signal Supabase Edge Function (supabase/functions/bk-signal/index.ts), deployed
+// on 2026-12-09 with Verify JWT off. Set to '' to stop all server events and WhatsApp
+// message references at once.
+export const SIGNAL_URL = 'https://xweoognqlpvafyxhzvgz.supabase.co/functions/v1/bk-signal';
 
 const DAY = 86400000;
 const SOURCE_KEY = 'bk_ad_source';
