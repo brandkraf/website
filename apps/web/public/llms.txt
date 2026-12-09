@@ -1,13 +1,13 @@
 # BrandKraf — Digital Marketing Agency in Malaysia
 
-> BrandKraf is a Kuala Lumpur-based digital marketing agency that helps Malaysian businesses grow with user-generated content (UGC), TikTok marketing, Meta and Google ads, social media management, KOC/influencer campaigns, and AI-driven automation.
+> BrandKraf is a Kuala Lumpur-based digital marketing agency that helps Malaysian businesses grow with video content, TikTok marketing, Meta and Google ads, social media management, KOC/influencer campaigns, and AI-driven automation.
 
 BrandKraf is an SSM-registered, full-service agency based in Cheras, Kuala Lumpur, serving SMEs and brands across Malaysia and Southeast Asia — with strategy, content, advertising, and automation under one roof. Contact: admin@brandkraf.com, +60 3-9134 3603.
 
 ## Services
 - [Social Media Management](https://www.brandkraf.com/portfolio/social-media-management): Full-service social media content, posting, and growth across Instagram, TikTok, Facebook, and more.
 - [Paid Advertising](https://www.brandkraf.com/portfolio/paid-advertising): Profitable Meta, Google, and marketplace (Shopee/Lazada) ad campaigns managed end-to-end.
-- [UGC Content Creation](https://www.brandkraf.com/portfolio/ugc-content-creation): Authentic, ad-ready user-generated content across every industry.
+- [Video Content Creation](https://www.brandkraf.com/portfolio/ugc-content-creation): Talking head, product videos, testimonials, skits and more, ready for social media and ads, across every industry.
 - [TikTok Live Selling](https://www.brandkraf.com/portfolio/tiktok-live-service): TikTok live commerce and selling for Malaysian brands.
 - [KOC / Influencer Marketing](https://www.brandkraf.com/portfolio/koc-kol-service): KOC and influencer campaigns that drive measurable sales, not vanity reach.
 - [AI-Driven Marketing](https://www.brandkraf.com/portfolio/ai-driven-marketing): AI-powered marketing strategy, content, and automation.
@@ -31,9 +31,22 @@ BrandKraf is an SSM-registered, full-service agency based in Cheras, Kuala Lumpu
 - [SEO & Local Marketing](https://www.brandkraf.com/guides/seo): Be the brand customers find first.
 - [AI Marketing & Automation](https://www.brandkraf.com/guides/ai-marketing): Do more with a smaller team.
 - [Digital Marketing Basics & Growth](https://www.brandkraf.com/guides/digital-marketing-basics): The foundations every Malaysian business needs.
+- [Content Creation](https://www.brandkraf.com/guides/content-creation): Create content that gets seen, saved, and shared.
+- [Growing on Social Media](https://www.brandkraf.com/guides/social-media-growth): Turn a small account into a growing, engaged audience.
+- [E-commerce Marketing](https://www.brandkraf.com/guides/ecommerce-marketing): Turn your online store into a selling machine.
+- [Email & Marketing Automation](https://www.brandkraf.com/guides/email-automation): Marketing that works while you sleep.
+- [Video Marketing](https://www.brandkraf.com/guides/video-marketing): The format that earns attention and trust.
+- [Marketing Analytics](https://www.brandkraf.com/guides/marketing-analytics): Stop guessing. Start measuring.
 
 ## Locations
 - [Digital Marketing Agency in Kuala Lumpur](https://www.brandkraf.com/digital-marketing-agency/kuala-lumpur): Digital marketing services for businesses in Kuala Lumpur, Federal Territory.
+- [Digital Marketing Agency in Cheras](https://www.brandkraf.com/digital-marketing-agency/cheras): Digital marketing services for businesses in Cheras, Kuala Lumpur.
+- [Digital Marketing Agency in Bandar Tun Razak](https://www.brandkraf.com/digital-marketing-agency/bandar-tun-razak): Digital marketing services for businesses in Bandar Tun Razak, Kuala Lumpur.
+- [Digital Marketing Agency in Ampang](https://www.brandkraf.com/digital-marketing-agency/ampang): Digital marketing services for businesses in Ampang, Kuala Lumpur / Selangor.
+- [Digital Marketing Agency in Damansara](https://www.brandkraf.com/digital-marketing-agency/damansara): Digital marketing services for businesses in Damansara, Kuala Lumpur / Selangor.
+- [Digital Marketing Agency in Puchong](https://www.brandkraf.com/digital-marketing-agency/puchong): Digital marketing services for businesses in Puchong, Selangor.
+- [Digital Marketing Agency in Kajang](https://www.brandkraf.com/digital-marketing-agency/kajang): Digital marketing services for businesses in Kajang, Selangor.
+- [Digital Marketing Agency in Seri Kembangan](https://www.brandkraf.com/digital-marketing-agency/seri-kembangan): Digital marketing services for businesses in Seri Kembangan, Selangor.
 - [Digital Marketing Agency in Petaling Jaya](https://www.brandkraf.com/digital-marketing-agency/petaling-jaya): Digital marketing services for businesses in Petaling Jaya, Selangor.
 - [Digital Marketing Agency in Shah Alam](https://www.brandkraf.com/digital-marketing-agency/shah-alam): Digital marketing services for businesses in Shah Alam, Selangor.
 - [Digital Marketing Agency in Subang Jaya](https://www.brandkraf.com/digital-marketing-agency/subang-jaya): Digital marketing services for businesses in Subang Jaya, Selangor.
