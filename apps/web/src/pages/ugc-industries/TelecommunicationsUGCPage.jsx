@@ -36,8 +36,8 @@ export default function TelecommunicationsUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Telecommunications UGC | BrandKraf</title>
-        <meta name="description" content="Prove your reliability. Telecommunications relies heavily on trust; UGC provides visual proof of coverage, speed, and superior customer service." />
+        <title>Telecommunications Video Content | BrandKraf</title>
+        <meta name="description" content="Prove your reliability. Telecommunications relies heavily on trust; video content provides visual proof of coverage, speed, and superior customer service." />
       </Helmet>
 
       <Header />
@@ -66,7 +66,7 @@ export default function TelecommunicationsUGCPage() {
                 </span>
                 <h1 className="mb-6">Prove Your Reliability</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Telecommunications relies heavily on trust. UGC provides visual proof of coverage, speed, and superior customer service that traditional ads can't match.
+                  Telecommunications relies heavily on trust. Video content provides visual proof of coverage, speed, and superior customer service that traditional ads can't match.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -85,7 +85,7 @@ export default function TelecommunicationsUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Telecom?</h2>
+              <h2>Why Video Content for Telecom?</h2>
               <p className="text-muted-foreground mt-4">Build trust and accelerate adoption with authentic user experiences.</p>
             </div>
             
@@ -113,7 +113,7 @@ export default function TelecommunicationsUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="telecommunications" />
@@ -170,7 +170,7 @@ export default function TelecommunicationsUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: NextGen Mobile</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Real speed-test UGC completely shifted the narrative around our rural coverage."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Real speed-test videos completely shifted the narrative around our rural coverage."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">28%</div>

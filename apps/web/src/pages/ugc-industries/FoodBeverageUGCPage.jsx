@@ -25,8 +25,8 @@ export default function FoodBeverageUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Food & Beverage UGC | BrandKraf</title>
-        <meta name="description" content="Food is inherently visual. UGC drives food sales by showcasing authentic reactions, appetite appeal, and powerful social proof that polished studio shoots cannot replicate." />
+        <title>Food & Beverage Video Content | BrandKraf</title>
+        <meta name="description" content="Food is inherently visual. Video content drives food sales by showcasing authentic reactions, appetite appeal, and powerful social proof that polished studio shoots cannot replicate." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function FoodBeverageUGCPage() {
                 </span>
                 <h1 className="mb-6">Crave-Worthy Authenticity</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Food is inherently visual. UGC drives food sales by showcasing authentic reactions, appetite appeal, and powerful social proof that polished studio shoots simply cannot replicate.
+                  Food is inherently visual. Video content drives food sales by showcasing authentic reactions, appetite appeal, and powerful social proof that polished studio shoots simply cannot replicate.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function FoodBeverageUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Food & Beverage?</h2>
+              <h2>Why Video Content for Food & Beverage?</h2>
               <p className="text-muted-foreground mt-4">People eat with their eyes first. Seeing real customers enjoy your product is the ultimate trust signal.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function FoodBeverageUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - 34 Videos Grid */}
+        {/* Featured Video Content Section - 34 Videos Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="food & beverage" />
@@ -159,7 +159,7 @@ export default function FoodBeverageUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: Organic Snack Co</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"UGC lowered our CPA by 40% while doubling our reach across social platforms."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Video content lowered our CPA by 40% while doubling our reach across social platforms."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">-40%</div>
@@ -184,7 +184,7 @@ export default function FoodBeverageUGCPage() {
             </div>
             <div className="space-y-6">
               <div className="bg-card p-6 rounded-2xl border border-border">
-                <h4 className="font-semibold mb-2">How do you ensure food looks appetizing in UGC?</h4>
+                <h4 className="font-semibold mb-2">How do you ensure food looks appetizing on camera?</h4>
                 <p className="text-muted-foreground">We provide creators with specific lighting guidelines and styling briefs while maintaining the raw, authentic feel that performs best.</p>
               </div>
               <div className="bg-card p-6 rounded-2xl border border-border">

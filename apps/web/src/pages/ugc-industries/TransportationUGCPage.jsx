@@ -29,15 +29,15 @@ const CONTENT_TYPES = [
 
 const FAQS = [
   { q: "Can we shoot inside warehouses?", a: "Yes, we adhere to all safety and confidentiality guidelines while capturing operational footage." },
-  { q: "Is this content suited for LinkedIn?", a: "Absolutely, logistics UGC performs exceptionally well for B2B audiences on LinkedIn." }
+  { q: "Is this content suited for LinkedIn?", a: "Absolutely, logistics video content performs exceptionally well for B2B audiences on LinkedIn." }
 ];
 
 export default function TransportationUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Transportation & Logistics UGC | BrandKraf</title>
-        <meta name="description" content="Showcase the reliable engine that keeps businesses moving. UGC humanizes logistics, highlights operational efficiency, and builds immense B2B trust." />
+        <title>Transportation & Logistics Video Content | BrandKraf</title>
+        <meta name="description" content="Showcase the reliable engine that keeps businesses moving. Video content humanizes logistics, highlights operational efficiency, and builds immense B2B trust." />
       </Helmet>
 
       <Header />
@@ -66,7 +66,7 @@ export default function TransportationUGCPage() {
                 </span>
                 <h1 className="mb-6">Showcase the Reliable Engine</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Showcase the reliable engine that keeps businesses moving. UGC humanizes logistics, highlights operational efficiency, and builds immense B2B trust.
+                  Showcase the reliable engine that keeps businesses moving. Video content humanizes logistics, highlights operational efficiency, and builds immense B2B trust.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -85,7 +85,7 @@ export default function TransportationUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Logistics?</h2>
+              <h2>Why Video Content for Logistics?</h2>
               <p className="text-muted-foreground mt-4">Build trust and accelerate adoption with authentic operational experiences.</p>
             </div>
             
@@ -113,7 +113,7 @@ export default function TransportationUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="transportation" />

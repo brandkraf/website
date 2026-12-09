@@ -1,5 +1,5 @@
 import { adsCaseStudies, adsTotals } from './adsCaseStudies.js';
-import { UGC_PACKAGES, formatNumber, formatRM, perVideoPrice } from './ugcPackages.js';
+import { PACKAGE_RANGE, UGC_PACKAGES, formatNumber, formatRM, perVideoPrice, shortName } from './ugcPackages.js';
 import { CASE_NOTES } from './salesKit.js';
 
 // The presenter's script, one entry per slide of the sales kit (SLIDES in salesKit.js),
@@ -8,7 +8,14 @@ import { CASE_NOTES } from './salesKit.js';
 // answers become the reasons to buy), and one tip. Numbers come from the data the
 // slides use, so the script can never disagree with the screen.
 
-const [STARTER, GROWTH] = UGC_PACKAGES;
+// "Lite: 15 video, RM 1,799, lebih kurang RM120 sevideo. Growth: ..." for the packages slide.
+const packageLines = (ms) =>
+  UGC_PACKAGES.map((p) =>
+    ms
+      ? `${shortName(p)}: ${p.videos} video, ${formatRM(p.price)}, lebih kurang RM${perVideoPrice(p)} sevideo${p.popular ? ' (pilihan terbaik)' : ''}.`
+      : `${shortName(p)}: ${p.videos} videos, ${formatRM(p.price)}, about RM${perVideoPrice(p)} per video${p.popular ? ' (our best choice)' : ''}.`,
+  ).join(' ');
+const { maxVideos, minRevisions, maxRevisions } = PACKAGE_RANGE;
 const results = formatNumber(adsTotals.results);
 const spend = formatRM(Math.round(adsTotals.spend));
 const perLead = (adsTotals.spend / adsTotals.results).toFixed(2);
@@ -75,12 +82,18 @@ export const SALES_NOTES = {
   },
   portfolio: {
     say: {
-      ms: ['Ni hasil kerja kami. Saya mulakan dengan kategori yang paling dekat dengan brand anda.'],
-      en: ["This is our work. I'll start with the category closest to your brand."],
+      ms: [
+        'Ni hasil kerja kami. Saya mulakan dengan kategori yang paling dekat dengan brand anda.',
+        'Kami buat macam-macam content, bukan talking head je: video produk, testimoni, skit, trend dan behind the scene.',
+      ],
+      en: [
+        "This is our work. I'll start with the category closest to your brand.",
+        'We make all kinds of content, not only talking head: product videos, testimonials, skits, trends and behind the scenes.',
+      ],
     },
     ask: {
-      ms: ['Yang mana paling rasa macam brand anda?', 'Video macam ni, anda nak berapa banyak sebulan?'],
-      en: ['Which of these feels most like your brand?', 'Videos like these: how many a month would you want?'],
+      ms: ['Yang mana paling rasa macam brand anda?', 'Video macam ni, anda perlukan berapa banyak?'],
+      en: ['Which of these feels most like your brand?', 'Videos like these: how many would you need?'],
     },
     tip: {
       ms: 'Mainkan 1 atau 2 video dengan bunyi, maksimum 30 saat setiap satu. Jangan terangkan: biar video bercakap. Client sebut pesaing? Tunjuk kategori yang sama.',
@@ -160,8 +173,8 @@ export const SALES_NOTES = {
   },
   services: {
     say: {
-      ms: ['Satu team untuk semua: content, iklan, website, branding. Kebanyakan brand mula dengan video UGC, sebab itu yang paling cepat nampak hasil.'],
-      en: ['One team for everything: content, ads, websites, branding. Most brands start with UGC videos, because that shows results fastest.'],
+      ms: ['Satu team untuk semua: content, iklan, website, branding. Kebanyakan brand mula dengan video content, sebab itu yang paling cepat nampak hasil.'],
+      en: ['One team for everything: content, ads, websites, branding. Most brands start with video content, because that shows results fastest.'],
     },
     ask: {
       ms: ['Selain video, ada yang anda nak settle sekali? Website, branding, iklan?'],
@@ -175,13 +188,13 @@ export const SALES_NOTES = {
   packages: {
     say: {
       ms: [
-        `Dua pakej bulanan. Starter: ${STARTER.videos} video, ${formatRM(STARTER.price)} sebulan, lebih kurang RM${perVideoPrice(STARTER)} sevideo. Growth: ${GROWTH.videos} video, ${formatRM(GROWTH.price)} sebulan, lebih kurang RM${perVideoPrice(GROWTH)} sevideo. Hak guna termasuk: boleh terus run ads.`,
-        'Dah run ads aktif atau banyak produk: Growth. Baru nak test: Starter. Lebih 120 video atau ramai creator: Custom.',
+        `${UGC_PACKAGES.length} pakej, sekali bayar, bukan bulanan. ${packageLines(true)} Hak guna termasuk: boleh post dan terus run ads.`,
+        `Baru nak cuba: Lite. Nak page dan ads sentiasa ada video baru: Growth. Kerap post atau test banyak ads: Scale. Lebih ${maxVideos} video atau ramai creator: Custom.`,
         'Talent anda approve dulu sebelum shoot. Rasa tak sesuai, kami cadangkan yang lain, tanpa caj tambahan.',
       ],
       en: [
-        `Two monthly packages. Starter: ${STARTER.videos} videos, ${formatRM(STARTER.price)} a month, about RM${perVideoPrice(STARTER)} per video. Growth: ${GROWTH.videos} videos, ${formatRM(GROWTH.price)} a month, about RM${perVideoPrice(GROWTH)} per video. Usage rights included: you can run them as ads straight away.`,
-        'Already running ads or many products: Growth. Testing the waters: Starter. More than 120 videos or several creators: Custom.',
+        `${UGC_PACKAGES.length} packages, one-off, not monthly. ${packageLines(false)} Usage rights included: post them and run them as ads straight away.`,
+        `Trying it out: Lite. Want fresh videos for your page and ads: Growth. Posting often or testing lots of ads: Scale. More than ${maxVideos} videos or several creators: Custom.`,
         'You approve the talent before we film. Not the right fit? We propose others, at no extra cost.',
       ],
     },
@@ -244,8 +257,8 @@ export const SALES_NOTES = {
       en: ['Any events or product launches in the next 6 months that need filming?', 'Where do your product photos come from today?'],
     },
     tip: {
-      ms: 'Main teaser tu dengan bunyi. Dron dan video korporat selalunya jadi projek tambahan di luar pakej UGC.',
-      en: 'Play the teaser with sound. Drone and corporate videos are usually an add-on project outside the UGC packages.',
+      ms: 'Main teaser tu dengan bunyi. Dron dan video korporat selalunya jadi projek tambahan di luar pakej content.',
+      en: 'Play the teaser with sound. Drone and corporate videos are usually an add-on project outside the content packages.',
     },
   },
   events: {
@@ -344,8 +357,8 @@ export const SALES_NOTES = {
   },
   faq: {
     say: {
-      ms: ['Soalan yang selalu ditanya. Yang penting: harga dikira sebulan; kos produk dan transport tak termasuk; revision 1 hingga 2 kali; hak guna termasuk, boleh untuk ads.'],
-      en: ['The questions we get most. The key ones: prices are monthly; product cost and transport are not included; 1 to 2 revision rounds; usage rights included, ads too.'],
+      ms: [`Soalan yang selalu ditanya. Yang penting: harga sekali bayar, bukan bulanan; kos produk dan transport tak termasuk; revision ${minRevisions} hingga ${maxRevisions} kali; hak guna termasuk, boleh untuk ads.`],
+      en: [`The questions we get most. The key ones: prices are one-off, not monthly; product cost and transport are not included; ${minRevisions} to ${maxRevisions} revision rounds; usage rights included, ads too.`],
     },
     ask: { ms: [], en: [] },
     tip: {

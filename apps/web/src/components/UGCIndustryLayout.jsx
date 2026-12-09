@@ -65,8 +65,8 @@ export default function UGCIndustryLayout({
   return (
     <>
       <Helmet defer={false}>
-        <title>UGC Content for {title} - BrandKraf</title>
-        <meta name="description" content={`Discover how user-generated content transforms the ${title} industry.`} />
+        <title>Video Content for {title} - BrandKraf</title>
+        <meta name="description" content={`Discover how video content transforms the ${title} industry.`} />
       </Helmet>
       
       <Header />
@@ -77,13 +77,13 @@ export default function UGCIndustryLayout({
           <nav className="flex items-center text-sm font-medium text-muted-foreground mb-8">
             <Link to="/portfolio" className="hover:text-primary transition-colors">Portfolio</Link>
             <ChevronRight className="w-4 h-4 mx-2" />
-            <Link to="/portfolio/ugc-content-creation" className="hover:text-primary transition-colors">UGC Content</Link>
+            <Link to="/portfolio/ugc-content-creation" className="hover:text-primary transition-colors">Video Content</Link>
             <ChevronRight className="w-4 h-4 mx-2" />
             <span className="text-foreground">{title}</span>
           </nav>
 
           <div className="relative rounded-3xl overflow-hidden bg-black aspect-[21/9] md:aspect-[21/8] lg:aspect-[24/7] mb-16">
-            <img src={heroImage} alt={`${title} UGC`} className="absolute inset-0 w-full h-full object-cover opacity-50" />
+            <img src={heroImage} alt={`${title} video content`} className="absolute inset-0 w-full h-full object-cover opacity-50" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent flex items-center">
               <div className="px-8 md:px-16 max-w-3xl">
                 <motion.h1 
@@ -91,7 +91,7 @@ export default function UGCIndustryLayout({
                   animate={{ opacity: 1, y: 0 }}
                   className="text-white mb-6"
                 >
-                  UGC Content Creation for {title}
+                  Video Content Creation for {title}
                 </motion.h1>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -113,7 +113,7 @@ export default function UGCIndustryLayout({
             <div className="container-custom">
               <div className="text-center mb-10 max-w-2xl mx-auto">
                 <h2 className="text-3xl font-bold mb-4">Featured {title} Content</h2>
-                <p className="text-muted-foreground">Authentic, engaging user-generated videos tailored specifically for your industry audience.</p>
+                <p className="text-muted-foreground">Authentic, engaging videos tailored specifically for your industry audience.</p>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
                 {publishedVideos.map((video) => {

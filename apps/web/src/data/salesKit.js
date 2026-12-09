@@ -33,10 +33,10 @@ export const SERVICES = [
     id: 'ugc',
     icon: 'video',
     href: '/portfolio/ugc-content-creation',
-    title: { en: 'UGC & video content', ms: 'Video UGC & content' },
+    title: { en: 'Video content', ms: 'Video content' },
     desc: {
-      en: 'TikTok and Reels videos with real creators. Scripts, filming and editing are done for you.',
-      ms: 'Video TikTok & Reels dengan creator sebenar. Skrip, shooting dan editing kami siapkan.',
+      en: 'TikTok and Reels videos: talking head, product videos, skits and more. Scripts, filming and editing are done for you.',
+      ms: 'Video TikTok & Reels: talking head, video produk, skit dan macam-macam lagi. Skrip, shooting dan editing kami siapkan.',
     },
   },
   {
@@ -547,7 +547,7 @@ export const SLIDES = [
   { id: 'podcast', en: 'Podcast production', ms: 'Produksi podcast' },
   { id: 'jingle', en: 'Jingles & voice-over', ms: 'Jingle & voice-over' },
   { id: 'web', en: 'Website development', ms: 'Pembangunan website' },
-  { id: 'packages', en: 'UGC packages', ms: 'Pakej UGC' },
+  { id: 'packages', en: 'Content packages', ms: 'Pakej content' },
   { id: 'process', en: 'How it works', ms: 'Cara ia berfungsi' },
   { id: 'faq', en: 'FAQ', ms: 'Soalan lazim' },
   { id: 'more-work', en: 'More of our work', ms: 'Lagi hasil kerja kami' },

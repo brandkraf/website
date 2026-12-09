@@ -25,8 +25,8 @@ export default function RealEstateUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Real Estate & Property UGC | BrandKraf</title>
-        <meta name="description" content="Sell the lifestyle, not just the walls. UGC virtual tours, neighborhood guides, and authentic property showcases drastically reduce time-on-market." />
+        <title>Real Estate & Property Video Content | BrandKraf</title>
+        <meta name="description" content="Sell the lifestyle, not just the walls. Video tours, neighborhood guides, and authentic property showcases drastically reduce time-on-market." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function RealEstateUGCPage() {
                 </span>
                 <h1 className="mb-6">Sell the Lifestyle, Not Just the Walls</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  UGC virtual tours, neighborhood guides, and authentic property showcases drastically reduce time-on-market.
+                  Video tours, neighborhood guides, and authentic property showcases drastically reduce time-on-market.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function RealEstateUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Real Estate?</h2>
+              <h2>Why Video Content for Real Estate?</h2>
               <p className="text-muted-foreground mt-4">Transform static listings into immersive, engaging experiences that drive qualified leads.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function RealEstateUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="real estate" />

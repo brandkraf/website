@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button.jsx';
 
 const BENEFITS = [
   { title: "Process Transparency", desc: "Build confidence by showing exactly how products are made.", icon: Factory },
-  { title: "Technical Demos", desc: "Explain complex machinery through simple, user-generated formats.", icon: Wrench },
+  { title: "Technical Demos", desc: "Explain complex machinery through simple, relatable video formats.", icon: Wrench },
   { title: "Recruitment Edge", desc: "Attract top talent by showcasing a vibrant, safe workplace culture.", icon: Users },
   { title: "Supply Chain Visibility", desc: "Highlight your robust logistics and quality control.", icon: Truck }
 ];
@@ -25,8 +25,8 @@ export default function ManufacturingUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Manufacturing & Industrial UGC | BrandKraf</title>
-        <meta name="description" content="Lift the veil on your manufacturing processes. UGC allows industrial companies to showcase production quality, highlight innovation, and humanize massive operational footprints." />
+        <title>Manufacturing & Industrial Video Content | BrandKraf</title>
+        <meta name="description" content="Lift the veil on your manufacturing processes. Video content allows industrial companies to showcase production quality, highlight innovation, and humanize massive operational footprints." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function ManufacturingUGCPage() {
                 </span>
                 <h1 className="mb-6">Showcase Production Quality</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Lift the veil on your manufacturing processes. UGC allows industrial companies to showcase production quality, highlight innovation, and humanize massive operational footprints.
+                  Lift the veil on your manufacturing processes. Video content allows industrial companies to showcase production quality, highlight innovation, and humanize massive operational footprints.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function ManufacturingUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Manufacturing?</h2>
+              <h2>Why Video Content for Manufacturing?</h2>
               <p className="text-muted-foreground mt-4">Transform complex industrial processes into engaging, relatable content that builds trust and attracts talent.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function ManufacturingUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - 15 Videos Grid */}
+        {/* Featured Video Content Section - 15 Videos Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="manufacturing" />

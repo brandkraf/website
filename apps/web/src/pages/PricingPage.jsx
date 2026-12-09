@@ -28,7 +28,7 @@ function PricingPage() {
       features: [
         'Social media management (3 platforms)',
         '20 posts per month',
-        '4 UGC videos per month',
+        '4 content videos per month',
         'Meta & TikTok ads management',
         'Ad spend up to RM 5,000',
         'Weekly performance reports',
@@ -65,9 +65,9 @@ function PricingPage() {
       ]
     },
     {
-      category: 'UGC Content Creation',
+      category: 'Video Content Creation',
       items: [
-        'Professional UGC videos',
+        'Professional content videos',
         'Product photography',
         'Testimonial content',
         'Behind-the-scenes content',
@@ -112,7 +112,7 @@ function PricingPage() {
         <title>Pricing - BrandKraf Marketing Packages</title>
         <meta
           name="description"
-          content="Transparent pricing for social media management, UGC content, paid ads, and full-service marketing. Packages starting from RM 2,500/month."
+          content="Transparent pricing for social media management, video content, paid ads, and full-service marketing. Packages starting from RM 2,500/month."
         />
       </Helmet>
 

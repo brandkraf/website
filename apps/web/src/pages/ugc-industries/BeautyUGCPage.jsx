@@ -25,7 +25,7 @@ export default function BeautyUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Beauty & Personal Care UGC | BrandKraf</title>
+        <title>Beauty & Personal Care Video Content | BrandKraf</title>
         <meta name="description" content="The beauty industry lives on social media. Raw tutorials, honest reviews, and stunning transformations created by real users are the absolute gold standard for driving sales." />
       </Helmet>
 
@@ -53,7 +53,7 @@ export default function BeautyUGCPage() {
                 <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
                   Beauty & Personal Care
                 </span>
-                <h1 className="mb-6">Drive Sales with Authentic Beauty UGC</h1>
+                <h1 className="mb-6">Drive Sales with Authentic Beauty Content</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                   The beauty industry lives on social media. Raw tutorials, honest reviews, and stunning transformations created by real users are the absolute gold standard for driving sales.
                 </p>
@@ -74,7 +74,7 @@ export default function BeautyUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Beauty?</h2>
+              <h2>Why Video Content for Beauty?</h2>
               <p className="text-muted-foreground mt-4">Authentic content bridges the gap between the product and the consumer, driving transparency and trust.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function BeautyUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section */}
+        {/* Featured Video Content Section */}
         <section className="py-24 bg-background">
           <div className="container-custom">
             <PortfolioTeaser industry="beauty" />

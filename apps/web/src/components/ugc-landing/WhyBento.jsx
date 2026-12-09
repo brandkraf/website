@@ -4,10 +4,10 @@ import { Check, Clock, FileText, Lightbulb, Repeat2, Wallet, X } from 'lucide-re
 import { cn } from '@/lib/utils';
 import AnimatedCounter from '@/components/AnimatedCounter.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
+import { PACKAGE_RANGE, POPULAR_PACKAGE, formatRM, shortName } from '@/data/ugcPackages.js';
 import { Reveal, SpotlightCard } from './primitives.jsx';
 
-const [STARTER, GROWTH] = UGC_PACKAGES;
+const GROWTH = POPULAR_PACKAGE;
 const CARD = 'h-full overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-7 sm:p-9';
 
 function CardIcon({ icon: Icon }) {
@@ -72,16 +72,23 @@ function ScriptDoc() {
   );
 }
 
-// "40 videos a month", drawn: forty clips that light up one after another.
-function FortyTiles({ count }) {
+// A package's videos, drawn: the clips light up one after another. Columns that divide
+// the count evenly (30 videos: 6 by 5), with the width matched so the tiles stay small.
+const TILE_LAYOUTS = [
+  { cols: 8, grid: 'grid-cols-8', width: 'max-w-[300px] sm:w-[280px]' },
+  { cols: 6, grid: 'grid-cols-6', width: 'max-w-[236px] sm:w-[226px]' },
+  { cols: 5, grid: 'grid-cols-5', width: 'max-w-[200px] sm:w-[192px]' },
+];
+
+function VideoTiles({ count, label }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
   const reduce = useReducedMotion();
-  const { lang } = useLanguage();
+  const layout = TILE_LAYOUTS.find((l) => count % l.cols === 0) || TILE_LAYOUTS[0];
   return (
     // Fixed width: in the card's auto-sized column a fluid width collapses to nothing.
-    <div ref={ref} className="relative mx-auto w-full max-w-[300px] sm:w-[280px]" aria-hidden="true">
-      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
+    <div ref={ref} className={cn('relative mx-auto w-full', layout.width)} aria-hidden="true">
+      <div className={cn('grid gap-1.5 sm:gap-2', layout.grid)}>
         {Array.from({ length: count }, (_, i) => (
           <span
             key={i}
@@ -100,9 +107,7 @@ function FortyTiles({ count }) {
           <div className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             <AnimatedCounter value={count} />
           </div>
-          <div className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
-            {lang === 'ms' ? 'video baru / bulan' : 'new videos / month'}
-          </div>
+          <div className="mt-0.5 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">{label}</div>
         </div>
       </div>
     </div>
@@ -124,7 +129,11 @@ export default function WhyBento() {
     [T('Talent / creator', 'Talent / creator'), T('Find and pay them yourself', 'Cari & bayar sendiri'), T('From our vetted roster', 'Dari senarai yang kami saring')],
     [T('Equipment & software', 'Peralatan & software'), T('Buy your own', 'Beli sendiri'), T('Included', 'Termasuk')],
     [T('Scripts & ideas', 'Skrip & idea'), T('Think them up yourself', 'Fikir sendiri'), T('Our team writes them', 'Team kami tulis')],
-    [T('Videos a month', 'Video sebulan'), T('Whatever staff can manage', 'Ikut kapasiti staff'), T(`${STARTER.videos}-${GROWTH.videos} videos`, `${STARTER.videos}-${GROWTH.videos} video`)],
+    [
+      T('How many videos', 'Berapa banyak video'),
+      T('Whatever staff can manage', 'Ikut kapasiti staff'),
+      T(`${PACKAGE_RANGE.minVideos}-${PACKAGE_RANGE.maxVideos} videos per package`, `${PACKAGE_RANGE.minVideos}-${PACKAGE_RANGE.maxVideos} video sepakej`),
+    ],
   ];
 
   return (
@@ -137,12 +146,15 @@ export default function WhyBento() {
               <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('Ads burning out fast?', 'Ads cepat ‘penat’?')}</h3>
               <p className="mt-3 max-w-md leading-relaxed text-white/60">
                 {T(
-                  `People tune out when they keep seeing the same video. With ${STARTER.videos} videos a month you always have fresh hooks and angles to test, and you keep the ones that convert.`,
-                  `Orang cepat bosan tengok video yang sama. Dengan ${STARTER.videos} video sebulan, anda sentiasa ada hook & angle baru untuk test, dan teruskan yang paling convert.`,
+                  `People tune out when they keep seeing the same video. With ${GROWTH.videos} videos in the ${GROWTH.name.en}, you always have fresh hooks and angles to post and test, and you keep the ones that convert.`,
+                  `Orang cepat bosan tengok video yang sama. Dengan ${GROWTH.videos} video dalam ${GROWTH.name.ms}, anda sentiasa ada hook & angle baru untuk post dan test, dan teruskan yang paling convert.`,
                 )}
               </p>
             </div>
-            <FortyTiles count={STARTER.videos} />
+            <VideoTiles
+              count={GROWTH.videos}
+              label={T(`videos · ${shortName(GROWTH)}`, `video · ${shortName(GROWTH)}`)}
+            />
           </div>
         </SpotlightCard>
       </Reveal>
@@ -194,8 +206,8 @@ export default function WhyBento() {
                 <h3 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">{T('In-house team too expensive?', 'Hire team in‑house mahal?')}</h3>
                 <p className="mt-3 max-w-md leading-relaxed text-white/60">
                   {T(
-                    `A whole production team in one monthly price, from ${formatRM(STARTER.price)}.`,
-                    `Satu team produksi lengkap dalam satu harga bulanan, dari ${formatRM(STARTER.price)}.`,
+                    `A whole production team in one package price, from ${formatRM(PACKAGE_RANGE.minPrice)}.`,
+                    `Satu team produksi lengkap dalam satu harga pakej, dari ${formatRM(PACKAGE_RANGE.minPrice)}.`,
                   )}
                 </p>
               </div>

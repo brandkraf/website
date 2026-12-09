@@ -25,8 +25,8 @@ export default function MediaUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Media & Entertainment UGC | BrandKraf</title>
-        <meta name="description" content="Generate massive hype. UGC is the ultimate tool for entertainment marketing, leveraging audience reactions and behind-the-scenes access to create viral momentum." />
+        <title>Media & Entertainment Video Content | BrandKraf</title>
+        <meta name="description" content="Generate massive hype. Video content is the ultimate tool for entertainment marketing, leveraging audience reactions and behind-the-scenes access to create viral momentum." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function MediaUGCPage() {
                 </span>
                 <h1 className="mb-6">Generate Massive Hype</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Generate massive hype. UGC is the ultimate tool for entertainment marketing, leveraging audience reactions and behind-the-scenes access to create viral momentum.
+                  Generate massive hype. Video content is the ultimate tool for entertainment marketing, leveraging audience reactions and behind-the-scenes access to create viral momentum.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function MediaUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Entertainment?</h2>
+              <h2>Why Video Content for Entertainment?</h2>
               <p className="text-muted-foreground mt-4">Transform passive viewers into active brand advocates and launch viral conversations.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function MediaUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="media" />
@@ -200,7 +200,7 @@ export default function MediaUGCPage() {
           <div className="container-custom max-w-3xl">
             <h2 className="mb-6 text-primary-foreground">Ready to Build Momentum?</h2>
             <p className="text-primary-foreground/80 text-lg mb-10">
-              Let's craft the perfect UGC strategy to elevate your next big release.
+              Let's craft the perfect content strategy to elevate your next big release.
             </p>
             <Button size="lg" variant="secondary" className="text-primary font-bold px-8 h-14 text-lg" asChild>
               <Link to="/contact">Start Your Campaign</Link>

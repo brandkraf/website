@@ -34,8 +34,8 @@ function PortfolioPage() {
     },
     {
       icon: Video,
-      title: T('UGC Content Creation', 'Penciptaan Kandungan UGC'),
-      description: T('Authentic user-generated content that drives engagement and conversions.', 'Kandungan jana pengguna autentik yang memacu penglibatan dan penukaran.'),
+      title: T('Video Content Creation', 'Penghasilan Video Content'),
+      description: T('Talking head, product videos and more that drive engagement and conversions.', 'Talking head, video produk dan pelbagai lagi yang memacu penglibatan dan penukaran.'),
       slug: 'ugc-content-creation'
     },
     {
@@ -95,8 +95,8 @@ function PortfolioPage() {
         <meta
           name="description"
           content={T(
-            "Explore BrandKraf's portfolio. Discover our expertise in UGC, TikTok campaigns, Paid Ads, Branding, and AI marketing.",
-            'Terokai portfolio BrandKraf. Temui kepakaran kami dalam UGC, kempen TikTok, Iklan Berbayar, Penjenamaan, dan pemasaran AI.',
+            "Explore BrandKraf's portfolio. Discover our expertise in video content, TikTok campaigns, Paid Ads, Branding, and AI marketing.",
+            'Terokai portfolio BrandKraf. Temui kepakaran kami dalam kandungan video, kempen TikTok, Iklan Berbayar, Penjenamaan, dan pemasaran AI.',
           )}
         />
       </Helmet>

@@ -24,8 +24,8 @@ function ProcessSection() {
       number: '02',
       title: T('Content', 'Kandungan'),
       description: T(
-        'Our team produces high-quality UGC content, ad creatives, and copy that resonates with your audience.',
-        'Pasukan kami menghasilkan kandungan UGC berkualiti tinggi, kreatif iklan, dan salinan yang beresonansi dengan penonton anda.',
+        'Our team produces high-quality video content, ad creatives, and copy that resonates with your audience.',
+        'Pasukan kami menghasilkan kandungan video berkualiti tinggi, kreatif iklan, dan salinan yang beresonansi dengan penonton anda.',
       )
     },
     {

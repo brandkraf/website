@@ -159,7 +159,7 @@ export default function TermsAndConditionsPage() {
 
                 <section id="about" className="scroll-mt-32">
                   <h2 className="text-2xl font-bold text-foreground mb-4">1. About BrandKraf Digital Marketing</h2>
-                  <p>BrandKraf Digital Marketing ("we", "us", "our") is a full-service digital marketing agency providing services including but not limited to Social Media Management, Paid Advertising, Website Development, Branding, UGC Content Creation, and AI-Driven Marketing.</p>
+                  <p>BrandKraf Digital Marketing ("we", "us", "our") is a full-service digital marketing agency providing services including but not limited to Social Media Management, Paid Advertising, Website Development, Branding, Video Content Creation, and AI-Driven Marketing.</p>
                 </section>
 
                 <section id="service-packages" className="scroll-mt-32">
@@ -215,7 +215,7 @@ export default function TermsAndConditionsPage() {
 
                 <section id="content-approval" className="scroll-mt-32">
                   <h2 className="text-2xl font-bold text-foreground mb-4">10. Content Approval and Usage</h2>
-                  <p>For social media and UGC services, content will be submitted for client approval before publishing. Once approved, BrandKraf is not liable for any errors or omissions. We reserve the right to use completed work in our portfolio and marketing materials unless a Non-Disclosure Agreement (NDA) is signed.</p>
+                  <p>For social media and video content services, content will be submitted for client approval before publishing. Once approved, BrandKraf is not liable for any errors or omissions. We reserve the right to use completed work in our portfolio and marketing materials unless a Non-Disclosure Agreement (NDA) is signed.</p>
                 </section>
 
                 <section id="intellectual-property" className="scroll-mt-32">

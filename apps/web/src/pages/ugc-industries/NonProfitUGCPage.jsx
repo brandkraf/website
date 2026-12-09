@@ -25,7 +25,7 @@ export default function NonProfitUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Non-Profit & Social Enterprises UGC | BrandKraf</title>
+        <title>Non-Profit & Social Enterprises Video Content | BrandKraf</title>
         <meta name="description" content="Stories inspire action. Authentic, on-the-ground content amplifies your mission, dramatically increasing donor engagement and volunteer recruitment." />
       </Helmet>
 
@@ -74,7 +74,7 @@ export default function NonProfitUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Non-Profits?</h2>
+              <h2>Why Video Content for Non-Profits?</h2>
               <p className="text-muted-foreground mt-4">Transform impact metrics into compelling visual stories that move audiences to contribute and participate.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function NonProfitUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="non-profit" />
@@ -159,7 +159,7 @@ export default function NonProfitUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: Global Clean Water</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"A simple UGC video from the field raised more than our annual gala event."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"A simple video from the field raised more than our annual gala event."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">$120k</div>
@@ -200,7 +200,7 @@ export default function NonProfitUGCPage() {
           <div className="container-custom max-w-3xl">
             <h2 className="mb-6 text-primary-foreground">Ready to Amplify Your Impact?</h2>
             <p className="text-primary-foreground/80 text-lg mb-10">
-              Let's craft the perfect UGC strategy to elevate your mission and mobilize your community.
+              Let's craft the perfect content strategy to elevate your mission and mobilize your community.
             </p>
             <Button size="lg" variant="secondary" className="text-primary font-bold px-8 h-14 text-lg" asChild>
               <Link to="/contact">Start Your Campaign</Link>

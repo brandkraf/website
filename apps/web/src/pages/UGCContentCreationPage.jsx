@@ -21,41 +21,43 @@ import {
   Building2, HeartHandshake
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { UGC_PACKAGES } from '@/data/ugcPackages.js';
+import { PACKAGE_RANGE, UGC_PACKAGES, joinList, shortName } from '@/data/ugcPackages.js';
 
 function UGCContentCreationPage() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
 
-  // Offer facts come from the shared UGC data so this page matches the pricing page.
-  const [starter, growth] = UGC_PACKAGES;
+  // Offer facts come from the shared offer data (src/data/ugcPackages.js), so this page
+  // matches the pricing page, the ads landing page and the sales kit.
+  const [first, ...rest] = UGC_PACKAGES;
+  const { minRevisions, maxRevisions } = PACKAGE_RANGE;
 
   const serviceData = {
     hero: {
-      title: T('UGC Content Creation', 'Penciptaan Kandungan UGC'),
+      title: T('Video Content Creation', 'Penghasilan Video Content'),
       subtitle: T(
-        'Professional user-generated content that converts. We create authentic, high-performing videos that showcase your product in real-world scenarios.',
-        'Video UGC profesional yang buat orang beli. Kami hasilkan video yang real dan berkesan, yang tunjuk produk anda digunakan dalam situasi sebenar.',
+        'Professional video content that sells: talking head, product videos, testimonials, skits and more. We create authentic, high-performing videos that show your product in real-world situations.',
+        'Video content profesional yang buat orang beli: talking head, video produk, testimoni, skit dan macam-macam lagi. Kami hasilkan video yang real dan berkesan, yang tunjuk produk anda digunakan dalam situasi sebenar.',
       ),
       image: "https://horizons-cdn.hostinger.com/6602f595-c4d7-40bf-a729-a377f9b27c39/3fc717dca84bbc8f0219eabead7cf00f.png",
       altText: "Professional videographer in studio with camera gimbal and professional lighting setup"
     },
     overview: {
       description: T(
-        "User-generated content (UGC) is the most trusted form of marketing. Our team creates authentic, relatable videos that feel like they come from real customers. Each video is optimized for conversion, designed to address customer pain points, and crafted to perform across all platforms.",
-        'UGC (user-generated content) ialah bentuk marketing yang paling dipercayai orang. Team kami hasilkan video yang real dan relatable, seolah-olah dibuat oleh pelanggan sebenar. Setiap video dirancang untuk convert — ia kupas masalah pelanggan anda, dan dibuat supaya perform di semua platform.',
+        "People buy from brands they trust, and video builds that trust fastest. Our team plans, films and edits content in the styles that suit your brand: talking head, testimonials, product demos, skits and trend videos. Each video is made to convert: it speaks to your customers' problems and is cut to perform on every platform.",
+        'Orang beli dari brand yang mereka percaya, dan video paling cepat bina kepercayaan tu. Team kami rancang, shoot dan edit content ikut gaya yang sesuai dengan brand anda: talking head, testimoni, demo produk, skit dan video trend. Setiap video dirancang untuk convert: ia kupas masalah pelanggan anda, dan di-edit supaya perform di setiap platform.',
       ),
       differentiators: [
         T('Authentic, relatable storytelling', 'Gaya bercerita yang real dan relatable'),
         T('Optimized for platform algorithms', 'Disesuaikan dengan algoritma setiap platform'),
         T(
-          `${starter.revisions}–${growth.revisions} revision rounds included (unlimited on Custom)`,
-          `${starter.revisions}–${growth.revisions} kali revision termasuk (tanpa had untuk pakej Custom)`,
+          `${minRevisions}-${maxRevisions} revision rounds included (unlimited on Custom)`,
+          `${minRevisions}-${maxRevisions} kali revision termasuk (tanpa had untuk pakej Custom)`,
         ),
       ]
     },
     benefits: [
-      { icon: Video, title: T('High Conversion Rates', 'Lebih ramai yang beli'), description: T('UGC videos convert 3-5x better than traditional ads because they feel authentic.', 'Video UGC boleh convert 3-5x lebih baik daripada iklan biasa sebab ia terasa real.') },
+      { icon: Video, title: T('Content That Converts', 'Lebih ramai yang beli'), description: T('Videos that feel real and relatable keep people watching, and the people who watch to the end are the ones who buy.', 'Video yang real dan relatable buat orang tengok sampai habis, dan yang tengok sampai habis itulah yang beli.') },
       { icon: Users, title: T('Audience Trust', 'Penonton lebih percaya'), description: T('Viewers trust peer recommendations more than brand messaging.', 'Orang lebih percaya cadangan orang biasa berbanding iklan daripada jenama.') },
       { icon: TrendingUp, title: T('Cost-Effective', 'Jimat kos'), description: T('Lower production costs than celebrity endorsements with better ROI.', 'Kos produksi lebih rendah berbanding endorsement selebriti, dengan ROI yang lebih baik.') },
       { icon: Award, title: T('Platform Optimized', 'Ikut gaya setiap platform'), description: T('Every video is tailored for TikTok, Instagram, YouTube, and Facebook algorithms.', 'Setiap video disesuaikan untuk algoritma TikTok, Instagram, YouTube dan Facebook.') }
@@ -69,19 +71,25 @@ function UGCContentCreationPage() {
       ]
     },
     faqs: [
-      { question: T('What makes UGC different from traditional ads?', 'Apa beza UGC dengan iklan biasa?'), answer: T("UGC feels authentic because it's created by real people (or people who look like real customers). Traditional ads feel polished and corporate, which triggers ad-blindness. UGC bypasses that.", 'UGC terasa real sebab ia dibuat oleh orang biasa (atau orang yang nampak macam pelanggan sebenar). Iklan biasa nampak terlalu korporat, jadi orang cepat skip. UGC tak rasa macam iklan.') },
+      {
+        question: T('What kind of videos do you make?', 'Video jenis apa yang BrandKraf buat?'),
+        answer: T(
+          "All kinds of content, not only talking head: product videos, testimonials, comedy skits, trend videos, behind the scenes and personal branding. Tell us about your brand and we'll suggest the styles that suit it.",
+          'Macam-macam content, bukan talking head je: video produk, testimoni, comedy skit, video trend, behind the scene dan personal branding. Ceritakan pasal brand anda, kami cadangkan gaya video yang sesuai.',
+        ),
+      },
       {
         question: T('How many videos do I need?', 'Berapa banyak video yang saya perlukan?'),
         answer: T(
-          `Our packages start at ${starter.videos} videos a month (Starter) — enough to test plenty of hooks and angles in your ads. Growth gives you ${growth.videos} a month, and a Custom package can go beyond that.`,
-          `Pakej kami bermula dengan ${starter.videos} video sebulan (Starter) — cukup untuk test banyak hook dan angle dalam ads anda. Pakej Growth bagi ${growth.videos} video sebulan, dan pakej Custom boleh lebih lagi.`,
+          `Our packages start at ${first.videos} videos (${shortName(first)}), enough to keep your page active and test a few hooks in your ads. ${joinList(rest.map((p) => `${shortName(p)} gives you ${p.videos}`), 'and')}, all at one-off prices, and a Custom package can go beyond that.`,
+          `Pakej kami bermula dengan ${first.videos} video (${shortName(first)}), cukup untuk page anda sentiasa aktif dan test beberapa hook dalam ads. ${joinList(rest.map((p) => `${shortName(p)} bagi ${p.videos} video`), 'dan')}, semuanya harga sekali bayar, dan pakej Custom boleh lebih lagi.`,
         ),
       },
       {
         question: T('Can I request revisions?', 'Boleh minta revision?'),
         answer: T(
-          `Yes. Starter includes ${starter.revisions} round of revisions and Growth includes ${growth.revisions}. Custom packages come with unlimited revisions.`,
-          `Boleh. Pakej Starter termasuk ${starter.revisions} kali revision, Growth ${growth.revisions} kali, dan pakej Custom tanpa had.`,
+          `Yes. ${joinList(UGC_PACKAGES.map((p) => `${shortName(p)} includes ${p.revisions} round${p.revisions > 1 ? 's' : ''} of revisions`), 'and')}. Custom packages come with unlimited revisions.`,
+          `Boleh. ${joinList(UGC_PACKAGES.map((p) => `Pakej ${shortName(p)} termasuk ${p.revisions} kali revision`), 'dan')}. Pakej Custom pula tanpa had.`,
         ),
       },
       { question: T('What platforms are the videos optimized for?', 'Video ni sesuai untuk platform apa?'), answer: T('We optimize for TikTok, Instagram Reels, YouTube Shorts, and Facebook. Each platform has different aspect ratios and pacing requirements.', 'TikTok, Instagram Reels, YouTube Shorts dan Facebook. Setiap platform ada saiz skrin dan rentak video yang berbeza, jadi kami edit ikut platform.') }
@@ -114,7 +122,7 @@ function UGCContentCreationPage() {
   return (
     <>
       <Helmet defer={false}>
-        <title>{T('UGC Content Creation - BrandKraf', 'Penciptaan Kandungan UGC - BrandKraf')}</title>
+        <title>{T('Video Content Creation - BrandKraf', 'Penghasilan Video Content - BrandKraf')}</title>
         <meta name="description" content={serviceData.hero.subtitle} />
       </Helmet>
       <Header />
@@ -141,7 +149,7 @@ function UGCContentCreationPage() {
               className="max-w-3xl mx-auto text-center mb-16"
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
-                {T('UGC Content for Every Industry', 'Video UGC untuk setiap industri')}
+                {T('Video Content for Every Industry', 'Video content untuk setiap industri')}
               </h2>
               <p className="text-lg text-muted-foreground">
                 {T(

@@ -9,7 +9,7 @@ import PortfolioTeaser from '@/components/PortfolioTeaser.jsx';
 import { Button } from '@/components/ui/button.jsx';
 
 const BENEFITS = [
-  { title: "Higher Conversion", desc: "Product pages with UGC see significantly higher purchase rates.", icon: ShoppingCart },
+  { title: "Higher Conversion", desc: "Product pages with video see significantly higher purchase rates.", icon: ShoppingCart },
   { title: "Reduced Returns", desc: "Customers see how products actually look and fit in real life.", icon: RefreshCcw },
   { title: "Social Commerce", desc: "Seamlessly integrate videos into TikTok Shop and Instagram Shopping.", icon: Smartphone },
   { title: "Authentic Feedback", desc: "Leverage real customer reviews as powerful ad creatives.", icon: MessageSquare }
@@ -25,8 +25,8 @@ export default function RetailUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Retail & E-commerce UGC | BrandKraf</title>
-        <meta name="description" content="In e-commerce, seeing is believing. UGC bridges the gap between digital browsing and physical touch, providing the ultimate social proof to drive cart conversions." />
+        <title>Retail & E-commerce Video Content | BrandKraf</title>
+        <meta name="description" content="In e-commerce, seeing is believing. Video content bridges the gap between digital browsing and physical touch, providing the ultimate social proof to drive cart conversions." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function RetailUGCPage() {
                 </span>
                 <h1 className="mb-6">In E-commerce, Seeing is Believing</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  UGC bridges the gap between digital browsing and physical touch, providing the ultimate social proof to drive cart conversions.
+                  Video content bridges the gap between digital browsing and physical touch, providing the ultimate social proof to drive cart conversions.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function RetailUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Retail?</h2>
+              <h2>Why Video Content for Retail?</h2>
               <p className="text-muted-foreground mt-4">Transform static product pages into immersive, engaging experiences that drive sales.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function RetailUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="retail" />
@@ -159,7 +159,7 @@ export default function RetailUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: Glow & Co Apparel</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Integrating UGC ads slashed our customer acquisition cost."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Integrating video content into our ads slashed our customer acquisition cost."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">3.2x</div>

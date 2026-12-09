@@ -25,7 +25,7 @@ export default function EducationUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Education & Training UGC | BrandKraf</title>
+        <title>Education & Training Video Content | BrandKraf</title>
         <meta name="description" content="Showcase the transformative power of learning. Authentic student stories, campus tours, and outcome highlights drive massive enrollment boosts." />
       </Helmet>
 
@@ -74,7 +74,7 @@ export default function EducationUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Education?</h2>
+              <h2>Why Video Content for Education?</h2>
               <p className="text-muted-foreground mt-4">Prospective students want to see real experiences before committing to a program.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function EducationUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - New Video Grid */}
+        {/* Featured Video Content Section - New Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="education" />
@@ -159,7 +159,7 @@ export default function EducationUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: Tech Academy Pro</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Student-led UGC became our highest converting ad creative of the year."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Student-led content became our highest converting ad creative of the year."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">42%</div>

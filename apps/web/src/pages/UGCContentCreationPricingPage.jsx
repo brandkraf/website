@@ -15,13 +15,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import {
-  UGC_PACKAGES,
-  UGC_CUSTOM,
-  packageFeatures,
-  formatRM,
-  formatNumber,
-} from '@/data/ugcPackages.js';
+import { UGC_PACKAGES, UGC_CUSTOM, packageFeatures, formatRM, formatNumber } from '@/data/ugcPackages.js';
 import { isPromoActive } from '@/data/promo.js';
 
 export default function UGCContentCreationPricingPage() {
@@ -29,18 +23,22 @@ export default function UGCContentCreationPricingPage() {
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const promo = isPromoActive();
 
-  // Tiers come from the shared UGC offer data, so this page can never disagree with
-  // the service page or the /ugc-landing-page ads page.
+  // Tiers come from the shared offer data (src/data/ugcPackages.js), so this page can
+  // never disagree with the service page, the ads landing page or the sales kit. The
+  // prices are one-off; a "was" price and savings only show for a package with an
+  // `originalPrice` while a real promotion runs.
   const TIERS = [
     ...UGC_PACKAGES.map((pkg) => {
-      const saved = formatNumber(pkg.originalPrice - pkg.price);
+      const saved = pkg.originalPrice ? formatNumber(pkg.originalPrice - pkg.price) : null;
       return {
         name: pkg.name[lang] || pkg.name.en,
-        originalPrice: formatRM(pkg.originalPrice),
+        originalPrice: pkg.originalPrice ? formatRM(pkg.originalPrice) : undefined,
         discountPrice: formatRM(pkg.price),
         numericPrice: pkg.price,
-        savings: T(`Save RM${saved}`, `Jimat RM${saved}`),
-        showTimer: true,
+        period: T('one-off', 'sekali bayar'),
+        popularLabel: T('Best Choice', 'Pilihan Terbaik'),
+        savings: saved ? T(`Save RM${saved}`, `Jimat RM${saved}`) : undefined,
+        showTimer: Boolean(pkg.originalPrice),
         description: pkg.tagline[lang] || pkg.tagline.en,
         features: packageFeatures(pkg, lang),
         isPopular: pkg.popular,
@@ -83,15 +81,15 @@ export default function UGCContentCreationPricingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>{T('UGC Content Creation Pricing | BrandKraf', 'Harga Pakej Video UGC | BrandKraf')}</title>
-        <meta name="description" content={T('Transparent monthly pricing for UGC videos: 40 videos for RM2,999 or 120 videos for RM7,999 a month, with scripts, creators and editing included.', 'Harga bulanan yang jelas untuk video UGC: 40 video RM2,999 atau 120 video RM7,999 sebulan, termasuk skrip, creator dan editing.')} />
+        <title>{T('Video Content Pricing | BrandKraf', 'Harga Pakej Video Content | BrandKraf')}</title>
+        <meta name="description" content={T('Clear one-off pricing for video content: 15 videos for RM1,799, 30 for RM2,499 or 90 for RM6,999, with scripts, creators and editing included.', 'Harga sekali bayar yang jelas untuk video content: 15 video RM1,799, 30 video RM2,499 atau 90 video RM6,999, termasuk skrip, creator dan editing.')} />
       </Helmet>
 
       <Header />
 
       <main className="flex-grow pt-32 pb-24">
         <div className="container-custom">
-          <BreadcrumbNav currentService={T('UGC Content Creation', 'Penciptaan Kandungan UGC')} />
+          <BreadcrumbNav currentService={T('Video Content Creation', 'Penghasilan Video Content')} />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -99,24 +97,24 @@ export default function UGCContentCreationPricingPage() {
             className="max-w-3xl mb-16"
           >
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-wide mb-6">
-              {promo ? T('Limited Time Offer', 'Tawaran Masa Terhad') : T('Monthly packages', 'Pakej bulanan')}
+              {promo ? T('Limited Time Offer', 'Tawaran Masa Terhad') : T('One-off packages', 'Pakej sekali bayar')}
             </div>
-            <h1 className="mb-6">{T('UGC Content Creation Pricing', 'Harga Pakej Video UGC')}</h1>
+            <h1 className="mb-6">{T('Video Content Pricing', 'Harga Pakej Video Content')}</h1>
             <p className="text-xl text-muted-foreground">
               {T(
-                'Stop scrolling with authentic, high-converting User-Generated Content. We handle sourcing, scripting, shooting, and editing.',
-                'Video UGC yang real, yang buat orang berhenti scroll — dan beli. Kami uruskan semuanya: cari creator, tulis skrip, shooting dan editing.',
+                'Videos that stop the scroll and sell: talking head and many other styles. We handle the creators, scripts, shooting and editing.',
+                'Video yang buat orang berhenti scroll, dan beli: talking head dan macam-macam gaya lain. Kami uruskan semuanya: cari creator, tulis skrip, shooting dan editing.',
               )}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-24">
             {TIERS.map((tier, idx) => (
               <PricingTierCard
                 key={idx}
                 {...tier}
                 delay={idx * 0.1}
-                serviceCategory="UGC Content Creation"
+                serviceCategory="Video Content Creation"
               />
             ))}
           </div>

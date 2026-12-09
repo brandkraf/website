@@ -52,8 +52,8 @@ function CaseStudySection() {
                 <h4 className="font-semibold text-foreground mb-1.5">{T('Our Solution', 'Penyelesaian Kami')}</h4>
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {T(
-                    'We implemented a comprehensive UGC content strategy combined with targeted TikTok and Meta ads, focusing on authentic storytelling and social proof.',
-                    'Kami melaksanakan strategi kandungan UGC menyeluruh digabungkan dengan iklan TikTok dan Meta yang disasarkan, memfokus pada penceritaan autentik dan bukti sosial.',
+                    'We implemented a comprehensive video content strategy combined with targeted TikTok and Meta ads, focusing on authentic storytelling and social proof.',
+                    'Kami melaksanakan strategi kandungan video menyeluruh digabungkan dengan iklan TikTok dan Meta yang disasarkan, memfokus pada penceritaan autentik dan bukti sosial.',
                   )}
                 </p>
               </div>

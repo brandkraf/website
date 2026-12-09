@@ -36,8 +36,8 @@ export default function TravelUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Travel, Tourism & Hospitality UGC | BrandKraf</title>
-        <meta name="description" content="Wanderlust is driven by visual storytelling. Authentic travel UGC transports potential guests to your destination, significantly increasing booking rates and engagement." />
+        <title>Travel, Tourism & Hospitality Video Content | BrandKraf</title>
+        <meta name="description" content="Wanderlust is driven by visual storytelling. Authentic travel content transports potential guests to your destination, significantly increasing booking rates and engagement." />
       </Helmet>
 
       <Header />
@@ -66,7 +66,7 @@ export default function TravelUGCPage() {
                 </span>
                 <h1 className="mb-6">Wanderlust is Driven by Visual Storytelling</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Authentic travel UGC transports potential guests to your destination, significantly increasing booking rates and engagement.
+                  Authentic travel content transports potential guests to your destination, significantly increasing booking rates and engagement.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -85,7 +85,7 @@ export default function TravelUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Travel?</h2>
+              <h2>Why Video Content for Travel?</h2>
               <p className="text-muted-foreground mt-4">Build desire and drive bookings with authentic guest experiences.</p>
             </div>
             
@@ -113,7 +113,7 @@ export default function TravelUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="travel" />

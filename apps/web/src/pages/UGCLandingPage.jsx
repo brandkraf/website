@@ -15,7 +15,7 @@ import WhyBento from '@/components/ugc-landing/WhyBento.jsx';
 import PortfolioGrid from '@/components/ugc-landing/PortfolioGrid.jsx';
 import ClientProof from '@/components/ugc-landing/ClientProof.jsx';
 import TeamShowcase from '@/components/ugc-landing/TeamShowcase.jsx';
-import PackageCard from '@/components/ugc-landing/PackageCard.jsx';
+import PackageCard, { CustomPackageStrip } from '@/components/ugc-landing/PackageCard.jsx';
 import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import ChatPreview from '@/components/ugc-landing/ChatPreview.jsx';
 import StickyEnquireBar from '@/components/ugc-landing/StickyEnquireBar.jsx';
@@ -30,18 +30,18 @@ import {
   useUgcFaqs,
   useUgcSteps,
 } from '@/components/ugc-landing/ugcOffer.jsx';
-import { UGC_CUSTOM, UGC_PACKAGES } from '@/data/ugcPackages.js';
+import { UGC_PACKAGES } from '@/data/ugcPackages.js';
 import { PORTFOLIO_READY, UGC_TESTIMONIALS, WALL_ROWS } from '@/data/ugcLanding.js';
 import { loadAdPixels } from '@/lib/adPixels.js';
 
-// Standalone ads landing page for UGC packages: www.brandkraf.com/ugc-landing-page is
-// the BM page ads link to, /en/ugc-landing-page the English one. No site navigation;
-// every button opens WhatsApp with the package pre-filled. BM-first, noindexed and out
-// of the sitemap via src/data/adLandingPages.js. Offer numbers come
-// from src/data/ugcPackages.js (the <title> and description below repeat 40 videos /
-// RM2,999 as literal text because the prerenderer reads them from source).
-
-const [STARTER, GROWTH] = UGC_PACKAGES;
+// Standalone ads landing page for the video content packages:
+// www.brandkraf.com/ugc-landing-page is the BM page ads link to, /en/ugc-landing-page the
+// English one (the addresses keep "ugc" so running ads keep working; the page itself
+// says "content"). No site navigation; every button opens WhatsApp with the package
+// pre-filled. BM-first, noindexed and out of the sitemap via src/data/adLandingPages.js.
+// Offer numbers come from src/data/ugcPackages.js (the <title> and description below
+// repeat RM1,799 / 15 videos as literal text because the prerenderer reads them from
+// source).
 
 // Where the page switches between dark and light, the next section slides over the
 // previous one like a sheet: rounded top corners, pulled up into its padding.
@@ -108,8 +108,8 @@ export default function UGCLandingPage() {
       <VideoLightboxProvider>
         <div ref={rootRef} className="lp-root min-h-screen overflow-x-clip text-white antialiased" style={{ backgroundColor: PAGE_BG }}>
           <Helmet defer={false}>
-            <title>{T('UGC Video Packages: 40 Videos a Month | BrandKraf', 'Pakej Video UGC: 40 Video Sebulan | BrandKraf')}</title>
-            <meta name="description" content={T('40 UGC videos a month from RM2,999. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', '40 video UGC sebulan dari RM2,999. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
+            <title>{T('Video Content Packages from RM1,799 | BrandKraf', 'Pakej Video Content dari RM1,799 | BrandKraf')}</title>
+            <meta name="description" content={T('Video content for your brand, talking head and more: 15 videos from RM1,799. Scripts, creators, filming and editing handled by the BrandKraf in-house team in Kuala Lumpur.', 'Video content untuk brand anda, talking head dan pelbagai lagi: 15 video dari RM1,799. Skrip, creator, shooting dan editing diuruskan team in-house BrandKraf di Kuala Lumpur.')} />
             <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
           </Helmet>
           <LandingStyles />
@@ -216,15 +216,15 @@ export default function UGCLandingPage() {
               <div className={`${GRID} [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_20%,transparent_75%)]`} />
               <div className="container-custom relative">
                 <SectionHeading
-                  eyebrow={T('UGC packages', 'Pakej UGC')}
+                  eyebrow={T('Content packages', 'Pakej content')}
                   title={
                     <>
                       {T('Pick a package.', 'Pilih pakej.')} <Serif gradient>{T('We start filming.', 'Kami terus shoot.')}</Serif>
                     </>
                   }
                   intro={T(
-                    'Clear monthly pricing. The more videos, the less each one costs.',
-                    'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.',
+                    'Clear one-off pricing. The more videos, the less each one costs.',
+                    'Harga sekali bayar yang jelas. Lagi banyak video, lagi murah sevideo.',
                   )}
                 />
                 {/* The visitor's own 3-day priority window (hidden once it has run out). */}
@@ -232,10 +232,15 @@ export default function UGCLandingPage() {
                   <PriorityBanner />
                 </Reveal>
                 <div className="mx-auto grid max-w-xl items-stretch gap-5 pt-2 lg:max-w-6xl lg:grid-cols-3 lg:gap-6">
-                  <Reveal className="h-full"><PackageCard pkg={STARTER} /></Reveal>
-                  <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} /></Reveal>
-                  <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} /></Reveal>
+                  {UGC_PACKAGES.map((pkg, i) => (
+                    <Reveal key={pkg.id} className="h-full" delay={i * 0.08}>
+                      <PackageCard pkg={pkg} />
+                    </Reveal>
+                  ))}
                 </div>
+                <Reveal className="mx-auto mt-5 max-w-xl lg:mt-6 lg:max-w-6xl">
+                  <CustomPackageStrip />
+                </Reveal>
                 <Reveal className="mx-auto mt-10 max-w-4xl">
                   <TalentGuaranteeCard />
                 </Reveal>

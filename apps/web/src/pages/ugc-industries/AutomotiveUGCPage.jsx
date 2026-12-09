@@ -25,8 +25,8 @@ export default function AutomotiveUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Automotive UGC Content | BrandKraf</title>
-        <meta name="description" content="From feature demonstrations to the thrill of a test drive, UGC puts potential buyers in the driver's seat, driving dealership foot traffic and brand loyalty." />
+        <title>Automotive Video Content | BrandKraf</title>
+        <meta name="description" content="From feature demonstrations to the thrill of a test drive, video content puts potential buyers in the driver's seat, driving dealership foot traffic and brand loyalty." />
       </Helmet>
 
       <Header />
@@ -53,9 +53,9 @@ export default function AutomotiveUGCPage() {
                 <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
                   Automotive Industry
                 </span>
-                <h1 className="mb-6">Drive Sales with Authentic Automotive UGC</h1>
+                <h1 className="mb-6">Drive Sales with Authentic Automotive Content</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  From feature demonstrations to the thrill of a test drive, UGC puts potential buyers in the driver's seat, driving dealership foot traffic and brand loyalty.
+                  From feature demonstrations to the thrill of a test drive, video content puts potential buyers in the driver's seat, driving dealership foot traffic and brand loyalty.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function AutomotiveUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Automotive?</h2>
+              <h2>Why Video Content for Automotive?</h2>
               <p className="text-muted-foreground mt-4">Authentic content bridges the gap between the showroom and the consumer, driving transparency and trust.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function AutomotiveUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section */}
+        {/* Featured Video Content Section */}
         <section className="py-24 bg-background">
           <div className="container-custom">
             <PortfolioTeaser industry="automotive" />

@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Page-scoped styles for the UGC ads landing page: keyframes and effects Tailwind
+// Page-scoped styles for the ads landing page: keyframes and effects Tailwind
 // can't express on its own. Every class is prefixed `lp-` so nothing leaks into the
 // rest of the site. All motion is switched off for prefers-reduced-motion.
 
@@ -19,6 +19,7 @@ const CSS = `
 @keyframes lp-shine { 0% { transform: translateX(-160%) skewX(-20deg); } 55%, 100% { transform: translateX(320%) skewX(-20deg); } }
 @keyframes lp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
+@keyframes lp-slide { to { transform: translate3d(-50%,0,0); } }
 @keyframes lp-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
 @keyframes lp-tile { 0% { opacity: .12; transform: scale(.86); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes lp-caret { 50% { opacity: 0; } }
@@ -72,6 +73,14 @@ const CSS = `
   content: ''; position: absolute; inset: -60%; z-index: -1;
   background: conic-gradient(from 0deg, #2dd4bf, #a855f7, #22d3ee, #c084fc, #2dd4bf);
   animation: lp-spin 7s linear infinite;
+}
+/* A wide box (the Custom strip): a spinning square would leave its ends uncovered,
+   so the colours slide along it instead. Two cycles over 300% of its width; moving
+   by half of that is one cycle, so the loop has no seam. */
+.lp-rim-wide::before {
+  inset: 0 auto 0 0; width: 300%;
+  background: linear-gradient(90deg, #2dd4bf, #a855f7, #22d3ee, #c084fc, #2dd4bf, #a855f7, #22d3ee, #c084fc, #2dd4bf);
+  animation: lp-slide 9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -77,7 +77,7 @@ export default function PaidAdvertisingPricingPage() {
     },
     {
       q: T('Do you create the ad creatives?', 'Adakah anda mencipta kreatif iklan?'),
-      a: T('Basic graphic design is included, but high-end video production or UGC is billed separately or bundled in our comprehensive packages.', 'Reka bentuk grafik asas termasuk, tetapi pengeluaran video mewah atau UGC dicaj berasingan atau digabungkan dalam pakej menyeluruh kami.')
+      a: T('Basic graphic design is included, but high-end video production or content creation is billed separately or bundled in our comprehensive packages.', 'Reka bentuk grafik asas termasuk, tetapi pengeluaran video mewah atau penghasilan content dicaj berasingan atau digabungkan dalam pakej menyeluruh kami.')
     },
     {
       q: T('How long does it take to see results?', 'Berapa lama untuk melihat hasil?'),

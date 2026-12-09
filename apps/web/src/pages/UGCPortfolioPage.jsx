@@ -20,10 +20,10 @@ function UGCPortfolioPage() {
   const clientCount = (portfolioClients || []).filter((c) => c.videos?.length).length;
   const videoCount = (portfolioClients || []).reduce((n, c) => n + (c.videos?.length || 0), 0);
 
-  const title = T('UGC Video Portfolio by Client | BrandKraf', 'Portfolio Video UGC Mengikut Pelanggan | BrandKraf');
+  const title = T('Video Content Portfolio by Client | BrandKraf', 'Portfolio Video Content Mengikut Pelanggan | BrandKraf');
   const description = T(
-    `Real UGC videos we produced for ${clientCount}+ Malaysian brands — skincare, clinics, F&B, property, retail and more. Browse the work client by client.`,
-    `Video UGC sebenar yang kami hasilkan untuk ${clientCount}+ jenama Malaysia — penjagaan kulit, klinik, F&B, hartanah, runcit dan banyak lagi. Layari kerja kami pelanggan demi pelanggan.`
+    `Real videos we produced for ${clientCount}+ Malaysian brands — skincare, clinics, F&B, property, retail and more. Browse the work client by client.`,
+    `Video sebenar yang kami hasilkan untuk ${clientCount}+ jenama Malaysia — penjagaan kulit, klinik, F&B, hartanah, runcit dan banyak lagi. Layari kerja kami pelanggan demi pelanggan.`
   );
 
   return (
@@ -56,8 +56,8 @@ function UGCPortfolioPage() {
             <h1 className="mb-4">{T('Our work, client by client', 'Kerja kami, pelanggan demi pelanggan')}</h1>
             <p className="text-xl text-muted-foreground">
               {T(
-                `Real UGC and short-form video we produced for ${clientCount} Malaysian brands — ${videoCount} videos in total. Pick a client to see exactly what we delivered.`,
-                `UGC dan video bentuk pendek sebenar yang kami hasilkan untuk ${clientCount} jenama Malaysia — ${videoCount} video kesemuanya. Pilih pelanggan untuk melihat dengan tepat apa yang kami hasilkan.`
+                `Real short-form video content we produced for ${clientCount} Malaysian brands — ${videoCount} videos in total. Pick a client to see exactly what we delivered.`,
+                `Video content bentuk pendek sebenar yang kami hasilkan untuk ${clientCount} jenama Malaysia — ${videoCount} video kesemuanya. Pilih pelanggan untuk melihat dengan tepat apa yang kami hasilkan.`
               )}
             </p>
           </motion.div>
@@ -85,7 +85,7 @@ function UGCPortfolioPage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-13 rounded-xl px-7 font-semibold">
-                <Link to={lp('/pricing/ugc-content-creation')}>{T('See UGC pricing', 'Lihat harga UGC')}</Link>
+                <Link to={lp('/pricing/ugc-content-creation')}>{T('See content pricing', 'Lihat harga pakej content')}</Link>
               </Button>
             </div>
           </section>

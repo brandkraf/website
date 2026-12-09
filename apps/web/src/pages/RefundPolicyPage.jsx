@@ -141,7 +141,7 @@ export default function RefundPolicyPage() {
 
                 <section id="completed-services" className="scroll-mt-32">
                   <h2 className="text-2xl font-bold text-foreground mb-4">4. Completed or Delivered Services</h2>
-                  <p>Under no circumstances will refunds be issued for services that have been fully delivered, published, or handed over to the client. This includes completed websites, delivered UGC videos, published ad campaigns, and finalized branding assets.</p>
+                  <p>Under no circumstances will refunds be issued for services that have been fully delivered, published, or handed over to the client. This includes completed websites, delivered videos, published ad campaigns, and finalized branding assets.</p>
                 </section>
 
                 <section id="deposits-booking-fees" className="scroll-mt-32">

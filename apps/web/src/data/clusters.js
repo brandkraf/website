@@ -65,7 +65,7 @@ export const clusters = [
       'ugc-creator-rates-malaysia',
       'influencer-koc-marketing-guide',
     ],
-    serviceLabel: 'UGC Content Creation',
+    serviceLabel: 'Video Content Creation',
     serviceHref: '/portfolio/ugc-content-creation',
   },
   {
@@ -178,7 +178,7 @@ export const clusters = [
       'ai-tools-for-content-creation',
       'faceless-content-guide',
     ],
-    serviceLabel: 'UGC Content Creation',
+    serviceLabel: 'Video Content Creation',
     serviceHref: '/portfolio/ugc-content-creation',
   },
   {
@@ -282,7 +282,7 @@ export const clusters = [
       'video-scripting-guide',
       'corporate-brand-video-guide',
     ],
-    serviceLabel: 'UGC & Video Content',
+    serviceLabel: 'Video Content',
     serviceHref: '/portfolio/ugc-content-creation',
   },
   {
@@ -354,7 +354,7 @@ export const clustersMs = {
       'Penonton mempercayai orang, bukan jenama. Itulah sebabnya kandungan jana pengguna (UGC) dan pemasaran KOC/pempengaruh kini mengatasi pengiklanan digilap — ia terasa nyata, dan yang nyata menukar. Bagi jenama Malaysia, ini salah satu cara paling menjimatkan kos untuk menghasilkan kandungan yang benar-benar memacu jualan.',
       'Hab ini menerangkan apa itu UGC dan mengapa ia berkesan, apa yang pencipta caj dan cara memberi taklimat, dan cara menjalankan kempen pempengaruh dan KOC yang memberikan hasil boleh diukur dan bukannya jangkauan kesombongan.',
     ],
-    serviceLabel: 'Penciptaan Kandungan UGC',
+    serviceLabel: 'Penghasilan Video Content',
   },
   'paid-advertising': {
     title: 'Pengiklanan Berbayar',
@@ -414,7 +414,7 @@ export const clustersMs = {
       'Pemasaran hebat bermula dengan kandungan hebat — tetapi menciptanya secara konsisten ialah tempat kebanyakan perniagaan tersekat. Berita baiknya: penciptaan kandungan ialah satu set sistem boleh diulang, bukan bakat misteri.',
       'Hab ini meliputi keseluruhan kraf: di mana mencari idea tanpa henti, cara menulis kail dan kapsyen yang menukar, cara berkelompok sebulan kandungan dalam sehari, cara merakam dengan hanya telefon anda, dan cara menggunakan AI untuk berbuat lebih banyak dengan kurang.',
     ],
-    serviceLabel: 'Penciptaan Kandungan UGC',
+    serviceLabel: 'Penghasilan Video Content',
   },
   'social-media-growth': {
     title: 'Berkembang di Media Sosial',
@@ -462,7 +462,7 @@ export const clustersMs = {
       'Video ialah format paling menarik dan membina kepercayaan dalam talian — dan ia tidak lagi pilihan. Daripada klip sosial pendek kepada video produk, iklan, dan jualan langsung, video ialah cara jenama moden ditemui dan dipilih.',
       'Hab ini meliputi keseluruhan kraf: membina strategi video, membuat video produk dan penerang, iklan video yang menukar, testimoni, penstriman langsung, penyuntingan, penulisan skrip, dan menjadikan video anda ditemui melalui carian.',
     ],
-    serviceLabel: 'Kandungan UGC & Video',
+    serviceLabel: 'Video Content',
   },
   'marketing-analytics': {
     title: 'Analitik Pemasaran',

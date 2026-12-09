@@ -28,7 +28,7 @@ import LogoStrip from '@/components/ugc-landing/LogoStrip.jsx';
 import { VideoLightboxProvider } from '@/components/ugc-landing/VideoLightbox.jsx';
 import WhyBento from '@/components/ugc-landing/WhyBento.jsx';
 import PortfolioGrid from '@/components/ugc-landing/PortfolioGrid.jsx';
-import PackageCard from '@/components/ugc-landing/PackageCard.jsx';
+import PackageCard, { CustomPackageStrip } from '@/components/ugc-landing/PackageCard.jsx';
 import ProcessTimeline from '@/components/ugc-landing/ProcessTimeline.jsx';
 import {
   FounderNote,
@@ -80,8 +80,6 @@ import { trackEnquiry } from '@/lib/track.js';
 // a slide (presenter.jsx: keys and clickers, agenda, full screen); the videos play.
 // Noindexed and out of the sitemap via src/data/adLandingPages.js; its contact clicks are
 // recorded as `sales_kit_contact`, not as ad leads. Content: src/data/salesKit.js.
-
-const [STARTER, GROWTH] = UGC_PACKAGES;
 
 const SLIDE_IDS = SLIDES.map((s) => s.id);
 
@@ -675,7 +673,7 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 17. UGC packages (from the landing page) ──────────────────────── */}
+          {/* ── 17. Content packages (from the landing page) ──────────────────── */}
           <Slide id="packages" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24`}>
             <Glow className="left-1/2 top-40 -translate-x-1/2" w={700} h={576} rgb={GLOW.cyan} alpha={0.044} />
             <Glow className="left-1/2 top-40 -translate-x-1/2" style={{ marginLeft: -320 }} w={460} h={576} rgb={GLOW.teal} alpha={0.071} />
@@ -684,7 +682,7 @@ function SalesKitPresentation() {
             <div className="container-custom relative">
               <SectionHeading
                 className="md:mb-12"
-                eyebrow={T('UGC packages', 'Pakej UGC')}
+                eyebrow={T('Content packages', 'Pakej content')}
                 title={
                   <>
                     {T('Pick a package.', 'Pilih pakej.')} <Serif gradient>{T('We start filming.', 'Kami terus shoot.')}</Serif>
@@ -693,17 +691,22 @@ function SalesKitPresentation() {
                 intro={
                   recommended
                     ? T(
-                        `${prep.client ? `For ${prep.client}, we` : 'We'} recommend the ${packageName(recommended, 'en')}. Clear monthly pricing: the more videos, the less each one costs.`,
-                        `${prep.client ? `Untuk ${prep.client}, kami` : 'Kami'} cadangkan ${packageName(recommended, 'ms')}. Harga bulanan yang jelas: lagi banyak video, lagi murah sevideo.`,
+                        `${prep.client ? `For ${prep.client}, we` : 'We'} recommend the ${packageName(recommended, 'en')}. Clear one-off pricing: the more videos, the less each one costs.`,
+                        `${prep.client ? `Untuk ${prep.client}, kami` : 'Kami'} cadangkan ${packageName(recommended, 'ms')}. Harga sekali bayar yang jelas: lagi banyak video, lagi murah sevideo.`,
                       )
-                    : T('Clear monthly pricing. The more videos, the less each one costs.', 'Harga bulanan yang jelas. Lagi banyak video, lagi murah sevideo.')
+                    : T('Clear one-off pricing. The more videos, the less each one costs.', 'Harga sekali bayar yang jelas. Lagi banyak video, lagi murah sevideo.')
                 }
               />
               <div className="mx-auto grid max-w-xl items-stretch gap-5 pt-2 lg:max-w-6xl lg:grid-cols-3 lg:gap-6">
-                <Reveal className="h-full"><PackageCard pkg={STARTER} {...cardProps(STARTER.id)} /></Reveal>
-                <Reveal className="h-full" delay={0.08}><PackageCard pkg={GROWTH} {...cardProps(GROWTH.id)} /></Reveal>
-                <Reveal className="h-full" delay={0.16}><PackageCard custom={UGC_CUSTOM} {...cardProps(UGC_CUSTOM.id)} /></Reveal>
+                {UGC_PACKAGES.map((pkg, i) => (
+                  <Reveal key={pkg.id} className="h-full" delay={i * 0.08}>
+                    <PackageCard pkg={pkg} {...cardProps(pkg.id)} />
+                  </Reveal>
+                ))}
               </div>
+              <Reveal className="mx-auto mt-5 max-w-xl lg:mt-6 lg:max-w-6xl">
+                <CustomPackageStrip {...cardProps(UGC_CUSTOM.id)} />
+              </Reveal>
               <Reveal className="mx-auto mt-10 max-w-4xl">
                 <TalentGuaranteeCard />
               </Reveal>

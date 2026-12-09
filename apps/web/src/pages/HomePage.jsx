@@ -36,14 +36,14 @@ function HomePage() {
     },
     {
       icon: Video,
-      title: T('UGC Content Creation', 'Penciptaan Kandungan UGC'),
+      title: T('Video Content Creation', 'Penghasilan Video Content'),
       path: '/portfolio/ugc-content-creation',
       description: T(
-        'Authentic user-generated content that drives engagement and conversions',
-        'Kandungan jana pengguna yang autentik yang memacu penglibatan dan penukaran',
+        'Talking head, product videos and more that drive engagement and conversions',
+        'Talking head, video produk dan pelbagai lagi yang memacu penglibatan dan penukaran',
       ),
       features: [
-        T('Professional UGC videos', 'Video UGC profesional'),
+        T('Professional content videos', 'Video content profesional'),
         T('Product photography', 'Fotografi produk'),
         T('Testimonial content', 'Kandungan testimoni'),
         T('Influencer collaborations', 'Kerjasama pempengaruh'),
@@ -216,8 +216,8 @@ function HomePage() {
         <meta
           name="description"
           content={T(
-            'We help businesses grow with social media management, UGC content, paid ads, and AI-driven marketing. Based in Malaysia, trusted by 200+ brands.',
-            'Kami membantu perniagaan berkembang dengan pengurusan media sosial, kandungan UGC, iklan berbayar, dan pemasaran dipacu AI. Berpangkalan di Malaysia, dipercayai 200+ jenama.',
+            'We help businesses grow with social media management, video content, paid ads, and AI-driven marketing. Based in Malaysia, trusted by 200+ brands.',
+            'Kami membantu perniagaan berkembang dengan pengurusan media sosial, kandungan video, iklan berbayar, dan pemasaran dipacu AI. Berpangkalan di Malaysia, dipercayai 200+ jenama.',
           )}
         />
         <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />

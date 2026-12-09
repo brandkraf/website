@@ -36,7 +36,7 @@ export default function MarketingCostCalculatorPage() {
     { key: 'social', label: T('Social Media Management', 'Pengurusan Media Sosial'), type: 'monthly', min: 2500, max: 5000, href: '/portfolio/social-media-management', icon: Megaphone },
     { key: 'ads', label: T('Paid Ads Management', 'Pengurusan Iklan Berbayar'), type: 'monthly', min: 800, max: 1500, href: '/portfolio/paid-advertising', icon: Search, note: T('ad spend separate', 'perbelanjaan iklan berasingan') },
     { key: 'seo', label: 'SEO', type: 'monthly', min: 1500, max: 3000, href: '/blog/local-seo-malaysia-guide', icon: Search },
-    { key: 'ugc', label: T('UGC Content', 'Kandungan UGC'), type: 'monthly', min: 1500, max: 3500, href: '/portfolio/ugc-content-creation', icon: Video },
+    { key: 'ugc', label: T('Video Content', 'Kandungan Video'), type: 'monthly', min: 1500, max: 3500, href: '/portfolio/ugc-content-creation', icon: Video },
     { key: 'tiktoklive', label: 'TikTok Live', type: 'monthly', min: 2000, max: 5000, href: '/portfolio/tiktok-live-service', icon: Radio },
     { key: 'koc', label: T('KOC / Influencer', 'KOC / Pempengaruh'), type: 'monthly', min: 1500, max: 6000, href: '/portfolio/koc-kol-service', icon: Users },
     { key: 'ai', label: T('AI & Chatbots', 'AI & Chatbot'), type: 'monthly', min: 1000, max: 3000, href: '/portfolio/ai-driven-marketing', icon: Bot },

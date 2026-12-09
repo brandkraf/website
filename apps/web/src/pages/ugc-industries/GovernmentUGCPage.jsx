@@ -25,8 +25,8 @@ export default function GovernmentUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Government & Public Sector UGC | BrandKraf</title>
-        <meta name="description" content="Modernize public communication. UGC formats allow government agencies to communicate policies clearly, showcase community impact, and encourage civic participation authentically." />
+        <title>Government & Public Sector Video Content | BrandKraf</title>
+        <meta name="description" content="Modernize public communication. Short video formats allow government agencies to communicate policies clearly, showcase community impact, and encourage civic participation authentically." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function GovernmentUGCPage() {
                 </span>
                 <h1 className="mb-6">Modernize Public Communication</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  UGC formats allow government agencies to communicate policies clearly, showcase community impact, and encourage civic participation authentically.
+                  Short video formats allow government agencies to communicate policies clearly, showcase community impact, and encourage civic participation authentically.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function GovernmentUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Government?</h2>
+              <h2>Why Video Content for Government?</h2>
               <p className="text-muted-foreground mt-4">Build trust and transparency through authentic, relatable content that resonates with citizens.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function GovernmentUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - 15 Videos Grid */}
+        {/* Featured Video Content Section - 15 Videos Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="government" />
@@ -184,7 +184,7 @@ export default function GovernmentUGCPage() {
             </div>
             <div className="space-y-6">
               <div className="bg-card p-6 rounded-2xl border border-border">
-                <h4 className="font-semibold mb-2">Are UGC formats compliant with accessibility standards?</h4>
+                <h4 className="font-semibold mb-2">Are these video formats compliant with accessibility standards?</h4>
                 <p className="text-muted-foreground">Yes, we ensure all content includes clear captions and meets required contrast and accessibility guidelines.</p>
               </div>
               <div className="bg-card p-6 rounded-2xl border border-border">

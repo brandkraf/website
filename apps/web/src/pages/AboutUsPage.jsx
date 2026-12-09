@@ -209,8 +209,8 @@ export default function AboutUsPage() {
                 <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-card p-6 md:p-8 rounded-2xl shadow-sm border border-border">
                   <h4 className="text-xl font-bold mb-2">{T('Rapid Scaling', 'Penskalaan Pantas')}</h4>
                   <p className="text-muted-foreground">{T(
-                    'By delivering uncompromising quality in UGC, Paid Ads, and Social Media Management, we quickly earned the trust of over 200+ leading brands across Malaysia and Southeast Asia.',
-                    'Dengan menyampaikan kualiti tanpa kompromi dalam UGC, Iklan Berbayar, dan Pengurusan Media Sosial, kami dengan pantas memperoleh kepercayaan lebih 200+ jenama terkemuka di seluruh Malaysia dan Asia Tenggara.',
+                    'By delivering uncompromising quality in Video Content, Paid Ads, and Social Media Management, we quickly earned the trust of over 200+ leading brands across Malaysia and Southeast Asia.',
+                    'Dengan menyampaikan kualiti tanpa kompromi dalam Kandungan Video, Iklan Berbayar, dan Pengurusan Media Sosial, kami dengan pantas memperoleh kepercayaan lebih 200+ jenama terkemuka di seluruh Malaysia dan Asia Tenggara.',
                   )}</p>
                 </div>
               </motion.div>
@@ -440,8 +440,8 @@ export default function AboutUsPage() {
               className="mx-auto mb-10 max-w-2xl text-lg text-white/90"
             >
               {T(
-                'Whether you need compelling UGC, aggressive ad scaling, or a complete digital overhaul, we are ready to partner with you.',
-                'Sama ada anda memerlukan UGC yang menarik, penskalaan iklan yang agresif, atau rombakan digital lengkap, kami bersedia bekerjasama dengan anda.',
+                'Whether you need compelling video content, aggressive ad scaling, or a complete digital overhaul, we are ready to partner with you.',
+                'Sama ada anda memerlukan kandungan video yang menarik, penskalaan iklan yang agresif, atau rombakan digital lengkap, kami bersedia bekerjasama dengan anda.',
               )}
             </motion.p>
             <motion.div

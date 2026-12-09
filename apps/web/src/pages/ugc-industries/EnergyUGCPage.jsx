@@ -25,8 +25,8 @@ export default function EnergyUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Energy & Utilities UGC | BrandKraf</title>
-        <meta name="description" content="Make invisible services tangible. UGC helps energy and utility companies communicate sustainability initiatives and highlight operational transparency." />
+        <title>Energy & Utilities Video Content | BrandKraf</title>
+        <meta name="description" content="Make invisible services tangible. Video content helps energy and utility companies communicate sustainability initiatives and highlight operational transparency." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function EnergyUGCPage() {
                 </span>
                 <h1 className="mb-6">Make Invisible Services Tangible</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  UGC helps energy and utility companies communicate sustainability initiatives, educate consumers on efficiency, and highlight operational transparency.
+                  Video content helps energy and utility companies communicate sustainability initiatives, educate consumers on efficiency, and highlight operational transparency.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function EnergyUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Energy?</h2>
+              <h2>Why Video Content for Energy?</h2>
               <p className="text-muted-foreground mt-4">Humanizing a utility company builds immense goodwill and modernizes brand perception.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function EnergyUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - New Video Grid */}
+        {/* Featured Video Content Section - New Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="energy" />
@@ -184,7 +184,7 @@ export default function EnergyUGCPage() {
             </div>
             <div className="space-y-6">
               <div className="bg-card p-6 rounded-2xl border border-border">
-                <h4 className="font-semibold mb-2">Is UGC appropriate for utilities?</h4>
+                <h4 className="font-semibold mb-2">Is video content appropriate for utilities?</h4>
                 <p className="text-muted-foreground">Yes, humanizing a utility company builds immense goodwill and modernizes brand perception.</p>
               </div>
               <div className="bg-card p-6 rounded-2xl border border-border">

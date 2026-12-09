@@ -25,8 +25,8 @@ export default function AgricultureUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Agriculture & Agribusiness UGC | BrandKraf</title>
-        <meta name="description" content="Showcase your farming practices, sustainability efforts, and product quality through authentic User-Generated Content." />
+        <title>Agriculture & Agribusiness Video Content | BrandKraf</title>
+        <meta name="description" content="Showcase your farming practices, sustainability efforts, and product quality through authentic video content." />
       </Helmet>
 
       <Header />
@@ -53,9 +53,9 @@ export default function AgricultureUGCPage() {
                 <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
                   Agriculture & Agribusiness
                 </span>
-                <h1 className="mb-6">Authentic UGC for Modern Agriculture</h1>
+                <h1 className="mb-6">Authentic Content for Modern Agriculture</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Showcase your farming practices, sustainability efforts, and product quality through the eyes of the people on the ground. UGC builds unprecedented trust with both B2B buyers and end consumers.
+                  Showcase your farming practices, sustainability efforts, and product quality through the eyes of the people on the ground. Video content builds unprecedented trust with both B2B buyers and end consumers.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function AgricultureUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Agriculture?</h2>
+              <h2>Why Video Content for Agriculture?</h2>
               <p className="text-muted-foreground mt-4">Authentic content bridges the gap between the farm and the consumer, driving transparency and trust.</p>
             </div>
             
@@ -102,11 +102,11 @@ export default function AgricultureUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section (NEW) */}
+        {/* Featured Video Content Section (NEW) */}
         <section className="py-24 bg-background">
           <div className="container-custom">
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-gradient inline-block mb-4">Featured UGC Content</h2>
+              <h2 className="text-gradient inline-block mb-4">Featured Video Content</h2>
               <p className="text-lg text-muted-foreground">
                 Watch our top-performing agriculture campaigns that drove real engagement and B2B inquiries.
               </p>

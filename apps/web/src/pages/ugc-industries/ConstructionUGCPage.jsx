@@ -25,7 +25,7 @@ export default function ConstructionUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Construction & Engineering UGC | BrandKraf</title>
+        <title>Construction & Engineering Video Content | BrandKraf</title>
         <meta name="description" content="Document massive projects from the ground up. Authentic content builds client confidence and visually proves your engineering capabilities." />
       </Helmet>
 
@@ -74,7 +74,7 @@ export default function ConstructionUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Construction?</h2>
+              <h2>Why Video Content for Construction?</h2>
               <p className="text-muted-foreground mt-4">Transparent, raw footage bridges the gap between the blueprint and reality, giving clients peace of mind.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function ConstructionUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - New Video Grid */}
+        {/* Featured Video Content Section - New Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="construction" />

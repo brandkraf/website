@@ -25,8 +25,8 @@ export default function FinanceUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Finance & Insurance UGC | BrandKraf</title>
-        <meta name="description" content="Finance is intimidating. UGC creators break down complex financial concepts, building unprecedented trust and approachability for banks, apps, and insurance firms." />
+        <title>Finance & Insurance Video Content | BrandKraf</title>
+        <meta name="description" content="Finance is intimidating. Our creators break down complex financial concepts, building unprecedented trust and approachability for banks, apps, and insurance firms." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function FinanceUGCPage() {
                 </span>
                 <h1 className="mb-6">Build Unprecedented Trust</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Finance is intimidating. UGC creators break down complex financial concepts, building approachability for banks, apps, and insurance firms.
+                  Finance is intimidating. Our creators break down complex financial concepts, building approachability for banks, apps, and insurance firms.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function FinanceUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Finance?</h2>
+              <h2>Why Video Content for Finance?</h2>
               <p className="text-muted-foreground mt-4">Consumers trust peers over institutions when it comes to their money.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function FinanceUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section */}
+        {/* Featured Video Content Section */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <motion.div 
@@ -112,7 +112,7 @@ export default function FinanceUGCPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured UGC Content</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Video Content</h2>
               <div className="w-24 h-1 bg-[#14B8A6] mx-auto rounded-full"></div>
             </motion.div>
             
@@ -170,7 +170,7 @@ export default function FinanceUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: WealthGrow App</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Educational UGC lowered our user acquisition cost drastically."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Educational video content lowered our user acquisition cost drastically."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">-60%</div>

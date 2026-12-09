@@ -8,7 +8,7 @@ export const locations = [
     state: 'Federal Territory',
     metaTitle: 'Digital Marketing Agency in Kuala Lumpur | BrandKraf',
     metaDescription:
-      'BrandKraf is a Kuala Lumpur digital marketing agency helping KL businesses grow with UGC, TikTok, paid ads, social media, and AI marketing. Get a free quote.',
+      'BrandKraf is a Kuala Lumpur digital marketing agency helping KL businesses grow with video content, TikTok, paid ads, social media, and AI marketing. Get a free quote.',
     intro:
       'Kuala Lumpur is the most competitive marketing battleground in Malaysia — every brand is fighting for the same feeds and search results. BrandKraf helps KL businesses cut through the noise with content and campaigns built to convert, not just to look good.',
     localContext:
@@ -26,7 +26,7 @@ export const locations = [
     hq: true,
     metaTitle: 'Digital Marketing Agency in Cheras, KL (Our Home Base) | BrandKraf',
     metaDescription:
-      'Digital marketing agency headquartered in Taman Kencana, Cheras — SEO, social media, UGC, paid ads and AI marketing. Visit our office or get a free quote.',
+      'Digital marketing agency headquartered in Taman Kencana, Cheras — SEO, social media, video content, paid ads and AI marketing. Visit our office or get a free quote.',
     intro:
       'Cheras is not just a market we serve — it is home. BrandKraf is headquartered in Taman Kencana, Cheras, which means Cheras businesses get something rare: a full-service digital marketing team you can actually drive to, minutes away, that knows every taman, mall, and MRT stop in the area.',
     localContext:
@@ -36,7 +36,7 @@ export const locations = [
         heading: 'Our office is in Cheras — drop by',
         paragraphs: [
           'BrandKraf operates from 55A, Jalan Kencana 15, Taman Kencana, 56100 Kuala Lumpur, just off the MRR2. Being headquartered here means Cheras clients get face-to-face strategy sessions, fast on-site content shoots at your shop or clinic, and a team that understands the difference between a Taman Connaught crowd and a Sunway Velocity crowd — because we live it daily.',
-          'For food and retail businesses especially, this proximity shows up in the work: we can film UGC and short-form video at your location within days, not weeks, and react to local moments — festivals, pasar malam seasons, mall campaigns — while they still matter.',
+          'For food and retail businesses especially, this proximity shows up in the work: we can film short-form video content at your location within days, not weeks, and react to local moments — festivals, pasar malam seasons, mall campaigns — while they still matter.',
         ],
       },
       {
@@ -58,7 +58,7 @@ export const locations = [
       { question: 'Where exactly is BrandKraf located in Cheras?', answer: 'Our office is at 55A, Jalan Kencana 15, Taman Kencana, 56100 Kuala Lumpur — in Cheras, right beside the MRR2 Taman Kencana interchange, so it is easy to reach from across the Klang Valley. Clients are welcome to visit; just book a slot first so the right team members are in.' },
       { question: 'Do you work with small local businesses in Cheras?', answer: 'Yes — Cheras SMEs are our neighbours and our core clientele: F&B outlets, clinics, tuition centres, workshops, retailers, and online sellers. We scale the scope to your budget, starting from focused single-channel packages.' },
       { question: 'Can you help my Cheras business appear in Google Maps searches?', answer: 'Absolutely — local SEO is one of our core services. We optimise your Google Business Profile, build citations and reviews, and create locally-relevant content so you rank in the Map Pack for "near me" and Cheras-area searches.' },
-      { question: 'Do you film content at our premises?', answer: 'Yes, and being based in Cheras makes it fast — we can typically schedule on-site UGC and video shoots at Cheras locations within days.' },
+      { question: 'Do you film content at our premises?', answer: 'Yes, and being based in Cheras makes it fast — we can typically schedule on-site video shoots at Cheras locations within days.' },
       { question: 'Which nearby areas do you also cover?', answer: 'Everywhere within and beyond the Klang Valley — including Bandar Tun Razak, Ampang, Kajang, Seri Kembangan, Puchong, and Damansara, plus the wider KL and Selangor region. Distance is never a barrier; we serve clients nationwide remotely.' },
       { question: 'How much does digital marketing cost in Cheras?', answer: 'The same transparent rates as everywhere we operate: most SMEs invest RM1,500–RM8,000 a month before ad spend. Use our free cost calculator for an instant estimate, or drop by the office for an exact quote.' },
     ],
@@ -69,7 +69,7 @@ export const locations = [
     state: 'Kuala Lumpur',
     metaTitle: 'Digital Marketing Agency in Bandar Tun Razak, KL | BrandKraf',
     metaDescription:
-      'Digital marketing for Bandar Tun Razak businesses — SEO, social media, UGC, and paid ads from BrandKraf, headquartered minutes away in Cheras. Free consultation.',
+      'Digital marketing for Bandar Tun Razak businesses — SEO, social media, video content, and paid ads from BrandKraf, headquartered minutes away in Cheras. Free consultation.',
     intro:
       'Bandar Tun Razak is one of KL’s most established residential heartlands — dense, loyal, and deeply local. BrandKraf is headquartered minutes away in Cheras, making us the closest full-service digital marketing team to businesses along the Bandar Tun Razak corridor.',
     localContext:
@@ -87,7 +87,7 @@ export const locations = [
     state: 'Kuala Lumpur / Selangor',
     metaTitle: 'Digital Marketing Agency in Ampang | BrandKraf',
     metaDescription:
-      'Digital marketing agency serving Ampang and Ampang Jaya — SEO, social media, UGC, paid ads, and AI marketing for F&B, healthcare, and retail brands. Free quote.',
+      'Digital marketing agency serving Ampang and Ampang Jaya — SEO, social media, video content, paid ads, and AI marketing for F&B, healthcare, and retail brands. Free quote.',
     intro:
       'Ampang is where KL’s embassy row, private healthcare hubs, and one of the city’s richest food scenes meet dense residential townships. BrandKraf helps Ampang businesses turn that built-in foot traffic and reputation into measurable online demand.',
     localContext:
@@ -105,7 +105,7 @@ export const locations = [
     state: 'Kuala Lumpur / Selangor',
     metaTitle: 'Digital Marketing Agency in Damansara | BrandKraf',
     metaDescription:
-      'Digital marketing for the Damansara corridor — Damansara Heights, TTDI, Damansara Utama, Mutiara Damansara. SEO, social media, UGC, and paid ads that convert. Free quote.',
+      'Digital marketing for the Damansara corridor — Damansara Heights, TTDI, Damansara Utama, Mutiara Damansara. SEO, social media, video content, and paid ads that convert. Free quote.',
     intro:
       'The Damansara corridor — from Damansara Heights and TTDI to Damansara Utama, Uptown, and Mutiara Damansara — is the Klang Valley’s premium business belt. BrandKraf helps Damansara brands market with the polish this audience expects, backed by the performance data that justifies premium budgets.',
     localContext:
@@ -114,7 +114,7 @@ export const locations = [
       { question: 'Which Damansara areas do you cover?', answer: 'The full corridor: Damansara Heights, TTDI, Damansara Utama, Damansara Uptown, Mutiara Damansara, Bandar Utama, and neighbouring Kota Damansara — with campaigns geo-targeted to each area’s distinct audience.' },
       { question: 'Do you work with professional firms and B2B companies in Damansara?', answer: 'Yes — law firms, financial advisories, agencies, and consultancies are a natural fit. We lean on LinkedIn, Google Ads, SEO, and authority content rather than consumer-style social campaigns.' },
       { question: 'Can you make my TTDI cafe or boutique stand out?', answer: 'TTDI runs on aesthetics and word of mouth. We produce scroll-stopping visual content, partner with the right local creators, and run precise geo-targeted campaigns that reach the TTDI and Bangsar crowd without wasting budget.' },
-      { question: 'We already do marketing in-house — can you work alongside our team?', answer: 'Yes. Many Damansara clients keep strategy or brand in-house and plug us in for what they lack — performance ads, SEO, UGC production, or short-form video at scale.' },
+      { question: 'We already do marketing in-house — can you work alongside our team?', answer: 'Yes. Many Damansara clients keep strategy or brand in-house and plug us in for what they lack — performance ads, SEO, or short-form video content at scale.' },
     ],
   },
   {
@@ -123,7 +123,7 @@ export const locations = [
     state: 'Selangor',
     metaTitle: 'Digital Marketing Agency in Puchong | BrandKraf',
     metaDescription:
-      'Puchong digital marketing agency — SEO, social media, UGC, paid ads, and e-commerce marketing for SMEs in Bandar Puteri, Bandar Puchong Jaya & IOI. Free consultation.',
+      'Puchong digital marketing agency — SEO, social media, video content, paid ads, and e-commerce marketing for SMEs in Bandar Puteri, Bandar Puchong Jaya & IOI. Free consultation.',
     intro:
       'Puchong is one of the Klang Valley’s hardest-working business towns — a dense grid of SMEs, e-commerce sellers, and family businesses stretching from Bandar Puteri to IOI Mall. BrandKraf gives Puchong businesses the marketing firepower to compete far beyond the LDP.',
     localContext:
@@ -141,7 +141,7 @@ export const locations = [
     state: 'Selangor',
     metaTitle: 'Digital Marketing Agency in Kajang | BrandKraf',
     metaDescription:
-      'Kajang digital marketing agency — SEO, social media, UGC, and paid ads for F&B, property, education, and retail businesses in Kajang & Bangi. Free consultation.',
+      'Kajang digital marketing agency — SEO, social media, video content, and paid ads for F&B, property, education, and retail businesses in Kajang & Bangi. Free consultation.',
     intro:
       'Kajang has outgrown its satay-town fame: the MRT terminus, massive new townships, and a young family demographic have made it one of the Klang Valley’s fastest-growing markets. BrandKraf helps Kajang businesses capture that growth before their competitors do.',
     localContext:
@@ -177,14 +177,14 @@ export const locations = [
     state: 'Selangor',
     metaTitle: 'Digital Marketing Agency in Petaling Jaya (PJ) | BrandKraf',
     metaDescription:
-      'Digital marketing agency for Petaling Jaya businesses. BrandKraf delivers UGC, TikTok, paid ads, social media, and AI marketing for PJ SMEs and corporates. Free quote.',
+      'Digital marketing agency for Petaling Jaya businesses. BrandKraf delivers video content, TikTok, paid ads, social media, and AI marketing for PJ SMEs and corporates. Free quote.',
     intro:
       'Petaling Jaya is one of the densest commercial hubs in the Klang Valley, packed with SMEs, tech companies, and retail brands all competing online. BrandKraf gives PJ businesses the content engine and ad strategy to stand out and grow.',
     localContext:
       'PJ runs on a mix of corporate offices around Section 13 and the PJ business districts, busy retail at places like 1 Utama and Sunway, and a thriving SME community. These audiences expect polished, credible brands — so we pair scroll-stopping creative with the data discipline that PJ decision-makers respect. Being right next door in the Klang Valley means fast, hands-on collaboration.',
     faqs: [
       { question: 'Do you serve businesses across Petaling Jaya and Selangor?', answer: 'Yes — we work with brands throughout PJ, Damansara, Sunway, and the wider Selangor area, both remotely and in person.' },
-      { question: 'What digital marketing services do PJ businesses use most?', answer: 'Social media management, paid ads (Meta and Google), and UGC content are the most requested by PJ SMEs, often combined into a managed multi-channel package.' },
+      { question: 'What digital marketing services do PJ businesses use most?', answer: 'Social media management, paid ads (Meta and Google), and video content are the most requested by PJ SMEs, often combined into a managed multi-channel package.' },
       { question: 'Can you help a B2B company in PJ?', answer: 'Yes. For B2B brands we lean on LinkedIn, Google Ads, content marketing, and lead-generation funnels rather than purely awareness-based social.' },
     ],
   },
@@ -194,7 +194,7 @@ export const locations = [
     state: 'Selangor',
     metaTitle: 'Digital Marketing Agency in Shah Alam | BrandKraf',
     metaDescription:
-      'Shah Alam digital marketing agency. BrandKraf helps manufacturers, SMEs, and retailers in Shah Alam grow with content, paid ads, UGC, and AI marketing. Get a quote.',
+      'Shah Alam digital marketing agency. BrandKraf helps manufacturers, SMEs, and retailers in Shah Alam grow with video content, paid ads, and AI marketing. Get a quote.',
     intro:
       'As the capital of Selangor and a major industrial centre, Shah Alam is home to manufacturers, distributors, and growing consumer brands. BrandKraf helps Shah Alam businesses turn that operational strength into online demand.',
     localContext:
@@ -204,7 +204,7 @@ export const locations = [
         heading: 'A marketing agency built for how Shah Alam buys',
         paragraphs: [
           'Shah Alam is two markets in one: industrial B2B buyers researching suppliers on Google and LinkedIn during working hours, and one of Selangor’s fastest-growing consumer populations scrolling TikTok and Instagram at night. A one-size campaign wastes money on both.',
-          'For manufacturers and B2B suppliers we run search-led strategies — SEO, Google Ads, LinkedIn, and professional capability content that wins tenders and distributor enquiries. For Shah Alam’s retail, F&B, and services brands we run social-first growth: short-form video, UGC, and geo-targeted ads across the city’s sections. Same team, martech discipline, and one clear monthly report.',
+          'For manufacturers and B2B suppliers we run search-led strategies — SEO, Google Ads, LinkedIn, and professional capability content that wins tenders and distributor enquiries. For Shah Alam’s retail, F&B, and services brands we run social-first growth: short-form video content and geo-targeted ads across the city’s sections. Same team, martech discipline, and one clear monthly report.',
         ],
       },
     ],
@@ -212,7 +212,7 @@ export const locations = [
       { question: 'How much does a marketing agency in Shah Alam cost?', answer: 'The same transparent rates we publish for all of Malaysia: most Shah Alam SMEs invest RM1,500–RM8,000 a month before ad spend. B2B lead-gen retainers and consumer social packages are scoped separately — start with a free strategy call for an exact quote.' },
       { question: 'Do you work with manufacturers and B2B companies in Shah Alam?', answer: 'Yes. We help industrial and B2B brands with professional content, lead-generation campaigns, SEO, and LinkedIn and Google Ads to reach buyers and distributors.' },
       { question: 'Can digital marketing work for industrial businesses?', answer: 'Definitely. Even niche B2B and manufacturing companies benefit from being found on Google, building credibility with content, and generating qualified enquiries online.' },
-      { question: 'Do you offer video and UGC production in Shah Alam?', answer: 'Yes — we produce UGC and professional video content for brands across the Klang Valley, including on-site shoots where needed.' },
+      { question: 'Do you offer video content production in Shah Alam?', answer: 'Yes — we produce professional video content for brands across the Klang Valley, including on-site shoots where needed.' },
     ],
   },
   {
@@ -221,7 +221,7 @@ export const locations = [
     state: 'Selangor',
     metaTitle: 'Digital Marketing Agency in Subang Jaya | BrandKraf',
     metaDescription:
-      'Digital marketing agency for Subang Jaya. BrandKraf grows SS15, USJ, and Subang businesses with social media, paid ads, UGC, and AI marketing. Free consultation.',
+      'Digital marketing agency for Subang Jaya. BrandKraf grows SS15, USJ, and Subang businesses with social media, paid ads, video content, and AI marketing. Free consultation.',
     intro:
       'Subang Jaya is a young, commercially vibrant city with a huge student and professional population — a perfect audience for social-first marketing. BrandKraf helps Subang businesses capture that attention and turn it into sales.',
     localContext:
@@ -238,7 +238,7 @@ export const locations = [
     state: 'Johor',
     metaTitle: 'Digital Marketing Agency in Johor Bahru (JB) | BrandKraf',
     metaDescription:
-      'Looking for a digital marketing agency in JB? BrandKraf grows Johor Bahru businesses with SEO, social media, paid ads, UGC, and AI marketing — for Johor and cross-border Singapore audiences.',
+      'Looking for a digital marketing agency in JB? BrandKraf grows Johor Bahru businesses with SEO, social media, paid ads, video content, and AI marketing — for Johor and cross-border Singapore audiences.',
     intro:
       'Johor Bahru sits at Malaysia’s southern gateway, with a booming economy and a unique cross-border audience next to Singapore. Whether customers search for a “digital marketing agency in JB” or scroll TikTok from across the Causeway, BrandKraf helps JB businesses capture both local Johoreans and high-value Singaporean spend.',
     localContext:
@@ -281,13 +281,13 @@ export const locations = [
     state: 'Penang',
     metaTitle: 'Digital Marketing Agency in Penang (George Town) | BrandKraf',
     metaDescription:
-      'Penang digital marketing agency. BrandKraf helps George Town and Penang businesses grow with social media, paid ads, UGC, and AI marketing. Free consultation.',
+      'Penang digital marketing agency. BrandKraf helps George Town and Penang businesses grow with social media, paid ads, video content, and AI marketing. Free consultation.',
     intro:
       'Penang blends a world-famous tourism and F&B scene with a serious tech and manufacturing economy. BrandKraf helps Penang businesses tell their story to both visitors and the local market with content that travels.',
     localContext:
-      'From the heritage streets and cafes of George Town to the industrial parks of Bayan Lepas, Penang is two markets in one — a tourism and lifestyle audience hungry for shareable content, and a B2B/tech sector that needs credibility and lead generation. We tailor to both: highly visual social and UGC for hospitality and F&B brands, and professional content plus search and LinkedIn for Penang’s tech and manufacturing companies.',
+      'From the heritage streets and cafes of George Town to the industrial parks of Bayan Lepas, Penang is two markets in one — a tourism and lifestyle audience hungry for shareable content, and a B2B/tech sector that needs credibility and lead generation. We tailor to both: highly visual social and video content for hospitality and F&B brands, and professional content plus search and LinkedIn for Penang’s tech and manufacturing companies.',
     faqs: [
-      { question: 'Do you help tourism and F&B businesses in Penang?', answer: 'Yes — Penang’s hospitality and F&B scene is ideal for visual, shareable content. We create UGC and social campaigns that attract both tourists and locals.' },
+      { question: 'Do you help tourism and F&B businesses in Penang?', answer: 'Yes — Penang’s hospitality and F&B scene is ideal for visual, shareable content. We create video content and social campaigns that attract both tourists and locals.' },
       { question: 'Can you support Penang tech and manufacturing companies?', answer: 'Yes. For B2B and tech brands in Bayan Lepas and beyond, we focus on professional content, SEO, Google Ads, and LinkedIn to generate qualified leads.' },
       { question: 'Do you work remotely with Penang clients?', answer: 'Yes — we work seamlessly with clients across Malaysia remotely, with on-site production arranged when a shoot is needed.' },
     ],
@@ -303,7 +303,7 @@ export const locationsMs = {
     state: 'Wilayah Persekutuan',
     metaTitle: 'Agensi Pemasaran Digital di Kuala Lumpur | BrandKraf',
     metaDescription:
-      'BrandKraf ialah agensi pemasaran digital Kuala Lumpur yang membantu perniagaan KL berkembang dengan UGC, TikTok, iklan berbayar, media sosial, dan pemasaran AI. Dapatkan sebut harga percuma.',
+      'BrandKraf ialah agensi pemasaran digital Kuala Lumpur yang membantu perniagaan KL berkembang dengan kandungan video, TikTok, iklan berbayar, media sosial, dan pemasaran AI. Dapatkan sebut harga percuma.',
     intro:
       'Kuala Lumpur ialah medan pertempuran pemasaran paling kompetitif di Malaysia — setiap jenama bersaing untuk suapan dan hasil carian yang sama. BrandKraf membantu perniagaan KL menembusi kebisingan dengan kandungan dan kempen yang dibina untuk menukar, bukan sekadar kelihatan cantik.',
     localContext:
@@ -318,7 +318,7 @@ export const locationsMs = {
     state: 'Kuala Lumpur',
     metaTitle: 'Agensi Pemasaran Digital di Cheras, KL (Pangkalan Kami) | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital beribu pejabat di Taman Kencana, Cheras — SEO, media sosial, UGC, iklan berbayar dan pemasaran AI. Kunjungi kami atau dapatkan sebut harga percuma.',
+      'Agensi pemasaran digital beribu pejabat di Taman Kencana, Cheras — SEO, media sosial, kandungan video, iklan berbayar dan pemasaran AI. Kunjungi kami atau dapatkan sebut harga percuma.',
     intro:
       'Cheras bukan sekadar pasaran yang kami layani — ia rumah kami. BrandKraf beribu pejabat di Taman Kencana, Cheras, yang bermakna perniagaan Cheras mendapat sesuatu yang jarang: pasukan pemasaran digital perkhidmatan penuh yang anda benar-benar boleh pandu ke sana, beberapa minit sahaja, yang mengenali setiap taman, pusat beli-belah, dan stesen MRT di kawasan ini.',
     localContext:
@@ -328,7 +328,7 @@ export const locationsMs = {
         heading: 'Pejabat kami di Cheras — singgahlah',
         paragraphs: [
           'BrandKraf beroperasi dari 55A, Jalan Kencana 15, Taman Kencana, 56100 Kuala Lumpur, berhampiran MRR2. Beribu pejabat di sini bermakna pelanggan Cheras mendapat sesi strategi bersemuka, penggambaran kandungan pantas di kedai atau klinik anda, dan pasukan yang memahami perbezaan antara kerumunan Taman Connaught dan kerumunan Sunway Velocity — kerana kami menghayatinya setiap hari.',
-          'Untuk perniagaan makanan dan runcit khususnya, kedekatan ini terpancar dalam hasil kerja: kami boleh merakam UGC dan video bentuk pendek di lokasi anda dalam beberapa hari, bukan minggu, dan bertindak balas kepada saat tempatan — perayaan, musim pasar malam, kempen pusat beli-belah — semasa ia masih bermakna.',
+          'Untuk perniagaan makanan dan runcit khususnya, kedekatan ini terpancar dalam hasil kerja: kami boleh merakam kandungan video bentuk pendek di lokasi anda dalam beberapa hari, bukan minggu, dan bertindak balas kepada saat tempatan — perayaan, musim pasar malam, kempen pusat beli-belah — semasa ia masih bermakna.',
         ],
       },
       {
@@ -350,7 +350,7 @@ export const locationsMs = {
       { question: 'Di mana tepatnya BrandKraf terletak di Cheras?', answer: 'Pejabat kami di 55A, Jalan Kencana 15, Taman Kencana, 56100 Kuala Lumpur — di Cheras, bersebelahan persimpangan MRR2 Taman Kencana, jadi mudah dikunjungi dari seluruh Lembah Klang. Pelanggan dialu-alukan berkunjung; cuma tempah slot dahulu supaya ahli pasukan yang betul ada.' },
       { question: 'Adakah anda bekerja dengan perniagaan kecil tempatan di Cheras?', answer: 'Ya — PKS Cheras ialah jiran kami dan pelanggan teras kami: kedai F&B, klinik, pusat tuisyen, bengkel, peruncit, dan penjual dalam talian. Kami menyesuaikan skop dengan bajet anda, bermula daripada pakej fokus satu saluran.' },
       { question: 'Bolehkah anda membantu perniagaan Cheras saya muncul dalam carian Google Maps?', answer: 'Sudah tentu — SEO tempatan ialah salah satu perkhidmatan teras kami. Kami mengoptimumkan Profil Perniagaan Google anda, membina petikan dan ulasan, dan mencipta kandungan relevan tempatan supaya anda mendapat kedudukan dalam Pek Peta untuk carian "berdekatan saya" dan kawasan Cheras.' },
-      { question: 'Adakah anda merakam kandungan di premis kami?', answer: 'Ya, dan berpangkalan di Cheras menjadikannya pantas — kami biasanya boleh menjadualkan penggambaran UGC dan video di lokasi Cheras dalam beberapa hari.' },
+      { question: 'Adakah anda merakam kandungan di premis kami?', answer: 'Ya, dan berpangkalan di Cheras menjadikannya pantas — kami biasanya boleh menjadualkan penggambaran video di lokasi Cheras dalam beberapa hari.' },
       { question: 'Kawasan berdekatan mana yang anda turut liputi?', answer: 'Di mana-mana sahaja dalam dan di luar Lembah Klang — termasuk Bandar Tun Razak, Ampang, Kajang, Seri Kembangan, Puchong, dan Damansara, serta wilayah KL dan Selangor yang lebih luas. Jarak tidak pernah menjadi halangan; kami melayani pelanggan di seluruh negara secara jarak jauh.' },
       { question: 'Berapa kos pemasaran digital di Cheras?', answer: 'Kadar telus yang sama seperti di mana-mana kami beroperasi: kebanyakan PKS melabur RM1,500–RM8,000 sebulan sebelum perbelanjaan iklan. Gunakan kalkulator kos percuma kami untuk anggaran segera, atau singgah ke pejabat untuk sebut harga tepat.' },
     ],
@@ -359,7 +359,7 @@ export const locationsMs = {
     state: 'Kuala Lumpur',
     metaTitle: 'Agensi Pemasaran Digital di Bandar Tun Razak, KL | BrandKraf',
     metaDescription:
-      'Pemasaran digital untuk perniagaan Bandar Tun Razak — SEO, media sosial, UGC, dan iklan berbayar daripada BrandKraf, beribu pejabat beberapa minit sahaja di Cheras. Perundingan percuma.',
+      'Pemasaran digital untuk perniagaan Bandar Tun Razak — SEO, media sosial, kandungan video, dan iklan berbayar daripada BrandKraf, beribu pejabat beberapa minit sahaja di Cheras. Perundingan percuma.',
     intro:
       'Bandar Tun Razak ialah salah satu kawasan kediaman paling mantap di KL — padat, setia, dan sangat tempatan. BrandKraf beribu pejabat beberapa minit sahaja di Cheras, menjadikan kami pasukan pemasaran digital perkhidmatan penuh yang paling dekat dengan perniagaan di sepanjang koridor Bandar Tun Razak.',
     localContext:
@@ -375,7 +375,7 @@ export const locationsMs = {
     state: 'Kuala Lumpur / Selangor',
     metaTitle: 'Agensi Pemasaran Digital di Ampang | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital yang melayani Ampang dan Ampang Jaya — SEO, media sosial, UGC, iklan berbayar, dan pemasaran AI untuk jenama F&B, penjagaan kesihatan, dan runcit. Sebut harga percuma.',
+      'Agensi pemasaran digital yang melayani Ampang dan Ampang Jaya — SEO, media sosial, kandungan video, iklan berbayar, dan pemasaran AI untuk jenama F&B, penjagaan kesihatan, dan runcit. Sebut harga percuma.',
     intro:
       'Ampang ialah tempat deretan kedutaan KL, hab penjagaan kesihatan swasta, dan salah satu senario makanan terkaya di bandar ini bertemu dengan taman kediaman yang padat. BrandKraf membantu perniagaan Ampang menukar trafik pejalan kaki dan reputasi sedia ada itu menjadi permintaan dalam talian yang boleh diukur.',
     localContext:
@@ -391,7 +391,7 @@ export const locationsMs = {
     state: 'Kuala Lumpur / Selangor',
     metaTitle: 'Agensi Pemasaran Digital di Damansara | BrandKraf',
     metaDescription:
-      'Pemasaran digital untuk koridor Damansara — Damansara Heights, TTDI, Damansara Utama, Mutiara Damansara. SEO, media sosial, UGC, dan iklan berbayar yang menukar. Sebut harga percuma.',
+      'Pemasaran digital untuk koridor Damansara — Damansara Heights, TTDI, Damansara Utama, Mutiara Damansara. SEO, media sosial, kandungan video, dan iklan berbayar yang menukar. Sebut harga percuma.',
     intro:
       'Koridor Damansara — dari Damansara Heights dan TTDI ke Damansara Utama, Uptown, dan Mutiara Damansara — ialah jaluran perniagaan premium Lembah Klang. BrandKraf membantu jenama Damansara memasarkan dengan kegilapan yang dijangkakan penonton ini, disokong data prestasi yang mewajarkan bajet premium.',
     localContext:
@@ -400,13 +400,13 @@ export const locationsMs = {
       { question: 'Kawasan Damansara mana yang anda liputi?', answer: 'Koridor penuh: Damansara Heights, TTDI, Damansara Utama, Damansara Uptown, Mutiara Damansara, Bandar Utama, dan Kota Damansara yang berjiran — dengan kempen disasarkan geografi kepada penonton tersendiri setiap kawasan.' },
       { question: 'Adakah anda bekerja dengan firma profesional dan syarikat B2B di Damansara?', answer: 'Ya — firma guaman, penasihat kewangan, agensi, dan perunding ialah padanan semula jadi. Kami bersandar pada LinkedIn, Google Ads, SEO, dan kandungan kewibawaan dan bukannya kempen sosial gaya pengguna.' },
       { question: 'Bolehkah anda menjadikan kafe atau butik TTDI saya menonjol?', answer: 'TTDI bergerak atas estetika dan dari mulut ke mulut. Kami menghasilkan kandungan visual yang menghentikan susur, bekerjasama dengan pencipta tempatan yang betul, dan menjalankan kempen disasarkan geografi tepat yang mencapai kerumunan TTDI dan Bangsar tanpa membazir bajet.' },
-      { question: 'Kami sudah ada pemasaran dalaman — bolehkah anda bekerja bersama pasukan kami?', answer: 'Ya. Ramai pelanggan Damansara mengekalkan strategi atau jenama secara dalaman dan memasukkan kami untuk apa yang mereka kurang — iklan prestasi, SEO, pengeluaran UGC, atau video bentuk pendek pada skala.' },
+      { question: 'Kami sudah ada pemasaran dalaman — bolehkah anda bekerja bersama pasukan kami?', answer: 'Ya. Ramai pelanggan Damansara mengekalkan strategi atau jenama secara dalaman dan memasukkan kami untuk apa yang mereka kurang — iklan prestasi, SEO, atau kandungan video bentuk pendek pada skala.' },
     ],
   },
   'puchong': {
     metaTitle: 'Agensi Pemasaran Digital di Puchong | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital Puchong — SEO, media sosial, UGC, iklan berbayar, dan pemasaran e-dagang untuk PKS di Bandar Puteri, Bandar Puchong Jaya & IOI. Perundingan percuma.',
+      'Agensi pemasaran digital Puchong — SEO, media sosial, kandungan video, iklan berbayar, dan pemasaran e-dagang untuk PKS di Bandar Puteri, Bandar Puchong Jaya & IOI. Perundingan percuma.',
     intro:
       'Puchong ialah salah satu bandar perniagaan paling gigih di Lembah Klang — grid padat PKS, penjual e-dagang, dan perniagaan keluarga yang terbentang dari Bandar Puteri ke IOI Mall. BrandKraf memberi perniagaan Puchong kuasa pemasaran untuk bersaing jauh melangkaui LDP.',
     localContext:
@@ -421,7 +421,7 @@ export const locationsMs = {
   'kajang': {
     metaTitle: 'Agensi Pemasaran Digital di Kajang | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital Kajang — SEO, media sosial, UGC, dan iklan berbayar untuk perniagaan F&B, hartanah, pendidikan, dan runcit di Kajang & Bangi. Perundingan percuma.',
+      'Agensi pemasaran digital Kajang — SEO, media sosial, kandungan video, dan iklan berbayar untuk perniagaan F&B, hartanah, pendidikan, dan runcit di Kajang & Bangi. Perundingan percuma.',
     intro:
       'Kajang telah melangkaui kemasyhuran bandar satenya: terminal MRT, bandar baharu yang besar, dan demografi keluarga muda telah menjadikannya salah satu pasaran paling pesat berkembang di Lembah Klang. BrandKraf membantu perniagaan Kajang menangkap pertumbuhan itu sebelum pesaing mereka.',
     localContext:
@@ -451,21 +451,21 @@ export const locationsMs = {
   'petaling-jaya': {
     metaTitle: 'Agensi Pemasaran Digital di Petaling Jaya (PJ) | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital untuk perniagaan Petaling Jaya. BrandKraf menyampaikan UGC, TikTok, iklan berbayar, media sosial, dan pemasaran AI untuk PKS dan korporat PJ. Sebut harga percuma.',
+      'Agensi pemasaran digital untuk perniagaan Petaling Jaya. BrandKraf menyampaikan kandungan video, TikTok, iklan berbayar, media sosial, dan pemasaran AI untuk PKS dan korporat PJ. Sebut harga percuma.',
     intro:
       'Petaling Jaya ialah salah satu hab komersial terpadat di Lembah Klang, penuh dengan PKS, syarikat teknologi, dan jenama runcit yang semuanya bersaing dalam talian. BrandKraf memberi perniagaan PJ enjin kandungan dan strategi iklan untuk menonjol dan berkembang.',
     localContext:
       'PJ berjalan atas campuran pejabat korporat sekitar Seksyen 13 dan daerah perniagaan PJ, runcit sibuk di tempat seperti 1 Utama dan Sunway, dan komuniti PKS yang berkembang pesat. Penonton ini mengharapkan jenama yang digilap dan boleh dipercayai — jadi kami menggabungkan kreatif yang menghentikan susur dengan disiplin data yang dihormati pembuat keputusan PJ. Berada betul-betul di sebelah di Lembah Klang bermakna kerjasama yang pantas dan praktikal.',
     faqs: [
       { question: 'Adakah anda berkhidmat untuk perniagaan di seluruh Petaling Jaya dan Selangor?', answer: 'Ya — kami bekerja dengan jenama di seluruh PJ, Damansara, Sunway, dan kawasan Selangor yang lebih luas, secara jarak jauh dan bersemuka.' },
-      { question: 'Perkhidmatan pemasaran digital apa yang paling banyak digunakan perniagaan PJ?', answer: 'Pengurusan media sosial, iklan berbayar (Meta dan Google), dan kandungan UGC ialah yang paling banyak diminta oleh PKS PJ, sering digabungkan menjadi pakej berbilang saluran yang diurus.' },
+      { question: 'Perkhidmatan pemasaran digital apa yang paling banyak digunakan perniagaan PJ?', answer: 'Pengurusan media sosial, iklan berbayar (Meta dan Google), dan kandungan video ialah yang paling banyak diminta oleh PKS PJ, sering digabungkan menjadi pakej berbilang saluran yang diurus.' },
       { question: 'Bolehkah anda membantu syarikat B2B di PJ?', answer: 'Ya. Untuk jenama B2B kami bersandar pada LinkedIn, Google Ads, pemasaran kandungan, dan saluran penjanaan petunjuk dan bukannya sosial berasaskan kesedaran semata-mata.' },
     ],
   },
   'shah-alam': {
     metaTitle: 'Agensi Pemasaran Digital di Shah Alam | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital Shah Alam. BrandKraf membantu pengeluar, PKS, dan peruncit di Shah Alam berkembang dengan kandungan, iklan berbayar, UGC, dan pemasaran AI. Dapatkan sebut harga.',
+      'Agensi pemasaran digital Shah Alam. BrandKraf membantu pengeluar, PKS, dan peruncit di Shah Alam berkembang dengan kandungan video, iklan berbayar, dan pemasaran AI. Dapatkan sebut harga.',
     intro:
       'Sebagai ibu negeri Selangor dan pusat perindustrian utama, Shah Alam ialah rumah kepada pengeluar, pengedar, dan jenama pengguna yang sedang berkembang. BrandKraf membantu perniagaan Shah Alam menukar kekuatan operasi itu menjadi permintaan dalam talian.',
     localContext:
@@ -475,7 +475,7 @@ export const locationsMs = {
         heading: 'Agensi pemasaran yang dibina untuk cara Shah Alam membeli',
         paragraphs: [
           'Shah Alam ialah dua pasaran dalam satu: pembeli B2B industri yang menyelidik pembekal di Google dan LinkedIn semasa waktu kerja, dan salah satu populasi pengguna paling pesat berkembang di Selangor yang menyusur TikTok dan Instagram pada waktu malam. Kempen satu-saiz membazir wang pada kedua-duanya.',
-          'Untuk pengeluar dan pembekal B2B kami menjalankan strategi dipimpin carian — SEO, Google Ads, LinkedIn, dan kandungan keupayaan profesional yang memenangi tender dan pertanyaan pengedar. Untuk jenama runcit, F&B, dan perkhidmatan Shah Alam kami menjalankan pertumbuhan mengutamakan sosial: video bentuk pendek, UGC, dan iklan disasarkan geografi merentasi seksyen-seksyen bandar. Pasukan yang sama, disiplin martech, dan satu laporan bulanan yang jelas.',
+          'Untuk pengeluar dan pembekal B2B kami menjalankan strategi dipimpin carian — SEO, Google Ads, LinkedIn, dan kandungan keupayaan profesional yang memenangi tender dan pertanyaan pengedar. Untuk jenama runcit, F&B, dan perkhidmatan Shah Alam kami menjalankan pertumbuhan mengutamakan sosial: kandungan video bentuk pendek dan iklan disasarkan geografi merentasi seksyen-seksyen bandar. Pasukan yang sama, disiplin martech, dan satu laporan bulanan yang jelas.',
         ],
       },
     ],
@@ -483,13 +483,13 @@ export const locationsMs = {
       { question: 'Berapa kos agensi pemasaran di Shah Alam?', answer: 'Kadar telus yang sama yang kami terbitkan untuk seluruh Malaysia: kebanyakan PKS Shah Alam melabur RM1,500–RM8,000 sebulan sebelum perbelanjaan iklan. Pengekalan penjanaan petunjuk B2B dan pakej sosial pengguna diskop secara berasingan — mulakan dengan panggilan strategi percuma untuk sebut harga tepat.' },
       { question: 'Adakah anda bekerja dengan pengeluar dan syarikat B2B di Shah Alam?', answer: 'Ya. Kami membantu jenama industri dan B2B dengan kandungan profesional, kempen penjanaan petunjuk, SEO, dan LinkedIn serta Google Ads untuk mencapai pembeli dan pengedar.' },
       { question: 'Bolehkah pemasaran digital berfungsi untuk perniagaan industri?', answer: 'Sudah tentu. Malah syarikat B2B dan pembuatan niche pun mendapat manfaat daripada ditemui di Google, membina kredibiliti dengan kandungan, dan menjana pertanyaan berkelayakan dalam talian.' },
-      { question: 'Adakah anda menawarkan pengeluaran video dan UGC di Shah Alam?', answer: 'Ya — kami menghasilkan UGC dan kandungan video profesional untuk jenama di seluruh Lembah Klang, termasuk penggambaran di lokasi apabila diperlukan.' },
+      { question: 'Adakah anda menawarkan pengeluaran kandungan video di Shah Alam?', answer: 'Ya — kami menghasilkan kandungan video profesional untuk jenama di seluruh Lembah Klang, termasuk penggambaran di lokasi apabila diperlukan.' },
     ],
   },
   'subang-jaya': {
     metaTitle: 'Agensi Pemasaran Digital di Subang Jaya | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital untuk Subang Jaya. BrandKraf mengembangkan perniagaan SS15, USJ, dan Subang dengan media sosial, iklan berbayar, UGC, dan pemasaran AI. Perundingan percuma.',
+      'Agensi pemasaran digital untuk Subang Jaya. BrandKraf mengembangkan perniagaan SS15, USJ, dan Subang dengan media sosial, iklan berbayar, kandungan video, dan pemasaran AI. Perundingan percuma.',
     intro:
       'Subang Jaya ialah bandar muda yang bersemangat secara komersial dengan populasi pelajar dan profesional yang besar — penonton yang sempurna untuk pemasaran mengutamakan sosial. BrandKraf membantu perniagaan Subang menangkap perhatian itu dan menukarnya menjadi jualan.',
     localContext:
@@ -503,7 +503,7 @@ export const locationsMs = {
   'johor-bahru': {
     metaTitle: 'Agensi Pemasaran Digital di Johor Bahru (JB) | BrandKraf',
     metaDescription:
-      'Mencari agensi pemasaran digital di JB? BrandKraf mengembangkan perniagaan Johor Bahru dengan SEO, media sosial, iklan berbayar, UGC, dan pemasaran AI — untuk penonton Johor dan rentas sempadan Singapura.',
+      'Mencari agensi pemasaran digital di JB? BrandKraf mengembangkan perniagaan Johor Bahru dengan SEO, media sosial, iklan berbayar, kandungan video, dan pemasaran AI — untuk penonton Johor dan rentas sempadan Singapura.',
     intro:
       'Johor Bahru terletak di pintu masuk selatan Malaysia, dengan ekonomi yang berkembang pesat dan penonton rentas sempadan yang unik bersebelahan Singapura. Sama ada pelanggan mencari "agensi pemasaran digital di JB" atau menyusur TikTok dari seberang Tambak, BrandKraf membantu perniagaan JB menangkap kedua-dua penduduk Johor tempatan dan perbelanjaan Singapura yang bernilai tinggi.',
     localContext:
@@ -545,13 +545,13 @@ export const locationsMs = {
     state: 'Pulau Pinang',
     metaTitle: 'Agensi Pemasaran Digital di Pulau Pinang (George Town) | BrandKraf',
     metaDescription:
-      'Agensi pemasaran digital Pulau Pinang. BrandKraf membantu perniagaan George Town dan Pulau Pinang berkembang dengan media sosial, iklan berbayar, UGC, dan pemasaran AI. Perundingan percuma.',
+      'Agensi pemasaran digital Pulau Pinang. BrandKraf membantu perniagaan George Town dan Pulau Pinang berkembang dengan media sosial, iklan berbayar, kandungan video, dan pemasaran AI. Perundingan percuma.',
     intro:
       'Pulau Pinang menggabungkan senario pelancongan dan F&B yang terkenal di dunia dengan ekonomi teknologi dan pembuatan yang serius. BrandKraf membantu perniagaan Pulau Pinang menceritakan kisah mereka kepada kedua-dua pelawat dan pasaran tempatan dengan kandungan yang merentasi sempadan.',
     localContext:
-      'Daripada jalan warisan dan kafe George Town kepada taman perindustrian Bayan Lepas, Pulau Pinang ialah dua pasaran dalam satu — penonton pelancongan dan gaya hidup yang lapar akan kandungan boleh dikongsi, dan sektor B2B/teknologi yang memerlukan kredibiliti dan penjanaan petunjuk. Kami menyesuaikan kepada kedua-duanya: sosial dan UGC yang sangat visual untuk jenama hospitaliti dan F&B, serta kandungan profesional tambah carian dan LinkedIn untuk syarikat teknologi dan pembuatan Pulau Pinang.',
+      'Daripada jalan warisan dan kafe George Town kepada taman perindustrian Bayan Lepas, Pulau Pinang ialah dua pasaran dalam satu — penonton pelancongan dan gaya hidup yang lapar akan kandungan boleh dikongsi, dan sektor B2B/teknologi yang memerlukan kredibiliti dan penjanaan petunjuk. Kami menyesuaikan kepada kedua-duanya: sosial dan kandungan video yang sangat visual untuk jenama hospitaliti dan F&B, serta kandungan profesional tambah carian dan LinkedIn untuk syarikat teknologi dan pembuatan Pulau Pinang.',
     faqs: [
-      { question: 'Adakah anda membantu perniagaan pelancongan dan F&B di Pulau Pinang?', answer: 'Ya — senario hospitaliti dan F&B Pulau Pinang sesuai untuk kandungan visual yang boleh dikongsi. Kami mencipta UGC dan kempen sosial yang menarik kedua-dua pelancong dan penduduk tempatan.' },
+      { question: 'Adakah anda membantu perniagaan pelancongan dan F&B di Pulau Pinang?', answer: 'Ya — senario hospitaliti dan F&B Pulau Pinang sesuai untuk kandungan visual yang boleh dikongsi. Kami mencipta kandungan video dan kempen sosial yang menarik kedua-dua pelancong dan penduduk tempatan.' },
       { question: 'Bolehkah anda menyokong syarikat teknologi dan pembuatan Pulau Pinang?', answer: 'Ya. Untuk jenama B2B dan teknologi di Bayan Lepas dan seterusnya, kami memfokus pada kandungan profesional, SEO, Google Ads, dan LinkedIn untuk menjana petunjuk berkelayakan.' },
       { question: 'Adakah anda bekerja secara jarak jauh dengan pelanggan Pulau Pinang?', answer: 'Ya — kami bekerja lancar dengan pelanggan di seluruh Malaysia secara jarak jauh, dengan pengeluaran di lokasi diatur apabila penggambaran diperlukan.' },
     ],

@@ -39,8 +39,8 @@ export default function LandingFooter() {
           <img src="/brandkraf-wordmark-light.webp" alt="BrandKraf" width="488" height="96" className="h-8 w-auto" loading="lazy" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
             {T(
-              'BrandKraf is an SSM-registered digital marketing agency in Cheras, Kuala Lumpur, making UGC, TikTok and social media content for Malaysian brands.',
-              'BrandKraf ialah agensi pemasaran digital berdaftar SSM di Cheras, Kuala Lumpur, yang hasilkan content UGC, TikTok dan media sosial untuk brand Malaysia.',
+              'BrandKraf is an SSM-registered digital marketing agency in Cheras, Kuala Lumpur, making video, TikTok and social media content for Malaysian brands.',
+              'BrandKraf ialah agensi pemasaran digital berdaftar SSM di Cheras, Kuala Lumpur, yang hasilkan video content, TikTok dan media sosial untuk brand Malaysia.',
             )}
           </p>
           {socials.length > 0 && (

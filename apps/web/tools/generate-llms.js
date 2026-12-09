@@ -15,7 +15,7 @@ const SITE = 'https://www.brandkraf.com';
 const SERVICES = [
   ['Social Media Management', '/portfolio/social-media-management', 'Full-service social media content, posting, and growth across Instagram, TikTok, Facebook, and more.'],
   ['Paid Advertising', '/portfolio/paid-advertising', 'Profitable Meta, Google, and marketplace (Shopee/Lazada) ad campaigns managed end-to-end.'],
-  ['UGC Content Creation', '/portfolio/ugc-content-creation', 'Authentic, ad-ready user-generated content across every industry.'],
+  ['Video Content Creation', '/portfolio/ugc-content-creation', 'Talking head, product videos, testimonials, skits and more, ready for social media and ads, across every industry.'],
   ['TikTok Live Selling', '/portfolio/tiktok-live-service', 'TikTok live commerce and selling for Malaysian brands.'],
   ['KOC / Influencer Marketing', '/portfolio/koc-kol-service', 'KOC and influencer campaigns that drive measurable sales, not vanity reach.'],
   ['AI-Driven Marketing', '/portfolio/ai-driven-marketing', 'AI-powered marketing strategy, content, and automation.'],
@@ -45,7 +45,7 @@ const section = (title, rows) =>
 function build() {
   const header = `# BrandKraf — Digital Marketing Agency in Malaysia
 
-> BrandKraf is a Kuala Lumpur-based digital marketing agency that helps Malaysian businesses grow with user-generated content (UGC), TikTok marketing, Meta and Google ads, social media management, KOC/influencer campaigns, and AI-driven automation.
+> BrandKraf is a Kuala Lumpur-based digital marketing agency that helps Malaysian businesses grow with video content, TikTok marketing, Meta and Google ads, social media management, KOC/influencer campaigns, and AI-driven automation.
 
 BrandKraf is an SSM-registered, full-service agency based in Cheras, Kuala Lumpur, serving SMEs and brands across Malaysia and Southeast Asia — with strategy, content, advertising, and automation under one roof. Contact: admin@brandkraf.com, +60 3-9134 3603.`;
 

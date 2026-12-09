@@ -25,8 +25,8 @@ export default function TechnologyUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Technology & Software (ICT) UGC | BrandKraf</title>
-        <meta name="description" content="Simplify the complex. UGC tutorials, feature walkthroughs, and user testimonials help potential users understand your software's value instantly." />
+        <title>Technology & Software (ICT) Video Content | BrandKraf</title>
+        <meta name="description" content="Simplify the complex. Video tutorials, feature walkthroughs, and user testimonials help potential users understand your software's value instantly." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function TechnologyUGCPage() {
                 </span>
                 <h1 className="mb-6">Simplify the Complex</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  UGC tutorials, feature walkthroughs, and user testimonials help potential users understand your software's value instantly.
+                  Video tutorials, feature walkthroughs, and user testimonials help potential users understand your software's value instantly.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function TechnologyUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Tech?</h2>
+              <h2>Why Video Content for Tech?</h2>
               <p className="text-muted-foreground mt-4">Build trust and accelerate adoption with authentic user experiences.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function TechnologyUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <motion.div 
@@ -112,7 +112,7 @@ export default function TechnologyUGCPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-8"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured UGC Content</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Video Content</h2>
               <div className="w-24 h-1 bg-[#14B8A6] mx-auto rounded-full"></div>
             </motion.div>
             <PortfolioTeaser industry="technology" />
@@ -169,7 +169,7 @@ export default function TechnologyUGCPage() {
                     <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
                     <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: CloudSync API</span>
                   </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Developer-focused UGC lowered our trial acquisition cost massively."</p>
+                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Developer-focused content lowered our trial acquisition cost massively."</p>
                   <div className="flex gap-6 border-t border-border pt-4">
                     <div>
                       <div className="text-xl font-bold text-foreground">3x</div>

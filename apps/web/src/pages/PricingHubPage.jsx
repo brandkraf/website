@@ -29,8 +29,8 @@ export default function PricingHubPage() {
       link: "/pricing/social-media-management"
     },
     {
-      title: T('UGC Content Creation', 'Penciptaan Kandungan UGC'),
-      description: T('Authentic user-generated content that builds trust and converts viewers into customers.', 'Kandungan jana pengguna autentik yang membina kepercayaan dan menukar penonton menjadi pelanggan.'),
+      title: T('Video Content Creation', 'Penghasilan Video Content'),
+      description: T('Video content that builds trust and turns viewers into customers: talking head, product videos and more.', 'Video content yang membina kepercayaan dan menukar penonton menjadi pelanggan: talking head, video produk dan pelbagai lagi.'),
       icon: Video,
       link: "/pricing/ugc-content-creation"
     },

@@ -21,7 +21,7 @@ const SERVICES = [
   { label: 'SEO & AEO Services', label_ms: 'Perkhidmatan SEO & AEO', href: '/portfolio/seo-services', icon: Search },
   { label: 'Social Media Management', label_ms: 'Pengurusan Media Sosial', href: '/portfolio/social-media-management', icon: Megaphone },
   { label: 'Paid Advertising', label_ms: 'Pengiklanan Berbayar', href: '/portfolio/paid-advertising', icon: Target },
-  { label: 'UGC Content Creation', label_ms: 'Penciptaan Kandungan UGC', href: '/portfolio/ugc-content-creation', icon: Video },
+  { label: 'Video Content Creation', label_ms: 'Penghasilan Video Content', href: '/portfolio/ugc-content-creation', icon: Video },
   { label: 'TikTok Live Selling', label_ms: 'Jualan Langsung TikTok', href: '/portfolio/tiktok-live-service', icon: Radio },
   { label: 'KOC / Influencer Marketing', label_ms: 'Pemasaran KOC / Pempengaruh', href: '/portfolio/koc-kol-service', icon: Users },
   { label: 'AI-Driven Marketing', label_ms: 'Pemasaran Dipacu AI', href: '/portfolio/ai-driven-marketing', icon: Sparkles },
@@ -32,13 +32,13 @@ const SERVICES = [
 const WHY_EN = [
   '200+ brands grown across Malaysia and SEA',
   'SSM-registered, transparent reporting — no hidden fees',
-  'Full-service: content, ads, UGC, and AI under one roof',
+  'Full-service: content, video, ads, and AI under one roof',
   'Data-driven creative built to convert, not just look good',
 ];
 const WHY_MS = [
   '200+ jenama dikembangkan di seluruh Malaysia dan Asia Tenggara',
   'Berdaftar SSM, pelaporan telus — tiada yuran tersembunyi',
-  'Perkhidmatan penuh: kandungan, iklan, UGC, dan AI di bawah satu bumbung',
+  'Perkhidmatan penuh: kandungan, video, iklan, dan AI di bawah satu bumbung',
   'Kreatif dipacu data yang dibina untuk menukar, bukan sekadar kelihatan cantik',
 ];
 

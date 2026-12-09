@@ -10,7 +10,7 @@ import LanguageToggle from './LanguageToggle.jsx';
 
 const services = [
   { icon: Share2,           name: 'Social Media Management', path: '/portfolio/social-media-management',  desc: 'Content strategy & community growth' },
-  { icon: Video,            name: 'UGC Content Creation',    path: '/portfolio/ugc-content-creation',     desc: 'Authentic video & photo content' },
+  { icon: Video,            name: 'Video Content Creation',  path: '/portfolio/ugc-content-creation',     desc: 'Authentic video & photo content' },
   { icon: Target,           name: 'Paid Advertising',        path: '/portfolio/paid-advertising',         desc: 'Meta, TikTok & Google campaigns' },
   { icon: Globe,            name: 'Website Development',     path: '/portfolio/website-development',      desc: 'High-converting websites' },
   { icon: Palette,          name: 'Branding & Creative',     path: '/portfolio/branding-creative',        desc: 'Identity, logo & brand guidelines' },

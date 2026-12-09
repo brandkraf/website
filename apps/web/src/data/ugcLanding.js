@@ -180,7 +180,7 @@ export const PORTFOLIO_READY = LANDING_PORTFOLIO.some((c) => c.videos.length > 0
 // countdown that restarts is false urgency (src/components/ugc-landing/priority.jsx).
 export const PRIORITY_WINDOW = { hours: 72 };
 
-// UGC client testimonials. Add them here when you have them: the landing page shows
+// Client testimonials. Add them here when you have them: the landing page shows
 // them as WhatsApp messages in its "Bukti sebenar" section, which is hidden while
 // this list is empty:
 //   { name: 'Aisyah', company: 'Brand Sdn Bhd', quote: { ms: '...', en: '...' } },
@@ -193,17 +193,17 @@ export function enquiryMessage(lang, pkgId) {
   const pkg = UGC_PACKAGES.find((p) => p.id === pkgId);
   if (pkg) {
     return ms
-      ? `Hi BrandKraf! Saya berminat dengan ${pkg.name.ms} (${pkg.videos} video UGC sebulan). Boleh share info lanjut?`
-      : `Hi BrandKraf! I'm interested in the ${pkg.name.en} (${pkg.videos} UGC videos a month). Could you share more details?`;
+      ? `Hi BrandKraf! Saya berminat dengan ${pkg.name.ms} (${pkg.videos} video content). Boleh share info lanjut?`
+      : `Hi BrandKraf! I'm interested in the ${pkg.name.en} (${pkg.videos} content videos). Could you share more details?`;
   }
   if (pkgId === UGC_CUSTOM.id) {
     return ms
-      ? 'Hi BrandKraf! Saya nak tanya pasal Pakej Custom untuk video UGC (lebih banyak video / ramai creator).'
-      : "Hi BrandKraf! I'd like to ask about a Custom UGC package (more videos / multiple creators).";
+      ? 'Hi BrandKraf! Saya nak tanya pasal Pakej Custom untuk video content (lebih banyak video / ramai creator).'
+      : "Hi BrandKraf! I'd like to ask about a Custom content package (more videos / multiple creators).";
   }
   return ms
-    ? 'Hi BrandKraf! Saya nak tahu lebih lanjut pasal pakej video UGC.'
-    : "Hi BrandKraf! I'd like to know more about your UGC video packages.";
+    ? 'Hi BrandKraf! Saya nak tahu lebih lanjut pasal pakej video content.'
+    : "Hi BrandKraf! I'd like to know more about your video content packages.";
 }
 
 // The WhatsApp message from the portfolio (the button under it and the video player):

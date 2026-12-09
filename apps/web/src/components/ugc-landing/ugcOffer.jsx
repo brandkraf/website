@@ -2,14 +2,14 @@ import React from 'react';
 import { BadgeCheck, Clapperboard, FileText, Info, PackageCheck, Quote, RefreshCw, ShieldCheck, UserCheck } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/BrandIcons.jsx';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
-import { UGC_PACKAGES, formatRM } from '@/data/ugcPackages.js';
+import { PACKAGE_RANGE, UGC_PACKAGES, formatRM, joinList, shortName } from '@/data/ugcPackages.js';
 import { Reveal } from './primitives.jsx';
 
-// The UGC offer as both the ads landing page (src/pages/UGCLandingPage.jsx) and the
+// The content offer as both the ads landing page (src/pages/UGCLandingPage.jsx) and the
 // sales kit (src/pages/SalesKitPage.jsx) present it: the steps, the FAQ, the talent
 // guarantee, the founder's note. One copy, so the two pages never disagree.
 
-const [STARTER, GROWTH] = UGC_PACKAGES;
+const NAMES = UGC_PACKAGES.map(shortName);
 
 const useT = () => {
   const { lang } = useLanguage();
@@ -46,10 +46,17 @@ export function useUgcFaqs() {
   const T = useT();
   return [
     {
+      q: T('What kind of videos do you make?', 'Video jenis apa yang BrandKraf buat?'),
+      a: T(
+        "All kinds of content, not only talking head: product videos, testimonials, comedy skits, trend videos, behind the scenes and personal branding. Tell us about your brand and we'll suggest the styles that suit it. Our portfolio has examples of each.",
+        'Macam-macam content, bukan talking head je: video produk, testimoni, comedy skit, video trend, behind the scene dan personal branding. Ceritakan pasal brand anda, kami cadangkan gaya video yang sesuai. Contoh setiap gaya ada dalam portfolio kami.',
+      ),
+    },
+    {
       q: T('Is the price per month or one-off?', 'Harga ni sebulan ke sekali bayar?'),
       a: T(
-        `The package prices are monthly: ${formatRM(STARTER.price)} for ${STARTER.videos} videos (Starter) or ${formatRM(GROWTH.price)} for ${GROWTH.videos} videos (Growth).`,
-        `Harga pakej dikira sebulan: ${formatRM(STARTER.price)} untuk ${STARTER.videos} video (Starter) atau ${formatRM(GROWTH.price)} untuk ${GROWTH.videos} video (Growth).`,
+        `One-off, not monthly: ${joinList(UGC_PACKAGES.map((p) => `${formatRM(p.price)} for ${p.videos} videos (${shortName(p)})`), 'or')}.`,
+        `Sekali bayar je, bukan bulanan: ${joinList(UGC_PACKAGES.map((p) => `${formatRM(p.price)} untuk ${p.videos} video (${shortName(p)})`), 'atau')}.`,
       ),
     },
     {
@@ -69,8 +76,8 @@ export function useUgcFaqs() {
     {
       q: T('How many creators are in a package?', 'Berapa ramai creator dalam satu pakej?'),
       a: T(
-        "Starter and Growth use 1 professional creator/talent. Want several creators with different looks? That's the Custom package.",
-        'Starter & Growth guna 1 creator/talent profesional. Nak ramai creator dengan profil berbeza? Ambil pakej Custom.',
+        `${joinList(NAMES, 'and')} use 1 professional creator/talent. Want several creators with different looks? That's the Custom package.`,
+        `${joinList(NAMES, '&')} guna 1 creator/talent profesional. Nak ramai creator dengan profil berbeza? Ambil pakej Custom.`,
       ),
     },
     {
@@ -87,8 +94,14 @@ export function useUgcFaqs() {
     {
       q: T("What if I'm not happy with a video?", 'Kalau tak puas hati dengan video?'),
       a: T(
-        `Every package includes editing revisions: ${STARTER.revisions} round on Starter, ${GROWTH.revisions} on Growth and unlimited on Custom. And since you approve the talent before we film, you know who will be in your videos before we start.`,
-        `Setiap pakej ada revision untuk editing: ${STARTER.revisions} kali untuk Starter, ${GROWTH.revisions} kali untuk Growth dan tanpa had untuk Custom. Talent pula anda yang approve sebelum shooting, jadi anda dah tahu siapa yang akan muncul dalam video anda.`,
+        `Every package includes editing revisions: ${joinList(
+          [...UGC_PACKAGES.map((p) => `${p.revisions} round${p.revisions > 1 ? 's' : ''} on ${shortName(p)}`), 'unlimited on Custom'],
+          'and',
+        )}. And since you approve the talent before we film, you know who will be in your videos before we start.`,
+        `Setiap pakej ada revision untuk editing: ${joinList(
+          [...UGC_PACKAGES.map((p) => `${p.revisions} kali untuk ${shortName(p)}`), 'tanpa had untuk Custom'],
+          'dan',
+        )}. Talent pula anda yang approve sebelum shooting, jadi anda dah tahu siapa yang akan muncul dalam video anda.`,
       ),
     },
     {
@@ -152,7 +165,7 @@ export function OfferAssurances() {
   const T = useT();
   const assurances = [
     { icon: BadgeCheck, text: T('Usage rights included', 'Hak guna termasuk') },
-    { icon: RefreshCw, text: T(`${STARTER.revisions}-${GROWTH.revisions} revision rounds`, `${STARTER.revisions}-${GROWTH.revisions} kali revision`) },
+    { icon: RefreshCw, text: T(`${PACKAGE_RANGE.minRevisions}-${PACKAGE_RANGE.maxRevisions} revision rounds`, `${PACKAGE_RANGE.minRevisions}-${PACKAGE_RANGE.maxRevisions} kali revision`) },
     { icon: FileText, text: T('Scripts written for you', 'Skrip kami tuliskan') },
   ];
   return (

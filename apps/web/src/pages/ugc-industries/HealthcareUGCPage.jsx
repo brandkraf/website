@@ -25,8 +25,8 @@ export default function HealthcareUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Healthcare & Medical UGC | BrandKraf</title>
-        <meta name="description" content="Healthcare marketing demands deep empathy and trust. UGC patient testimonials and approachable doctor insights break down anxiety and build lasting community health engagement." />
+        <title>Healthcare & Medical Video Content | BrandKraf</title>
+        <meta name="description" content="Healthcare marketing demands deep empathy and trust. Video patient testimonials and approachable doctor insights break down anxiety and build lasting community health engagement." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function HealthcareUGCPage() {
                 </span>
                 <h1 className="mb-6">Build Trust Through Empathy</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  Healthcare marketing demands deep empathy and trust. UGC patient testimonials and approachable doctor insights break down anxiety and build lasting community health engagement.
+                  Healthcare marketing demands deep empathy and trust. Video patient testimonials and approachable doctor insights break down anxiety and build lasting community health engagement.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function HealthcareUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Healthcare?</h2>
+              <h2>Why Video Content for Healthcare?</h2>
               <p className="text-muted-foreground mt-4">Connect with patients on a human level while maintaining professional credibility and compliance.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function HealthcareUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - 16 Videos Grid */}
+        {/* Featured Video Content Section - 16 Videos Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="healthcare" />

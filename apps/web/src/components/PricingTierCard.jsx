@@ -21,12 +21,17 @@ export default function PricingTierCard({
   ctaText,
   delay = 0,
   serviceCategory,
-  numericPrice
+  numericPrice,
+  period,
+  popularLabel,
 }) {
   const navigate = useNavigate();
   const { lang, lp } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const resolvedCta = ctaText || T('Contact Us', 'Hubungi Kami');
+  // After the price: monthly unless the page says otherwise (the video content
+  // packages are one-off).
+  const resolvedPeriod = period ?? T('/mo', '/bln');
   // Crossed-out "was" prices, the savings badge and the countdown only appear while a
   // real promotion with an end date is running (src/data/promo.js).
   const promo = isPromoActive();
@@ -44,7 +49,7 @@ export default function PricingTierCard({
     <>
       {isPopular && !isCustom && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brandkraf-teal to-brandkraf-purple px-4 py-1 text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-brandkraf-purple/30">
-          {T('Most Popular', 'Paling Popular')}
+          {popularLabel || T('Most Popular', 'Paling Popular')}
         </div>
       )}
 
@@ -56,7 +61,7 @@ export default function PricingTierCard({
 
       <div className="mb-6">
         <h3 className={`mb-2 text-2xl font-bold ${headingColor}`}>{name}</h3>
-        <p className={`h-10 text-sm ${textColor}`}>{description}</p>
+        <p className={`min-h-[2.5rem] text-sm ${textColor}`}>{description}</p>
       </div>
 
       <div className="mb-8 flex min-h-[100px] flex-col justify-center">
@@ -78,18 +83,18 @@ export default function PricingTierCard({
                 )}
               </div>
             )}
-            <div className="flex items-baseline gap-1">
+            <div className="flex flex-wrap items-baseline gap-1">
               <span className="bg-gradient-to-r from-brandkraf-teal to-brandkraf-purple bg-clip-text text-4xl font-extrabold text-transparent">
                 {discountPrice}
               </span>
-              <span className={textColor}>{T('/mo', '/bln')}</span>
+              <span className={textColor}>{resolvedPeriod}</span>
             </div>
             {promo && showTimer && <CountdownTimer endsAt={promoEndTime()} />}
           </div>
         ) : (
           <div className="flex items-baseline gap-1">
             <span className={`text-4xl font-extrabold ${headingColor}`}>{price === 'Custom' ? T('Custom', 'Tersuai') : price}</span>
-            {price !== 'Custom' && <span className={textColor}>{T('/mo', '/bln')}</span>}
+            {price !== 'Custom' && <span className={textColor}>{resolvedPeriod}</span>}
           </div>
         )}
       </div>

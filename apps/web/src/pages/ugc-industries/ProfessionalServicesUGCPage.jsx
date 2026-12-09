@@ -25,8 +25,8 @@ export default function ProfessionalServicesUGCPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet defer={false}>
-        <title>Professional Services UGC | BrandKraf</title>
-        <meta name="description" content="For law firms, consultancies, and agencies, your expertise is your product. UGC transforms dry case studies into engaging thought leadership and powerful client endorsements." />
+        <title>Professional Services Video Content | BrandKraf</title>
+        <meta name="description" content="For law firms, consultancies, and agencies, your expertise is your product. Video content transforms dry case studies into engaging thought leadership and powerful client endorsements." />
       </Helmet>
 
       <Header />
@@ -55,7 +55,7 @@ export default function ProfessionalServicesUGCPage() {
                 </span>
                 <h1 className="mb-6">Establish True Authority</h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                  For law firms, consultancies, and agencies, your expertise is your product. UGC transforms dry case studies into engaging thought leadership and powerful client endorsements.
+                  For law firms, consultancies, and agencies, your expertise is your product. Video content transforms dry case studies into engaging thought leadership and powerful client endorsements.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button size="lg" asChild>
@@ -74,7 +74,7 @@ export default function ProfessionalServicesUGCPage() {
         <section className="py-20 bg-muted/30">
           <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2>Why UGC for Professional Services?</h2>
+              <h2>Why Video Content for Professional Services?</h2>
               <p className="text-muted-foreground mt-4">Bridge the gap between complex corporate services and the human-to-human relationships that close deals.</p>
             </div>
             
@@ -102,7 +102,7 @@ export default function ProfessionalServicesUGCPage() {
           </div>
         </section>
 
-        {/* Featured UGC Content Section - Video Grid */}
+        {/* Featured Video Content Section - Video Grid */}
         <section className="py-24 bg-background border-t border-border/50">
           <div className="container-custom">
             <PortfolioTeaser industry="professional services" />
