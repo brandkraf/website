@@ -154,14 +154,6 @@ export default function AgricultureUGCPage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl border border-border shadow-xl max-w-xs hidden md:block">
-                  <div className="flex items-center gap-4 mb-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span className="font-semibold text-sm">Case Study Highlight</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground italic">"Our transparent farm tour series increased B2B inquiries by 45%."</p>
-                  <p className="text-xs font-bold mt-2">— Midwest Grain Co</p>
-                </div>
               </div>
             </div>
           </div>

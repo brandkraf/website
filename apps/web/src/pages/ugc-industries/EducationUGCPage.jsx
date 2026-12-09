@@ -147,30 +147,6 @@ export default function EducationUGCPage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                
-                {/* Embedded Case Study Highlight */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl border border-border shadow-xl max-w-sm hidden md:block"
-                >
-                  <div className="flex items-center gap-4 mb-3">
-                    <div className="w-3 h-3 rounded-full bg-primary animate-pulse"></div>
-                    <span className="font-semibold text-sm tracking-wide text-primary uppercase">Case Study: Tech Academy Pro</span>
-                  </div>
-                  <p className="text-sm text-foreground mb-4 italic leading-relaxed">"Student-led content became our highest converting ad creative of the year."</p>
-                  <div className="flex gap-6 border-t border-border pt-4">
-                    <div>
-                      <div className="text-xl font-bold text-foreground">42%</div>
-                      <div className="text-xs text-muted-foreground">Enrollment Lift</div>
-                    </div>
-                    <div>
-                      <div className="text-xl font-bold text-foreground">5x</div>
-                      <div className="text-xs text-muted-foreground">Ad ROI</div>
-                    </div>
-                  </div>
-                </motion.div>
               </div>
             </div>
           </div>
