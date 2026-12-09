@@ -32,7 +32,7 @@
 //   TikTok:   Ads Manager > Tools > Events > Web events > your pixel > Pixel ID
 //   Google:   Google Ads > Goals > Conversions > a conversion action for WhatsApp taps >
 //             Tag setup > Install the tag yourself: the AW-... ID and the conversion label
-export const META_PIXEL_ID = '';
+export const META_PIXEL_ID = '1174790284934205';
 export const CLARITY_PROJECT_ID = '';
 export const TIKTOK_PIXEL_ID = '';
 export const GOOGLE_ADS_ID = '';
