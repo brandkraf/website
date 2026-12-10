@@ -108,12 +108,16 @@ and `view_content` events. Keep Clarity's masking on its default (Balanced or St
    - **No Lead** at this point. That is correct.
 4. Open **Admin > Ad enquiries**, paste the same test code into **Meta test code**, find the
    reference from the WhatsApp message, press **Verified lead**: a **Lead** (server) appears
-   in Test events. Press **Paid**, type an amount: a **Purchase** appears with the value.
-5. Clean up: delete the test row (bin icon) and clear the test code field.
+   in Test events. Press **Paid**, type a small amount such as **1**: a **Purchase** appears
+   with the value.
+5. Clean up: delete the test row (bin icon) and clear the test code field. This removes the
+   row from your enquiry log only; Meta keeps the events it received.
 
-Test events are kept apart from real ones and don't affect the ads. The test code only
-lasts for that browser tab. The free Meta Pixel Helper extension for Chrome shows the
-browser events too.
+Test events are **not** kept apart from real ones: Meta says events sent with a test code
+"are not dropped" and still count in Events Manager for targeting and ad measurement. So
+test before the ads start, keep it to one round, and use a tiny amount for the test payment.
+The test code only lasts for that browser tab. The free Meta Pixel Helper extension for
+Chrome shows the browser events too.
 
 ## 5. Ads Manager
 
