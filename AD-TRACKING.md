@@ -7,11 +7,12 @@ Code: `apps/web/src/lib/adTracking.js` (browser), `supabase/functions/bk-signal/
 Nothing is sent to Meta, TikTok, Google Ads or Clarity until its ID is filled in (section 3).
 GA4 already runs on the whole site.
 
-**Setup status (2026-12-09):** the Meta pixel is live. Supabase is set up: `ad-tracking.sql`
-has been run, `bk-signal` is deployed with Verify JWT off, and the secret `META_PIXEL_ID` is
-set; a test tap was logged and then deleted. `SIGNAL_URL` is set in `adTracking.js` (live once
-published). Still to do: the secrets `META_CAPI_TOKEN` (the owner pastes it) and
-`ADMIN_EMAILS`, and turning off new sign-ups (3.1 step 4).
+**Setup status (2026-12-10):** the Meta pixel, the server copies and the enquiry log run on
+the live site. Supabase is set up: `ad-tracking.sql` has been run, `bk-signal` is deployed
+with Verify JWT off, the secrets `META_PIXEL_ID`, `META_CAPI_TOKEN` and `ADMIN_EMAILS` are set,
+new sign-ups are off, and the Site URL is https://www.brandkraf.com (so a password reset
+email from Supabase signs the admin in there; then change the password on `/admin`).
+Still to do: the one-round Events Manager test (section 4) before the ads start.
 
 ## 1. What is measured
 

@@ -188,7 +188,7 @@ function AdminAdEnquiriesPage() {
       if (out && out.row) replaceRow(out.row);
       const meta = out && out.sent && out.sent.meta;
       if (out && out.note) toast.info(out.note);
-      else if (meta && meta.ok) toast.success(meta.test ? 'Done. Sent to Meta Test events.' : 'Done. Sent to Meta.');
+      else if (meta && meta.ok) toast.success(meta.test ? 'Done. Sent to Meta, and it shows in Test events.' : 'Done. Sent to Meta.');
       else if (meta && meta.skipped) toast.success('Saved. (Meta is not connected yet, so nothing was sent.)');
       else if (meta) toast.error(`Saved, but Meta refused it: ${meta.error || 'unknown error'}`);
       else toast.success('Saved.');
@@ -532,7 +532,11 @@ function AdminAdEnquiriesPage() {
                     <p className="text-xs text-gray-500">Helps Meta match the enquiry to the ad. Sent and kept only in scrambled (hashed) form, never as the number.</p>
                   </div>
                 )}
-                {testCode && <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-800">Test code {testCode} is on: this goes to Meta&apos;s Test events, not the real figures.</p>}
+                {testCode && (
+                  <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-800">
+                    Test code {testCode} is on, so this also shows in Meta&apos;s Test events. Meta still counts it like a real event, so test only once{dialog.kind === 'purchase' ? ', with a small amount such as 1' : ''}.
+                  </p>
+                )}
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" disabled={busy} onClick={() => setDialog(null)}>Cancel</Button>
