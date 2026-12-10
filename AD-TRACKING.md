@@ -13,8 +13,8 @@ with Verify JWT off, the secrets `META_PIXEL_ID`, `META_CAPI_TOKEN` and `ADMIN_E
 new sign-ups are off, and the Site URL is https://www.brandkraf.com (so a password reset
 email from Supabase signs the admin in there; then change the password on `/admin`).
 The Events Manager test (section 4) was done on 2026-12-10: Meta accepted the test Lead and
-the test Purchase (RM1) sent from Admin > Ad enquiries. Not set up yet: GA4 leads and sales
-(3.2) and Clarity (3.3).
+the test Purchase (RM1) sent from Admin > Ad enquiries. Clarity (project `zqoru3qdkm`) was
+added the same day. Not set up yet: GA4 leads and sales (3.2).
 
 ## 1. What is measured
 
