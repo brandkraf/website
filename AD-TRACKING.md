@@ -12,7 +12,9 @@ the live site. Supabase is set up: `ad-tracking.sql` has been run, `bk-signal` i
 with Verify JWT off, the secrets `META_PIXEL_ID`, `META_CAPI_TOKEN` and `ADMIN_EMAILS` are set,
 new sign-ups are off, and the Site URL is https://www.brandkraf.com (so a password reset
 email from Supabase signs the admin in there; then change the password on `/admin`).
-Still to do: the one-round Events Manager test (section 4) before the ads start.
+The Events Manager test (section 4) was done on 2026-12-10: Meta accepted the test Lead and
+the test Purchase (RM1) sent from Admin > Ad enquiries. Not set up yet: GA4 leads and sales
+(3.2) and Clarity (3.3).
 
 ## 1. What is measured
 
