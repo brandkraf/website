@@ -14,7 +14,8 @@ new sign-ups are off, and the Site URL is https://www.brandkraf.com (so a passwo
 email from Supabase signs the admin in there; then change the password on `/admin`).
 The Events Manager test (section 4) was done on 2026-12-10: Meta accepted the test Lead and
 the test Purchase (RM1) sent from Admin > Ad enquiries. Clarity (project `zqoru3qdkm`) was
-added the same day. Not set up yet: GA4 leads and sales (3.2).
+added the same day, and so was `GA4_API_SECRET` (3.2): the test lead and purchase sent at
+04:01 UTC showed in GA4 Realtime.
 
 ## 1. What is measured
 
@@ -86,10 +87,20 @@ secret: never put it in the code, a chat or an email.** Only paste it into Supab
 
 ### 3.2 GA4
 
-GA4 Admin > Data display > Events: once the events have arrived (up to a day), mark
-`generate_lead` and `purchase` as **key events**. `whatsapp_click` can be a key event too,
-but if GA4 is linked to Google Ads, import it as a secondary conversion only, so Google
-doesn't optimise for taps as if they were leads.
+GA4 (`G-PYXG7BHCNC`) runs on the whole site. To get verified leads and sales into it too:
+
+1. GA4 Admin > Data collection and modification > Data streams > the website stream >
+   **Measurement Protocol API secrets** > **Create** (accept the user data collection
+   acknowledgement if asked). Save the secret value in Supabase as the secret
+   `GA4_API_SECRET`; never in code or chat.
+2. Admin > Data display > Events > **+ Create event**: name `generate_lead`, switch on
+   **Mark as key event**, choose **Create with code** (the server already sends it), then
+   **Create**. This works before the event has arrived. `purchase` is a key event by default.
+3. GA4 answers 204 even when the secret is wrong, so check a new lead in Reports >
+   **Realtime** (the "Event count by Event name" card covers the last 30 minutes).
+
+`whatsapp_click` can be a key event too, but if GA4 is linked to Google Ads, import it as a
+secondary conversion only, so Google doesn't optimise for taps as if they were leads.
 
 ### 3.3 Clarity
 
