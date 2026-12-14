@@ -188,13 +188,17 @@ export const CASE_VIDEOS = {
 };
 
 // The content case study: the TikTok account of Kagumi Eskavator, a mini excavator
-// dealer, from the user's screenshots (public/sales-kit-media/case-kagumi/, unedited;
-// the header image is a crop of the profile one). On 2026-12-14 the live account showed
-// the same 46.8K followers and 396.5K likes as the profile screenshot. `before` is the
-// user's follower count for when we started. Their "before" screenshot is left out: it
-// shows the same 396.5K likes as today's page. `views` are the counts in the views
-// screenshot, in thousands, row by row, six to a row; `grid` and `header.followers` map
-// the tiles and the follower count in those images, in pixels, so the slide can mark them.
+// dealer, from the user's screenshots (public/sales-kit-media/case-kagumi/). On
+// 2026-12-14 the live account showed the same 46.8K followers and 396.5K likes as the
+// profile screenshot. `before` is the user's follower count for when we started.
+// `strips` are the account's name and stats row, cut at the same framing so they line
+// up: `after` from today's real screenshot, `before` from the user's picture of the page
+// with the starting numbers (1126 followers, 2.6K likes). That picture was made from
+// today's page, not taken back then, so the slide and the lightbox label it
+// "recreated" ("gambaran semula"); keep that label wherever it is shown. `views` are
+// the counts in the views screenshot, in thousands, row by row, six to a row; `grid`
+// and the strips' `followers` map the tiles and the follower counts in those images,
+// in pixels, so the slide can mark them.
 export const TIKTOK_CASE = {
   client: 'Kagumi Eskavator',
   industry: { en: 'A mini excavator dealer', ms: 'Pengedar mini excavator' },
@@ -205,7 +209,16 @@ export const TIKTOK_CASE = {
   after: { followers: 46800, label: '46.8K', month: { en: 'December 2026', ms: 'Disember 2026' } },
   views: [350.4, 480.5, 80.6, 98.1, 127.1, 64.1, 63.9, 166.7, 48.7, 29.7, 90.7, 79.1, 27.7, 55.8, 36.4, 25.3, 19.2, 28.8],
   profile: { src: '/sales-kit-media/case-kagumi/kagumi-profile.webp', w: 1577, h: 1030 },
-  header: { src: '/sales-kit-media/case-kagumi/kagumi-profile-header.webp', w: 880, h: 310, followers: [407, 62, 584, 96] },
+  strips: {
+    w: 650,
+    h: 106,
+    before: {
+      src: '/sales-kit-media/case-kagumi/kagumi-before-strip.webp',
+      full: '/sales-kit-media/case-kagumi/kagumi-before-recreated.webp',
+      followers: [190, 58, 384, 101],
+    },
+    after: { src: '/sales-kit-media/case-kagumi/kagumi-after-strip.webp', followers: [191, 58, 403, 101] },
+  },
   grid: {
     src: '/sales-kit-media/case-kagumi/kagumi-views.webp',
     small: '/sales-kit-media/case-kagumi/kagumi-views-900.webp',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Lock, Maximize2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Lock, Maximize2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { TIKTOK_CASE as C, tiktokCaseFigures } from '@/data/salesKit.js';
@@ -7,11 +7,12 @@ import { Reveal } from '@/components/ugc-landing/primitives.jsx';
 import ImageLightbox from '@/components/sales-kit/ImageLightbox.jsx';
 import QrCode from '@/components/sales-kit/QrCode.jsx';
 
-// The content case study (slide "case-content"): a client's TikTok account, shown with
-// the user's own screenshots, unedited. Rings mark the follower count and the three
-// most-watched videos; everything else is the client's real page. A QR code and a link
-// open the live account, so the client can check the numbers on TikTok during the
-// meeting. Data and where it comes from: TIKTOK_CASE in src/data/salesKit.js.
+// The content case study (slide "case-content"): a client's TikTok account, before and
+// after. The "after" and the video views are today's real screenshots, unedited; the
+// "before" is a recreation with the starting numbers and is labelled as one, on the
+// slide and in the lightbox. Rings mark the follower counts and the three most-watched
+// videos. A QR code and a link open the live account, so the client can check today's
+// numbers on TikTok during the meeting. Data: TIKTOK_CASE in src/data/salesKit.js.
 
 const num = (n) => n.toLocaleString('en-MY');
 const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
@@ -50,6 +51,27 @@ function Shot({ onOpen, openLabel, children }) {
 
 const ring = 'pointer-events-none absolute ring-teal-500 shadow-[0_0_0_6px_rgba(20,184,166,0.22)]';
 
+// The account's name and stats row on a white card, the follower count ringed; it opens
+// the full picture.
+function Strip({ strip, alt, onOpen, openLabel, className, ringClass }) {
+  const { w, h } = C.strips;
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={openLabel}
+      className={cn(
+        'group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white text-left shadow-[0_30px_70px_-40px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/50',
+        className,
+      )}
+    >
+      <img src={strip.src} width={w} height={h} alt={alt} loading="lazy" decoding="async" draggable="false" className="block h-auto w-full select-none" />
+      <span aria-hidden="true" className={cn(ring, 'rounded-lg ring-[3px]', ringClass)} style={boxStyle(strip.followers, w, h)} />
+      <Maximize2 aria-hidden="true" className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-colors group-hover:text-slate-600" />
+    </button>
+  );
+}
+
 export default function TikTokCase() {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
@@ -57,56 +79,67 @@ export default function TikTokCase() {
   const f = tiktokCaseFigures();
 
   const shots = [
-    { id: 'profile', n: 1, src: C.profile.src, caption: { en: `${C.client} on TikTok, ${C.after.month.en}`, ms: `${C.client} di TikTok, ${C.after.month.ms}` } },
-    { id: 'views', n: 2, src: C.grid.src, caption: { en: `Views on ${C.client}'s videos`, ms: `Tontonan video ${C.client}` } },
+    {
+      id: 'before',
+      n: 1,
+      src: C.strips.before.full,
+      caption: {
+        en: `Recreated: ${C.client}'s account when we started, ${num(C.before)} followers`,
+        ms: `Gambaran semula: akaun ${C.client} bila kami mula, ${num(C.before)} followers`,
+      },
+    },
+    { id: 'profile', n: 2, src: C.profile.src, caption: { en: `${C.client} on TikTok, ${C.after.month.en}`, ms: `${C.client} di TikTok, ${C.after.month.ms}` } },
+    { id: 'views', n: 3, src: C.grid.src, caption: { en: `Views on ${C.client}'s videos`, ms: `Tontonan video ${C.client}` } },
   ];
 
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-7 lg:gap-y-4">
-        {/* The account: today's page, and the follower count before and after. */}
-        <Reveal className="flex flex-col gap-4">
-          <Shot onOpen={() => setOpen(0)} openLabel={T('Open the full screenshot of their TikTok page', 'Buka tangkapan skrin penuh page TikTok mereka')}>
-            <img
-              src={C.header.src}
-              width={C.header.w}
-              height={C.header.h}
-              alt={T(
-                `${C.client}'s TikTok profile, ${C.after.month.en}: ${C.after.label} followers`,
-                `Profil TikTok ${C.client}, ${C.after.month.ms}: ${C.after.label} followers`,
-              )}
-              loading="lazy"
-              decoding="async"
-              draggable="false"
-              className="block h-auto w-full select-none"
-            />
-            <span aria-hidden="true" className={cn(ring, 'rounded-lg ring-[3px]')} style={boxStyle(C.header.followers, C.header.w, C.header.h)} />
-          </Shot>
+        {/* The account before and after: the same row of the page, one above the other.
+            The "before" is a recreation and says so. */}
+        <Reveal className="flex flex-col">
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-xs font-semibold text-white/60 sm:text-[13px]">{T('When we started', 'Bila kami mula')}</p>
+            <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] font-medium leading-tight text-white/65 ring-1 ring-white/15">
+              {T('Recreated', 'Gambaran semula')}
+            </span>
+          </div>
+          <Strip
+            strip={C.strips.before}
+            onOpen={() => setOpen(0)}
+            openLabel={T('Open the recreated picture in full', 'Buka gambaran semula saiz penuh')}
+            alt={T(
+              `Recreated picture of ${C.client}'s TikTok account when we started: ${num(C.before)} followers`,
+              `Gambaran semula akaun TikTok ${C.client} bila kami mula: ${num(C.before)} followers`,
+            )}
+            className="opacity-90"
+            ringClass="ring-slate-400 shadow-[0_0_0_6px_rgba(100,116,139,0.18)]"
+          />
 
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-2 sm:gap-3">
-            <div className="rounded-2xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10 sm:px-5 sm:py-3.5">
-              <p className="text-xs font-semibold text-white/50 sm:text-[13px]">{T('When we started', 'Bila kami mula')}</p>
-              <p className="mt-1.5 text-[1.65rem] font-extrabold leading-none tracking-tight text-white/75 tabular-nums sm:text-[2rem]">{num(C.before)}</p>
-              <p className="mt-1.5 text-xs text-white/45 sm:text-sm">followers</p>
-            </div>
-            <div className="flex flex-col items-center gap-1 self-center text-teal-300">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-400/15 ring-1 ring-teal-300/30">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-xs font-bold tabular-nums">+{f.gainK}K</span>
-            </div>
-            <div className="rounded-2xl bg-gradient-to-br from-teal-400/[0.18] to-cyan-400/[0.05] px-4 py-3 ring-1 ring-teal-300/35 sm:px-5 sm:py-3.5">
-              <p className="text-xs font-semibold text-teal-200 sm:text-[13px]">{T(`After ${C.months} months`, `Selepas ${C.months} bulan`)}</p>
-              <p className="mt-1.5 text-[1.65rem] font-extrabold leading-none tracking-tight text-white tabular-nums sm:text-[2rem]">{C.after.label}</p>
-              <p className="mt-1.5 text-xs text-white/55 sm:text-sm">followers · {C.after.month[lang]}</p>
-            </div>
+          <div className="my-2.5 flex items-center justify-center gap-2 text-teal-300">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-400/15 ring-1 ring-teal-300/30">
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-bold tabular-nums">+{f.gainK}K followers</span>
           </div>
 
+          <p className="mb-2 text-xs font-semibold text-teal-200 sm:text-[13px]">
+            {T(`After ${C.months} months`, `Selepas ${C.months} bulan`)} <span className="font-medium text-white/55">· {C.after.month[lang]}</span>
+          </p>
+          <Strip
+            strip={C.strips.after}
+            onOpen={() => setOpen(1)}
+            openLabel={T('Open the full screenshot of their TikTok page', 'Buka tangkapan skrin penuh page TikTok mereka')}
+            alt={T(
+              `${C.client}'s TikTok account, ${C.after.month.en}: ${C.after.label} followers`,
+              `Akaun TikTok ${C.client}, ${C.after.month.ms}: ${C.after.label} followers`,
+            )}
+          />
         </Reveal>
 
         {/* The videos: the views screenshot, the top three marked. */}
         <Reveal delay={0.06} className="flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <Shot onOpen={() => setOpen(1)} openLabel={T('Open the full screenshot of their video views', 'Buka tangkapan skrin penuh tontonan video mereka')}>
+          <Shot onOpen={() => setOpen(2)} openLabel={T('Open the full screenshot of their video views', 'Buka tangkapan skrin penuh tontonan video mereka')}>
             <img
               src={C.grid.small}
               srcSet={`${C.grid.small} 900w, ${C.grid.src} ${C.grid.w}w`}

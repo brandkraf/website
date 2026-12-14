@@ -165,8 +165,8 @@ export const SALES_NOTES = {
       en: [`If your TikTok account had ${tt.after.label} followers, what would change for your business?`],
     },
     tip: {
-      ms: `Bagi client imbas kod QR dan buka akaun ${tt.client} sendiri. Bila mereka nampak angka yang sama di TikTok, mereka percaya. Angka hari ini mungkin beza sikit dari tangkapan skrin.`,
-      en: `Let the client scan the QR code and open ${tt.client}'s account themselves. When they see the same numbers on TikTok, they believe it. Today's numbers may differ a little from the screenshot.`,
+      ms: `Bagi client imbas kod QR dan buka akaun ${tt.client} sendiri. Bila mereka nampak angka yang sama di TikTok, mereka percaya. Angka hari ini mungkin beza sikit dari tangkapan skrin. Gambar "Bila kami mula" tu gambaran semula guna angka masa kami mula, bukan tangkapan skrin dari masa tu. Kalau client tanya, cakap terus terang.`,
+      en: `Let the client scan the QR code and open ${tt.client}'s account themselves. When they see the same numbers on TikTok, they believe it. Today's numbers may differ a little from the screenshot. The "When we started" picture is a recreation with the numbers from when we started, not a screenshot from back then. If the client asks, say so plainly.`,
     },
   },
   testimonials: {
