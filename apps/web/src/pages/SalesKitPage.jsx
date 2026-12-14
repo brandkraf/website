@@ -50,7 +50,7 @@ import PodcastShowcase from '@/components/sales-kit/PodcastShowcase.jsx';
 import JingleStudio from '@/components/sales-kit/JingleStudio.jsx';
 import WebShowcase from '@/components/sales-kit/WebShowcase.jsx';
 import { CaseStudyCards, ResultsBoard } from '@/components/sales-kit/AdsResults.jsx';
-import ClientSpotlights from '@/components/sales-kit/ClientSpotlights.jsx';
+import TikTokCase from '@/components/sales-kit/TikTokCase.jsx';
 import TestimonialWall from '@/components/sales-kit/TestimonialWall.jsx';
 import PortfolioLinks from '@/components/sales-kit/PortfolioLinks.jsx';
 import QrCode from '@/components/sales-kit/QrCode.jsx';
@@ -68,7 +68,7 @@ import {
 import { UGC_CUSTOM, UGC_PACKAGES } from '@/data/ugcPackages.js';
 import { BRAND_STATS } from '@/data/ugcLanding.js';
 import { TEAM_SIZE } from '@/data/team.js';
-import { COMPANY, PROFILE, SLIDES, salesKitMessage } from '@/data/salesKit.js';
+import { COMPANY, PROFILE, SLIDES, TIKTOK_CASE, salesKitMessage } from '@/data/salesKit.js';
 import { EMAIL, OFFICE, OFFICE_FULL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY, whatsappUrl } from '@/data/office.js';
 import { packageName } from '@/lib/salesKitPrep.js';
 import { trackEnquiry } from '@/lib/track.js';
@@ -462,22 +462,30 @@ function SalesKitPresentation() {
             </div>
           </Slide>
 
-          {/* ── 7. Case studies: content ──────────────────────────────────────── */}
-          <Slide id="clients" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24`}>
+          {/* ── 7. Case study: content (a client's TikTok, from their screenshots) ── */}
+          <Slide id="case-content" className={`${SHEET} ${DARK_SHEET} overflow-hidden py-20 sm:py-24 lg:pb-12 lg:pt-24`}>
             <Glow className="-left-40 top-1/3" w={544} rgb={GLOW.teal} alpha={0.14} />
             <Glow className="-right-40 bottom-0" w={480} rgb={GLOW.purple} alpha={0.14} />
             <div className="container-custom relative">
               <SectionHeading
-                className="md:mb-10"
-                eyebrow={T('Case studies: content', 'Kajian kes: content')}
+                compact
+                className="lg:max-w-6xl"
+                eyebrow={T(`Case study: ${TIKTOK_CASE.client}`, `Kajian kes: ${TIKTOK_CASE.client}`)}
                 title={
                   <>
-                    {T('Content we made', 'Content yang kami hasilkan')} <Serif gradient>{T('for real brands.', 'untuk brand sebenar.')}</Serif>
+                    {T(
+                      `From ${TIKTOK_CASE.before.toLocaleString('en-MY')} to ${TIKTOK_CASE.after.label} followers`,
+                      `Dari ${TIKTOK_CASE.before.toLocaleString('en-MY')} ke ${TIKTOK_CASE.after.label} followers`,
+                    )}{' '}
+                    <Serif gradient>{T(`in ${TIKTOK_CASE.months} months.`, `dalam ${TIKTOK_CASE.months} bulan.`)}</Serif>
                   </>
                 }
-                intro={T('Pick a brand and play its videos.', 'Pilih brand, kemudian main videonya.')}
+                intro={T(
+                  `${TIKTOK_CASE.industry.en}, after ${TIKTOK_CASE.months} months of content from our team.`,
+                  `${TIKTOK_CASE.industry.ms}, ${TIKTOK_CASE.months} bulan dengan content dari team kami.`,
+                )}
               />
-              <ClientSpotlights />
+              <TikTokCase />
             </div>
           </Slide>
 

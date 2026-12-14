@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, Coins, Eye, MessageCircle, Play, TrendingUp, Wallet } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 import { adsCaseStudies, adsTotals, costPerResult } from '@/data/adsCaseStudies.js';
-import { CASE_NOTES, CLIENT_SPOTLIGHTS } from '@/data/salesKit.js';
+import { CASE_NOTES, CASE_VIDEOS } from '@/data/salesKit.js';
 import { Reveal } from '@/components/ugc-landing/primitives.jsx';
 import { useVideoLightbox } from '@/components/ugc-landing/VideoLightbox.jsx';
 
@@ -127,7 +127,7 @@ export function CaseStudyCards() {
       <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
         {adsCaseStudies.map((c, i) => {
           const note = CASE_NOTES[c.slug];
-          const spot = CLIENT_SPOTLIGHTS.find((s) => s.id === c.slug);
+          const vids = CASE_VIDEOS[c.slug];
           const metrics = [
             { label: T('conversations', 'perbualan'), value: num(c.results) },
             { label: T('per conversation', 'setiap perbualan'), value: rm(costPerResult(c.spend, c.results)) },
@@ -167,10 +167,10 @@ export function CaseStudyCards() {
                   {note.next[lang]}
                 </p>
 
-                {spot && (
+                {vids && (
                   <button
                     type="button"
-                    onClick={() => open(spot.videos.map((guid) => ({ guid, client: spot.client, categoryLabel: spot.kind[lang] })), 0, 'sales-kit-case')}
+                    onClick={() => open(vids.videos.map((guid) => ({ guid, client: c.client, categoryLabel: vids.kind[lang] })), 0, 'sales-kit-case')}
                     className="mt-5 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/30"
                   >
                     <Play className="h-4 w-4 fill-current" />

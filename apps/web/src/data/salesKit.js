@@ -173,73 +173,10 @@ export const CASE_NOTES = {
   },
 };
 
-// Content we made for clients, with videos to play (Bunny Stream; four each). `kind` is
-// what the videos are, as seen in them.
-export const CLIENT_SPOTLIGHTS = [
-  {
-    id: 'es-laser-aesthetic',
-    client: 'ES Laser & Aesthetic',
-    industry: { en: 'Aesthetic clinic', ms: 'Klinik estetik' },
-    kind: { en: 'Treatment and clinic videos', ms: 'Video rawatan & klinik' },
-    videos: [
-      '1041be33-ed20-484d-8d5a-160a03d944ff', // ES Laser & Aesthetic (2)
-      'bb29b6f1-1678-48b1-a944-e3ec0143b02c', // ES Laser & Aesthetic (7)
-      '42541e11-58c3-48fe-93b9-851aab97931d', // ES Laser & Aesthetic (12)
-      'c014085e-61bf-4611-ba58-4ec555724e6b', // ES Laser & Aesthetic (6)
-    ],
-  },
-  {
-    id: 'izzah-medispa',
-    client: 'Izzah MediSpa',
-    industry: { en: 'Medi-spa', ms: 'Medi-spa' },
-    kind: { en: 'Treatment videos', ms: 'Video rawatan' },
-    videos: [
-      '8cdc6570-0b20-459a-a656-ae357ac0eb76', // Izzah MediSpa (1)
-      '98d2fae3-92b5-4171-89a5-0ded17581675', // Izzah MediSpa (3)
-      '2b8c391b-30f2-4d20-9b2d-cf94ec3be27e', // Izzah MediSpa (8)
-      '4a2b06e2-ae7b-4381-866d-5462326fb742', // Izzah MediSpa (12)
-    ],
-  },
-  {
-    id: 'ghania-skincare',
-    client: 'Ghania Skincare',
-    industry: { en: 'Skincare', ms: 'Penjagaan kulit' },
-    kind: { en: 'Product videos with talent', ms: 'Video produk dengan talent' },
-    videos: [
-      'dfff9970-38e5-4af8-8498-768a9d1412b3', // Ghania Skincare (1)
-      '6c8e957e-2721-438a-971f-db98fe421a4f', // Ghania Skincare (4)
-      'ef1a4b17-671b-43b3-9805-50a0faaa865f', // Ghania Skincare (8)
-      '9283cfaf-ee4d-424c-9849-fd17e51c2801', // Ghania Skincare (10)
-    ],
-  },
-  {
-    id: 'iq-lighting',
-    client: 'IQ Lighting',
-    industry: { en: 'Lighting', ms: 'Lampu & pencahayaan' },
-    kind: { en: 'Showroom and product videos', ms: 'Video showroom & produk' },
-    videos: [
-      '651af140-c4cb-4ac3-976c-b696119b6a8f', // IQ Lighting (11)
-      '6845bf60-07db-4e77-ba97-ba541c82f8e4', // IQ Lighting (9)
-      '2a4190a4-8c2a-4dc7-9955-71b543555b1a', // IQ Lighting (6)
-      'd6a57ea0-4414-43b7-8d2d-c34e2a1e4239', // IQ Lighting (1)
-    ],
-  },
-  {
-    id: 'goren-goren',
-    client: 'Goren Goren',
-    industry: null,
-    kind: { en: 'Comedy skits', ms: 'Skit komedi' },
-    videos: [
-      'fcf18920-bdc9-475f-a27b-c01ff8296d08', // Goren Goren (1)
-      'eeca6731-af0f-47d1-916f-cce625e97a2e', // Goren Goren (3)
-      'b56d4378-f520-44c3-8adc-93f945d8d1bd', // Goren Goren (6)
-      '9878ccaf-4428-4f63-9639-5e1cf9e93390', // Goren Goren (10)
-    ],
-  },
-  {
-    id: 'nachi-toddy',
-    client: 'Nachi Toddy',
-    industry: { en: 'F&B', ms: 'F&B' },
+// Videos an ads case study card can play (CaseStudyCards), keyed by the case's slug in
+// src/data/adsCaseStudies.js (Bunny Stream). `kind` is what the videos are.
+export const CASE_VIDEOS = {
+  'nachi-toddy': {
     kind: { en: 'Product story videos', ms: 'Video cerita produk' },
     videos: [
       '1266598b-e93b-40da-9aed-ceec48abb3be', // Nachi Toddy (3)
@@ -248,7 +185,52 @@ export const CLIENT_SPOTLIGHTS = [
       '75f378db-a3b7-4dcd-a1d2-8d6251a61e35', // Nachi Toddy (1)
     ],
   },
-];
+};
+
+// The content case study: the TikTok account of Kagumi Eskavator, a mini excavator
+// dealer, from the user's screenshots (public/sales-kit-media/case-kagumi/, unedited;
+// the header image is a crop of the profile one). On 2026-12-14 the live account showed
+// the same 46.8K followers and 396.5K likes as the profile screenshot. `before` is the
+// user's follower count for when we started. Their "before" screenshot is left out: it
+// shows the same 396.5K likes as today's page. `views` are the counts in the views
+// screenshot, in thousands, row by row, six to a row; `grid` and `header.followers` map
+// the tiles and the follower count in those images, in pixels, so the slide can mark them.
+export const TIKTOK_CASE = {
+  client: 'Kagumi Eskavator',
+  industry: { en: 'A mini excavator dealer', ms: 'Pengedar mini excavator' },
+  handle: 'kagumi.excavator',
+  url: 'https://www.tiktok.com/@kagumi.excavator',
+  months: 6,
+  before: 1126,
+  after: { followers: 46800, label: '46.8K', month: { en: 'December 2026', ms: 'Disember 2026' } },
+  views: [350.4, 480.5, 80.6, 98.1, 127.1, 64.1, 63.9, 166.7, 48.7, 29.7, 90.7, 79.1, 27.7, 55.8, 36.4, 25.3, 19.2, 28.8],
+  profile: { src: '/sales-kit-media/case-kagumi/kagumi-profile.webp', w: 1577, h: 1030 },
+  header: { src: '/sales-kit-media/case-kagumi/kagumi-profile-header.webp', w: 880, h: 310, followers: [407, 62, 584, 96] },
+  grid: {
+    src: '/sales-kit-media/case-kagumi/kagumi-views.webp',
+    small: '/sales-kit-media/case-kagumi/kagumi-views-900.webp',
+    w: 1562,
+    h: 1021,
+    cols: [[18, 255], [276, 514], [535, 772], [793, 1030], [1051, 1289], [1310, 1547]],
+    rows: [[11, 327], [358, 673], [704, 1019]],
+  },
+};
+
+// The figures the slide and the presenter notes quote, worked out from TIKTOK_CASE.
+// Rounded down, so they never say more than the screenshots show.
+export function tiktokCaseFigures() {
+  const totalK = TIKTOK_CASE.views.reduce((sum, v) => sum + v, 0);
+  const top = TIKTOK_CASE.views
+    .map((v, i) => ({ v, i }))
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 3);
+  return {
+    videos: TIKTOK_CASE.views.length,
+    millions: (Math.floor(totalK / 100) / 10).toFixed(1), // 1,872.8K views -> "1.8"
+    gainK: Math.floor((TIKTOK_CASE.after.followers - TIKTOK_CASE.before) / 1000), // 45
+    top: top.map((t) => ({ ...t, label: `${t.v.toFixed(1)}K` })),
+  };
+}
 
 // More of our work on the website (opened in a new tab).
 export const PORTFOLIO_LINKS = [
@@ -458,7 +440,7 @@ export const SLIDES = [
   { id: 'why', en: 'Why BrandKraf', ms: 'Kenapa BrandKraf' },
   { id: 'results', en: 'Performance results', ms: 'Hasil prestasi' },
   { id: 'case-studies', en: 'Case studies: ads', ms: 'Kajian kes: iklan' },
-  { id: 'clients', en: 'Case studies: content', ms: 'Kajian kes: content' },
+  { id: 'case-content', en: 'Case study: content', ms: 'Kajian kes: content' },
   { id: 'testimonials', en: 'Client testimonials', ms: 'Testimoni client' },
   { id: 'services', en: 'Our services', ms: 'Servis kami' },
   { id: 'design', en: 'Poster & social media design', ms: 'Design poster & media sosial' },

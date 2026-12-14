@@ -1,6 +1,6 @@
 import { adsCaseStudies, adsTotals } from './adsCaseStudies.js';
 import { PACKAGE_RANGE, UGC_PACKAGES, formatNumber, formatRM, perVideoPrice, shortName } from './ugcPackages.js';
-import { CASE_NOTES } from './salesKit.js';
+import { CASE_NOTES, TIKTOK_CASE, tiktokCaseFigures } from './salesKit.js';
 
 // The presenter's script, one entry per slide of the sales kit (SLIDES in salesKit.js),
 // shown in the notes window (src/components/sales-kit/notes.jsx), never to the client.
@@ -20,6 +20,9 @@ const results = formatNumber(adsTotals.results);
 const spend = formatRM(Math.round(adsTotals.spend));
 const perLead = (adsTotals.spend / adsTotals.results).toFixed(2);
 const topCases = adsCaseStudies.slice(0, 2).map((c) => ({ client: c.client, outcome: CASE_NOTES[c.slug].outcome }));
+const tt = TIKTOK_CASE;
+const ttf = tiktokCaseFigures();
+const ttBefore = formatNumber(tt.before);
 
 // Shown with the cover, before the client arrives.
 export const BEFORE_YOU_START = {
@@ -146,18 +149,24 @@ export const SALES_NOTES = {
       en: 'F&B client? Play the Nachi Toddy videos from this slide. The quotes are the clients’ own words from WhatsApp: read them as written, add nothing.',
     },
   },
-  clients: {
+  'case-content': {
     say: {
-      ms: ['Content untuk brand sebenar, ikut industri.'],
-      en: ['Content for real brands, by industry.'],
+      ms: [
+        `Ini ${tt.client}, ${tt.industry.ms.toLowerCase()}. Bila kami mula, akaun TikTok mereka ada ${ttBefore} followers. Selepas ${tt.months} bulan: ${tt.after.label}.`,
+        `${ttf.videos} video dalam tangkapan skrin ni saja dah lebih ${ttf.millions} juta tontonan. Yang paling tinggi: ${ttf.top[0].label}.`,
+      ],
+      en: [
+        `This is ${tt.client}, ${tt.industry.en.toLowerCase()}. When we started, their TikTok account had ${ttBefore} followers. ${tt.months} months later: ${tt.after.label}.`,
+        `The ${ttf.videos} videos in this screenshot alone have over ${ttf.millions} million views. The top one: ${ttf.top[0].label}.`,
+      ],
     },
     ask: {
-      ms: ['Kalau ni brand anda, apa yang anda nak tunjuk dalam video pertama?'],
-      en: ['If this were your brand, what would you want the first video to show?'],
+      ms: [`Kalau akaun TikTok anda ada ${tt.after.label} followers, apa yang berubah untuk bisnes anda?`],
+      en: [`If your TikTok account had ${tt.after.label} followers, what would change for your business?`],
     },
     tip: {
-      ms: 'Pilih brand yang paling dekat dengan industri client. Satu video cukup.',
-      en: "Pick the brand closest to the client's industry. One video is enough.",
+      ms: `Bagi client imbas kod QR dan buka akaun ${tt.client} sendiri. Bila mereka nampak angka yang sama di TikTok, mereka percaya. Angka hari ini mungkin beza sikit dari tangkapan skrin.`,
+      en: `Let the client scan the QR code and open ${tt.client}'s account themselves. When they see the same numbers on TikTok, they believe it. Today's numbers may differ a little from the screenshot.`,
     },
   },
   testimonials: {

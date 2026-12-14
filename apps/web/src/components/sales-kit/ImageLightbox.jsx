@@ -3,9 +3,9 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext.jsx';
 
-// Full-screen view of one image from a list (the design slide's posters): previous and
-// next, the arrow keys, Escape to close. While it is open its dialog role keeps the
-// presenter's slide keys (presenter.jsx) out of the way.
+// Full-screen view of one image from a list (the design slide's posters, the content case
+// study's screenshots): previous and next, the arrow keys, Escape to close. While it is
+// open its dialog role keeps the presenter's slide keys (presenter.jsx) out of the way.
 const navBtn =
   'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/50';
 
@@ -29,7 +29,7 @@ export default function ImageLightbox({ items, index, onIndex, onClose }) {
         >
           <Dialog.Title className="sr-only">{item ? item.caption[lang] : ''}</Dialog.Title>
           <Dialog.Description className="sr-only">
-            {T('Arrow keys show the next or previous design. Escape closes.', 'Kekunci anak panah tunjuk design seterusnya atau sebelumnya. Escape untuk tutup.')}
+            {T('Arrow keys show the next or previous image. Escape closes.', 'Kekunci anak panah tunjuk gambar seterusnya atau sebelumnya. Escape untuk tutup.')}
           </Dialog.Description>
           {item && (
             <img
