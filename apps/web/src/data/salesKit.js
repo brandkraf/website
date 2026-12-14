@@ -443,15 +443,17 @@ export function salesKitMessage(lang, { client, rep, pkgName } = {}) {
 // The slides, in presentation order: each is a <section> with this id in
 // src/pages/SalesKitPage.jsx, and src/data/salesKitNotes.js holds the presenter's
 // script for it. The order is the sales arc: who we are, the work (videos first: that
-// is what we sell), the client's problem, proof (numbers, case studies, content,
-// clients' words), then the full menu with an example slide per service from the
-// company profile (PROFILE above), the offer, how it works, objections, the ask.
+// is what we sell), the client's problem, the numbers, then the offer while those
+// numbers are fresh, more proof (case studies, content, clients' words), the full menu
+// with an example slide per service from the company profile (PROFILE above), how it
+// works, objections, the ask.
 export const SLIDES = [
   { id: 'cover', en: 'Welcome', ms: 'Selamat datang' },
   { id: 'about', en: 'About BrandKraf', ms: 'Tentang BrandKraf' },
   { id: 'portfolio', en: 'Video portfolio', ms: 'Portfolio video' },
   { id: 'why', en: 'Why BrandKraf', ms: 'Kenapa BrandKraf' },
   { id: 'results', en: 'Performance results', ms: 'Hasil prestasi' },
+  { id: 'packages', en: 'Content packages', ms: 'Pakej content' },
   { id: 'case-studies', en: 'Case studies: ads', ms: 'Kajian kes: iklan' },
   { id: 'case-content', en: 'Case study: content', ms: 'Kajian kes: content' },
   { id: 'testimonials', en: 'Client testimonials', ms: 'Testimoni client' },
@@ -463,7 +465,6 @@ export const SLIDES = [
   { id: 'podcast', en: 'Podcast production', ms: 'Produksi podcast' },
   { id: 'jingle', en: 'Jingles & voice-over', ms: 'Jingle & voice-over' },
   { id: 'web', en: 'Website development', ms: 'Pembangunan website' },
-  { id: 'packages', en: 'Content packages', ms: 'Pakej content' },
   { id: 'process', en: 'How it works', ms: 'Cara ia berfungsi' },
   { id: 'faq', en: 'FAQ', ms: 'Soalan lazim' },
   { id: 'more-work', en: 'More of our work', ms: 'Lagi hasil kerja kami' },
