@@ -35,8 +35,13 @@
 export const META_PIXEL_ID = '1174790284934205';
 export const CLARITY_PROJECT_ID = 'zqoru3qdkm';
 export const TIKTOK_PIXEL_ID = '';
-export const GOOGLE_ADS_ID = '';
-export const GOOGLE_ADS_WHATSAPP_LABEL = '';
+// Google Ads account 913-741-3484, conversion action "WhatsApp tap" (Contact goal, count
+// One), set up 2026-12-16. Google Ads was also added as a destination of the site's
+// Google tag (G-PYXG7BHCNC) in Google's own settings, so Ads receives page views from
+// every page where GA4 runs; this file adds the config on the landing pages and sends
+// the conversion on each WhatsApp tap.
+export const GOOGLE_ADS_ID = 'AW-18637948646';
+export const GOOGLE_ADS_WHATSAPP_LABEL = '19pDCLOSxs0dEOaNordF';
 // GA4 itself loads site-wide from index.html.
 export const GA4_ID = 'G-PYXG7BHCNC';
 // The bk-signal Supabase Edge Function (supabase/functions/bk-signal/index.ts), deployed
@@ -505,6 +510,7 @@ export function trackWhatsAppClick({ placement, pkg, lang, category, anchor } = 
     if (gtag) {
       gtag('event', 'whatsapp_click', { ...details, page_path: window.location.pathname });
       if (GOOGLE_ADS_ID && GOOGLE_ADS_WHATSAPP_LABEL) {
+        loadGoogleAds(); // a tap before the tags have loaded still configures Ads first
         gtag('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_WHATSAPP_LABEL}` });
       }
     }

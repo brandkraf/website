@@ -17,6 +17,14 @@ the test Purchase (RM1) sent from Admin > Ad enquiries. Clarity (project `zqoru3
 added the same day, and so was `GA4_API_SECRET` (3.2): the test lead and purchase sent at
 04:01 UTC showed in GA4 Realtime.
 
+**Google Ads (2026-12-16):** account 913-741-3484 (MYR, Malaysia Time), linked to GA4
+property 546200698. Its conversion action "WhatsApp tap" (Contact goal, primary, count One,
+value RM1, 30-day click window) is `AW-18637948646/19pDCLOSxs0dEOaNordF`, set in
+`adTracking.js`. Google Ads was also added as a destination of the site's Google tag
+(`G-PYXG7BHCNC`) in Google's own tag settings, so Ads receives page views from every page
+where GA4 runs. The conversion itself is sent only from the two landing pages, on a WhatsApp
+tap. Do not also import GA4's `whatsapp_click` into Google Ads (it would count each tap twice).
+
 ## 1. What is measured
 
 | Event (Meta name) | When | Sent to |
