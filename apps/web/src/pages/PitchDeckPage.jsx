@@ -340,9 +340,12 @@ function PitchDeck({ name }) {
       >
         <Helmet defer={false}>
           <title>BrandKraf | Investor Presentation</title>
+          {/* A typographic apostrophe (’), not a straight one: tools/prerender-head.js reads
+              this text up to the first straight quote mark, and the link preview
+              (WhatsApp, Facebook) comes from what it writes. */}
           <meta
             name="description"
-            content="BrandKraf's investor presentation: our business, clients, team and the plan for a new studio. For invited investors."
+            content="BrandKraf’s investor presentation: our business, clients, team and the plan for a new studio. For invited investors."
           />
           <meta property="og:locale" content="en_MY" />
           {/* Only the origin goes out as the referrer, never the path and its ?for=Name. */}
