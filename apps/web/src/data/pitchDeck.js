@@ -83,7 +83,7 @@ export const USE_OF_FUNDS = [
     id: 'reserve',
     color: '#338ced',
     title: 'Emergency reserve',
-    body: 'Cash kept aside and left untouched, for a slow month or a surprise.',
+    body: 'Cash kept aside, outside the spending plan, for a slow month or a surprise.',
   },
 ];
 
@@ -179,7 +179,7 @@ export const RISKS = [
   {
     id: 'renovation',
     risk: 'The studio costs more than planned.',
-    answer: 'Fixed quotes before work starts, spending in stages, and a reserve kept aside.',
+    answer: 'Fixed quotes before work starts, spending in stages, and the reserve for a surprise.',
   },
   {
     id: 'visibility',

@@ -280,7 +280,7 @@ export const PITCH_NOTES = {
       },
       {
         q: 'How do you pay yourself, and could money leak out?',
-        a: '[Your fixed salary, written into the agreement.] Any payment to me, my family or my other businesses needs your consent, and you get monthly accounts and a yearly audit.',
+        a: '[Your fixed salary, written into the agreement.] Any payment to me, my family or my other businesses needs your consent. You get a report every month and the company’s accounts every year.',
       },
     ],
   },
