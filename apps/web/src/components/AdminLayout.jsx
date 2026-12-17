@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext.jsx';
+import AdminToasts from '@/components/AdminToasts.jsx';
 import { LayoutDashboard, Users, LogOut, Menu, Megaphone } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet.jsx';
@@ -70,7 +71,7 @@ function AdminLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 md:ml-64 flex flex-col min-h-screen">
+      <main className="flex-1 min-w-0 md:ml-64 flex flex-col min-h-screen">
         {/* Mobile Header */}
         <header className="md:hidden bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 sticky top-0 z-20">
           <div className="font-bold text-lg">BrandKraf Admin</div>
@@ -106,6 +107,9 @@ function AdminLayout() {
           <Outlet />
         </div>
       </main>
+
+      {/* Pop-up messages from the admin pages: toast() shows nothing without this. */}
+      <AdminToasts />
     </div>
   );
 }

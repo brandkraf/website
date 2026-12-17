@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
-import { BadgeCheck, Ban, Download, FlaskConical, Loader2, RotateCcw, Search, Trash2, Wallet } from 'lucide-react';
+import { BadgeCheck, Ban, CircleCheck, CircleMinus, Download, FlaskConical, Loader2, RotateCcw, Search, Trash2, TriangleAlert, Wallet } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient.js';
 import { Button } from '@/components/ui/button.jsx';
 import { Input } from '@/components/ui/input.jsx';
@@ -38,6 +38,58 @@ const STATUS = {
 const rm = (n) => `RM${Number(n || 0).toLocaleString('en-MY', { maximumFractionDigits: 2 })}`;
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '–');
 const isLead = (r) => r.status === 'lead' || r.status === 'customer';
+const asObject = (v) => (v && typeof v === 'object' ? v : {});
+
+// What Meta answered when the Lead or Purchase was sent. bk-signal keeps each answer in
+// send_log ({ meta, ga4, at }), so every row shows it for good, not only in the pop-up.
+function metaAnswer(kind, entry, done) {
+  const noun = kind === 'purchase' ? 'Purchase' : 'Lead';
+  const m = entry && typeof entry === 'object' && entry.meta && typeof entry.meta === 'object' ? entry.meta : null;
+  if (!m) return done ? { tone: 'muted', text: `${noun}: no record of sending to Meta` } : null;
+  if (m.ok && m.received === 0) return { tone: 'warn', text: `${noun} sent, but Meta counted 0 events` };
+  if (m.ok) return { tone: 'ok', text: `${noun} sent to Meta${m.test ? ' (test code)' : ''}` };
+  if (m.skipped) return { tone: 'warn', text: `${noun} not sent: Meta was not connected` };
+  if (m.error === 'unreachable') return { tone: 'bad', text: `${noun} not sent: Meta could not be reached` };
+  return { tone: 'bad', text: `Meta refused the ${noun.toLowerCase()}`, reason: m.error || 'no reason given' };
+}
+
+function metaDetails(entry, at) {
+  const m = asObject(entry && entry.meta);
+  const g = entry && entry.ga4 && typeof entry.ga4 === 'object' ? entry.ga4 : null;
+  const parts = [];
+  if (at) parts.push(`Marked ${format(at, 'd MMM yyyy, HH:mm')}.`);
+  if (m.ok) parts.push(`Meta accepted it (events received: ${m.received ?? 'not given'}).`);
+  else if (m.skipped) parts.push(`Not sent: ${m.skipped}.`);
+  else if (m.error) parts.push(`Meta's answer: ${m.error}${m.status ? ` (HTTP ${m.status})` : ''}.`);
+  if (m.trace) parts.push(`Meta reference: ${m.trace}.`);
+  if (g) parts.push(g.ok ? 'GA4: sent.' : g.skipped ? `GA4: not sent (${g.skipped}).` : `GA4: failed (${g.error || `HTTP ${g.status}`}).`);
+  return parts.join(' ');
+}
+
+const MARK_TONES = {
+  ok: { Icon: CircleCheck, className: 'text-teal-700' },
+  warn: { Icon: TriangleAlert, className: 'text-amber-700' },
+  bad: { Icon: TriangleAlert, className: 'text-red-700' },
+  muted: { Icon: CircleMinus, className: 'text-gray-500' },
+};
+
+function MetaMark({ kind, entry, done }) {
+  const answer = metaAnswer(kind, entry, done);
+  if (!answer) return null;
+  const { Icon, className } = MARK_TONES[answer.tone];
+  const when = entry && entry.at ? new Date(entry.at) : null;
+  const at = when && !Number.isNaN(when.getTime()) ? when : null;
+  return (
+    <div className={`mt-1 flex min-w-[11rem] max-w-[15rem] items-start gap-1 text-xs ${className}`} title={metaDetails(entry, at) || undefined}>
+      <Icon className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>
+        <span className="font-medium">{answer.text}</span>
+        {at && <span className="text-gray-400"> · {format(at, 'd MMM, HH:mm')}</span>}
+        {answer.reason && <span className="mt-0.5 block break-words text-gray-600">{answer.reason}</span>}
+      </span>
+    </div>
+  );
+}
 
 function readStore(storage, key) {
   try {
@@ -438,6 +490,7 @@ function AdminAdEnquiriesPage() {
             ) : (
               visible.map((r) => {
                 const st = STATUS[r.status] || STATUS.clicked;
+                const sentLog = asObject(r.send_log);
                 return (
                   <TableRow key={r.ref} className="align-top">
                     <TableCell className="whitespace-nowrap text-sm text-gray-600">
@@ -456,6 +509,8 @@ function AdminAdEnquiriesPage() {
                     <TableCell>
                       <span className={`inline-flex rounded px-2 py-0.5 text-xs font-medium ${st.className}`}>{st.label}</span>
                       {r.purchase_value && <div className="mt-1 text-xs font-semibold text-gray-700">{rm(r.purchase_value)}</div>}
+                      <MetaMark kind="lead" entry={sentLog.lead} done={r.lead_at} />
+                      <MetaMark kind="purchase" entry={sentLog.purchase} done={r.purchased_at} />
                       {r.note && <div className="mt-1 max-w-[180px] text-xs text-gray-500">{r.note}</div>}
                     </TableCell>
                     <TableCell className="text-right">
@@ -493,6 +548,9 @@ function AdminAdEnquiriesPage() {
         </Table>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
+        &ldquo;Lead sent to Meta&rdquo; under a status means Meta accepted the lead at the time shown. Whether Meta linked it to an ad shows in the Leads column in Ads Manager, usually within a few hours. A red or orange mark means Meta did not take it, and says why.
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
         No reference in the message? The visitor may have deleted it: match it here by the time of the tap and the package, or leave it out of the ad figures.
       </p>
 

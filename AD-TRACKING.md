@@ -186,8 +186,11 @@ The page also keeps fbclid, gclid and ttclid, which the platforms add themselves
    reference, press **Verified lead**. Adding the customer's phone number is optional; it
    helps Meta match the lead and is stored only scrambled (hashed).
 2. When they pay: search the reference, press **Paid**, type the amount in RM.
-3. Spam, wrong number or not a real enquiry: press **Not a lead** (undo is possible).
-4. No reference in the message (deleted, or the customer came another way): ask how they
+3. Check the mark under the status: **Lead sent to Meta** (or **Purchase sent to Meta**)
+   means Meta accepted it. A red or orange mark means Meta did not take it, and says why;
+   pass that on to whoever looks after the site.
+4. Spam, wrong number or not a real enquiry: press **Not a lead** (undo is possible).
+5. No reference in the message (deleted, or the customer came another way): ask how they
    found BrandKraf. Without the reference it can't be linked to an ad.
 
 ## 8. Reading the numbers
