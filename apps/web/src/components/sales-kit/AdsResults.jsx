@@ -158,11 +158,12 @@ export function CaseStudyCards() {
                   ))}
                 </dl>
 
-                <blockquote className="mt-5 rounded-2xl rounded-tl-md bg-[#efeae2] px-4 py-3 text-[15px] leading-relaxed text-slate-800">
+                {/* data-detail: left out when the investor deck is presented full screen. */}
+                <blockquote data-detail="" className="mt-5 rounded-2xl rounded-tl-md bg-[#efeae2] px-4 py-3 text-[15px] leading-relaxed text-slate-800">
                   “{lang === 'ms' ? note.quote : note.quoteEn}”
                 </blockquote>
 
-                <p className="mt-4 flex items-start gap-2 text-sm leading-snug text-slate-500">
+                <p data-detail="" className="mt-4 flex items-start gap-2 text-sm leading-snug text-slate-500">
                   <ArrowRight aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
                   {note.next[lang]}
                 </p>
@@ -171,7 +172,7 @@ export function CaseStudyCards() {
                   <button
                     type="button"
                     onClick={() => open(vids.videos.map((guid) => ({ guid, client: c.client, categoryLabel: vids.kind[lang] })), 0, 'sales-kit-case')}
-                    className="mt-5 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/30"
+                    className="pd-noprint mt-5 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/30"
                   >
                     <Play className="h-4 w-4 fill-current" />
                     {T(`Watch the videos we made for ${c.client}`, `Tonton video yang kami buat untuk ${c.client}`)}

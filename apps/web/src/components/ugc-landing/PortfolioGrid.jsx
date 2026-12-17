@@ -82,8 +82,10 @@ function VideoTile({ video, language, label, onOpen }) {
 // LANDING_PORTFOLIO). The first four videos show, the rest behind "See more"; the
 // player steps through the whole category. An Enquire button closes the section, its
 // WhatsApp message naming the category on screen. `initialCategory`: the category to
-// open on (the sales kit, prepared for a client in that line of business).
-export default function PortfolioGrid({ initialCategory }) {
+// open on (the sales kit, prepared for a client in that line of business). `enquire`:
+// false leaves out the closing Enquire button (the investor deck shows the work, it
+// doesn't sell it).
+export default function PortfolioGrid({ initialCategory, enquire = true }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const { open } = useVideoLightbox();
@@ -118,7 +120,7 @@ export default function PortfolioGrid({ initialCategory }) {
         <div
           role="group"
           aria-label={T('Video categories', 'Kategori video')}
-          className="flex flex-wrap justify-center gap-2"
+          className="pd-noprint flex flex-wrap justify-center gap-2"
         >
           {categories.map((c) => {
             const on = c.id === current.id;
@@ -152,7 +154,7 @@ export default function PortfolioGrid({ initialCategory }) {
       </div>
 
       {more > 0 && (
-        <div className="mt-8 flex justify-center">
+        <div className="pd-noprint mt-8 flex justify-center">
           <button
             type="button"
             onClick={() => setExpanded(true)}
@@ -164,12 +166,14 @@ export default function PortfolioGrid({ initialCategory }) {
         </div>
       )}
 
-      <div className="mt-12 flex flex-col items-center gap-5 text-center sm:mt-14">
-        <p className="mx-auto text-xl font-bold tracking-tight text-white sm:text-2xl">
-          {T('Want videos like these for your brand?', 'Nak video macam ni untuk brand anda?')}
-        </p>
-        <EnquireButton placement="portfolio" category={current.id} message={portfolioMessage(lang, current.id)} />
-      </div>
+      {enquire && (
+        <div className="mt-12 flex flex-col items-center gap-5 text-center sm:mt-14">
+          <p className="mx-auto text-xl font-bold tracking-tight text-white sm:text-2xl">
+            {T('Want videos like these for your brand?', 'Nak video macam ni untuk brand anda?')}
+          </p>
+          <EnquireButton placement="portfolio" category={current.id} message={portfolioMessage(lang, current.id)} />
+        </div>
+      )}
     </div>
   );
 }

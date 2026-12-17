@@ -8,6 +8,10 @@
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
 
+			// The investor presentation (/pitch-deck) is sent as personal links with the
+			// investor's name in the address: no analytics there, so the name never
+			// reaches Google.
+			if (/^\/(ms\/)?pitch-deck(\/|$)/.test(location.pathname)) window['ga-disable-G-PYXG7BHCNC'] = true;
 			gtag('config', 'G-PYXG7BHCNC');
 		</script>
 

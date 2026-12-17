@@ -13,7 +13,8 @@ export const GRID =
 // Fade-up as a block scrolls into view. Opacity and position only: a blur (CSS filter)
 // here made iPhone Safari redraw every block through a filter, which is slow. Static
 // for reduced motion. `as` keeps markup valid where the wrapper must be a specific
-// element (e.g. <li>).
+// element (e.g. <li>). `data-reveal` lets a page's print styles show blocks that never
+// scrolled into view (the investor deck's PDF).
 export function Reveal({ children, className, delay = 0, as = 'div', y = 22 }) {
   const reduce = useReducedMotion();
   if (reduce) {
@@ -23,6 +24,7 @@ export function Reveal({ children, className, delay = 0, as = 'div', y = 22 }) {
   const MotionTag = motion[as];
   return (
     <MotionTag
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}

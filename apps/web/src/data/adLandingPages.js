@@ -25,6 +25,11 @@
 //
 // `ogImage`: the page's own link preview (WhatsApp, Facebook, LinkedIn), per language,
 // written into its HTML by tools/prerender-head.js. 1200×630.
+//
+// /pitch-deck is the investor presentation (src/pages/PitchDeckPage.jsx), sent by the
+// founder as a link: English only (`ms: null`, so no language toggle), noindexed, out of
+// the sitemap, no ad tags. index.html also switches Google Analytics off on it, so an
+// investor's name in a personal link (?for=) never reaches Google.
 export const AD_LANDING_PAGES = [
   { ms: '/ugc-landing-page', en: '/en/ugc-landing-page', shell: true, ads: true },
   {
@@ -36,10 +41,17 @@ export const AD_LANDING_PAGES = [
       en: { src: '/sales-kit-media/og-en.jpg', alt: 'BrandKraf: company presentation' },
     },
   },
+  {
+    ms: null,
+    en: '/pitch-deck',
+    leadEvent: 'pitch_deck_contact',
+    ogImage: { en: { src: '/pitch-deck-media/og.jpg', alt: 'BrandKraf: investor presentation' } },
+  },
 ];
 
-// Every route path the ads pages are served on (BM and EN).
-export const AD_LANDING_PATHS = AD_LANDING_PAGES.flatMap((p) => [p.ms, p.en]);
+// Every route path the ads pages are served on (BM and EN; an English-only page has
+// no BM path).
+export const AD_LANDING_PATHS = AD_LANDING_PAGES.flatMap((p) => [p.ms, p.en]).filter(Boolean);
 
 // The ads page a pathname belongs to, and which language it shows — or null. The /ms
 // mirror that App.jsx creates for every route resolves to the same page.

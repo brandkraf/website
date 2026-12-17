@@ -10,8 +10,10 @@ export default function LanguageToggle({ className = '', variant = 'light' }) {
   const { lang } = useLanguage();
 
   const base = pathname === '/ms' ? '/' : pathname.startsWith('/ms/') ? pathname.slice(3) : pathname;
-  // Ads landing pages are BM-first: BM at the plain address, English under /en.
+  // Ads landing pages are BM-first: BM at the plain address, English under /en. A page
+  // with one language (the investor deck) has nothing to toggle.
   const ad = matchAdLanding(pathname);
+  if (ad && !ad.page.ms) return null;
   const enTo = `${ad ? ad.page.en : base}${search}${hash}`;
   const msTo = `${ad ? ad.page.ms : base === '/' ? '/ms' : `/ms${base}`}${search}${hash}`;
 

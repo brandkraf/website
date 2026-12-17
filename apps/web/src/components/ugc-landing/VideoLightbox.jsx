@@ -14,7 +14,7 @@ import EnquireButton from './EnquireButton.jsx';
 const LightboxContext = createContext({ open: () => {} });
 export const useVideoLightbox = () => useContext(LightboxContext);
 
-function Player({ video, index, total, onPrev, onNext, quality }) {
+function Player({ video, index, total, onPrev, onNext, quality, enquire }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const ref = useRef(null);
@@ -110,14 +110,20 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
         <button type="button" onClick={onPrev} className={`${navBtn} md:hidden`} aria-label={T('Previous video', 'Video sebelum')}>
           <ChevronLeft className="h-6 w-6" />
         </button>
-        <EnquireButton
-          size="md"
-          placement="lightbox"
-          category={video.categoryId}
-          message={video.categoryId ? portfolioMessage(lang, video.categoryId, video.lang) : undefined}
-          label={T('I want videos like this', 'Nak video macam ni')}
-          className="flex-1 md:flex-none md:mx-auto"
-        />
+        {enquire ? (
+          <EnquireButton
+            size="md"
+            placement="lightbox"
+            category={video.categoryId}
+            message={video.categoryId ? portfolioMessage(lang, video.categoryId, video.lang) : undefined}
+            label={T('I want videos like this', 'Nak video macam ni')}
+            className="flex-1 md:flex-none md:mx-auto"
+          />
+        ) : (
+          <p className="flex-1 text-center text-sm font-semibold tabular-nums text-white/50">
+            {index + 1} / {total}
+          </p>
+        )}
         <button type="button" onClick={onNext} className={`${navBtn} md:hidden`} aria-label={T('Next video', 'Video seterusnya')}>
           <ChevronRight className="h-6 w-6" />
         </button>
@@ -128,7 +134,9 @@ function Player({ video, index, total, onPrev, onNext, quality }) {
 
 // `quality`: the MP4 the player loads (Bunny encodes 480p, 720p and 1080p). The ads page
 // keeps 480p for phones on mobile data; the sales kit asks for 720p on big screens.
-export function VideoLightboxProvider({ children, quality = '480p' }) {
+// `enquire`: false shows the video's place in the list instead of the Enquire button
+// (the investor deck).
+export function VideoLightboxProvider({ children, quality = '480p', enquire = true }) {
   const [state, setState] = useState(null); // { list, index }
 
   const open = useCallback((list, index, source) => {
@@ -168,6 +176,7 @@ export function VideoLightboxProvider({ children, quality = '480p' }) {
                 onPrev={() => step(-1)}
                 onNext={() => step(1)}
                 quality={quality}
+                enquire={enquire}
               />
             )}
           </Dialog.Content>

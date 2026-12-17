@@ -43,15 +43,17 @@ function contentEnd(el) {
   return bottom ? bottom + window.scrollY : null;
 }
 
-// `ids`: the slides' element ids, in page order (a constant array).
-export function usePresenter(ids) {
+// `ids`: the slides' element ids, in page order (a constant array). `snap`: after full
+// screen goes on or off, return to the top of the slide that was showing (for a deck
+// whose slides change shape in full screen), not to the same spot inside it.
+export function usePresenter(ids, { snap = false } = {}) {
   const [index, setIndex] = useState(0);
   // While a smooth scroll is on its way, the next press counts from where it is going,
   // so pressing twice quickly moves two slides.
   const pending = useRef(null);
   // The slide the top of the screen is in, and how far into it: kept to put the page
   // back in the same place when full screen changes the slide heights.
-  const anchor = useRef({ i: 0, offset: 0 });
+  const anchor = useRef({ i: 0, offset: 0, current: 0 });
 
   const geometry = useCallback(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
@@ -67,10 +69,11 @@ export function usePresenter(ids) {
       const { tops, vh } = geometry();
       if (!tops.length) return;
       const y = window.scrollY;
-      setIndex(currentAt(y, tops, vh));
+      const current = currentAt(y, tops, vh);
+      setIndex(current);
       let i = 0;
       for (let k = 0; k < tops.length; k += 1) if (tops[k] <= y + 1) i = k;
-      anchor.current = { i, offset: Math.max(0, y - tops[i]) };
+      anchor.current = { i, offset: Math.max(0, y - tops[i]), current };
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -150,10 +153,11 @@ export function usePresenter(ids) {
   // Back to the spot last scrolled to, after something has changed the slide heights
   // (full screen on or off, the other language).
   const restore = useCallback(() => {
-    const { i, offset } = anchor.current;
+    const { i, offset, current } = anchor.current;
     const { tops } = geometry();
-    if (tops[i] != null) scrollToY(tops[i] + offset, true);
-  }, [geometry, scrollToY]);
+    if (snap && tops[current] != null) scrollToY(tops[current], true);
+    else if (tops[i] != null) scrollToY(tops[i] + offset, true);
+  }, [geometry, scrollToY, snap]);
 
   useEffect(() => {
     let t = 0;
@@ -268,7 +272,8 @@ const iconBtn =
   'inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300/40 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
 // The top bar: logo (back to the cover), where we are, language, agenda, full screen.
-export function SalesKitHeader({ slides, index, goTo, onAgenda, fullscreen }) {
+// `showLanguage`: false on a page with one language (the investor deck).
+export function SalesKitHeader({ slides, index, goTo, onAgenda, fullscreen, showLanguage = true }) {
   const { lang } = useLanguage();
   const T = (en, ms) => (lang === 'ms' ? ms : en);
   const [scrolled, setScrolled] = useState(false);
@@ -312,7 +317,7 @@ export function SalesKitHeader({ slides, index, goTo, onAgenda, fullscreen }) {
         )}
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <LanguageToggle variant="dark" />
+          {showLanguage && <LanguageToggle variant="dark" />}
           <button type="button" onClick={onAgenda} className={cn(iconBtn, 'px-3 sm:px-4')} aria-haspopup="dialog">
             <List className="h-5 w-5" />
             <span className="hidden sm:inline">Agenda</span>
