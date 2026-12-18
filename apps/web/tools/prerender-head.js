@@ -30,7 +30,9 @@ const CLEAN = {
 };
 const HELMET_RE = /<Helmet[^>]*?>([\s\S]*?)<\/Helmet>/i;
 const TITLE_RE = /<title[^>]*?>\s*([\s\S]*?)\s*<\/title>/i;
-const DESC_RE = /<meta\s+name=["']description["']\s+content=["'](.*?)["']/i;
+// The description runs to the same quote mark that opened it, so an apostrophe inside a
+// double-quoted description ("in the driver's seat") does not cut it short.
+const DESC_RE = /<meta\s+name=["']description["']\s+content=(["'])(.*?)\1/i;
 // Bilingual pages wrap head strings in T('en', 'ms') — extract the English arg
 // (the prerendered file lives at the EN URL; /ms is handled client-side).
 const T_CALL_RE = /^\{?\s*T\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*,/;
@@ -94,8 +96,8 @@ function extractMeta(file, lang = 'en') {
   }
 
   let desc = null;
-  if (descM && !/[{}`]/.test(descM[1])) {
-    desc = cleanText(descM[1]);
+  if (descM && !/[{}`]/.test(descM[2])) {
+    desc = cleanText(descM[2]);
   } else {
     const descT = (ms && helmet[1].match(DESC_T_MS_RE)) || helmet[1].match(DESC_T_RE);
     if (descT) desc = unescapeJs(descT[1] ?? descT[2]);
