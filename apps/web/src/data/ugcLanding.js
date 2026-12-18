@@ -61,12 +61,16 @@ export const LANDING_PORTFOLIO_PICKS = [
     { guid: 'c3b3597d-75b7-4035-af8a-f6c130e5b4c3' }, // TOK DAGANG EMAS 6.mp4
     { guid: 'e328b2ad-9729-4916-a460-630a87f7ab5b' }, // TOK DAGANG EMAS NO BGM 13.mp4
     { guid: '5fc3073c-7acb-4bf2-aa10-1d5f36671172' }, // ES LASER MURAD ENZYME TREATMENT + BLUECORE LASER - V2.mp4
+    { guid: '8f8c4459-6e58-4d25-b7ee-f79ed8c7cc3c' }, // 24  Lindungi Peranti, Lindungi Wang Anda.mp4
+    { guid: '897986d4-3141-4ca6-b0a1-67e12ef97d53' }, // 05  Scammer Suka Mangsa Yang Tergesa-gesa.mp4
   ] },
   { id: 'personal-branding', en: 'Personal Branding', ms: 'Personal Branding', videos: [
     { guid: '99b53305-a0e5-417b-9d72-88d77d82ce7b' }, // 1. Dah Cukup Tidur, Tapi Kenapa Masih Penat - V1.mp4
     { guid: 'ffb5fc1c-dca3-4ba1-a6bf-1fc99adf1d02' }, // 2. 3 THINGS I DO AT MY OFFICE - V1.mp4
     { guid: '5c46d6c1-2921-4284-985d-d20aead3739e' }, // 6. WHY A BEAUTIFUL DESIGN CAN FAIL DURING CONSTRUC.mp4
     { guid: '0c228373-493b-4434-9fe1-83ac4f292afe' }, // ANAK AKTIF ATAU NAKAL, JANGAN CEPAT LABEL v2.mp4
+    { guid: 'd46e372e-0fc8-4bc8-90a1-8622f4b1f072' }, // PESERTA 1 V2.mp4
+    { guid: 'e43957df-f64a-4b38-b1ab-2efb4bb025e5' }, // PESERTA 2 V2.mp4
   ] },
   { id: 'fashion', en: 'Fashion', ms: 'Fesyen', videos: [
     { guid: 'f9b99aa8-9c8e-4c59-b22e-20fb750bf8e3' }, // 26. Hope Clothing - v1.mp4
@@ -98,6 +102,7 @@ export const LANDING_PORTFOLIO_PICKS = [
     { guid: '46beb088-b48e-4d54-858b-9d276e613cd7' }, // TAEKWONDO 1 - V1.mp4
     { guid: '98991137-2b84-45b3-a732-33e4993b238c' }, // Truefit & Hills - THE ART OF A TRADITIONAL WET SHA.mp4
     { guid: '2de892a0-03dc-44cb-90da-ffe146dbc215' }, // Truefit & Hills - Vogue v1.mp4
+    { guid: 'de470ca8-d12c-4d9d-85a1-902974af8b9c' }, // EVENT WSMB 2026.mp4
   ] },
   { id: 'languages', en: 'All Languages', ms: 'Semua Bahasa', videos: [
     { guid: '40734a57-b947-4f48-9e40-9b3749d76f58', lang: 'tamil' }, // Ambika 4 (Tamil).mp4
